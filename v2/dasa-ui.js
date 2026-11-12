@@ -204,3 +204,19 @@
   });
   window.DasaUI = { dismissAlert: dismissAlert, initAlerts: initAlerts, toast: toast };
 })();
+
+/* Palet pastel (opsional): klik elemen [data-set-palette="mint|sky|..."] untuk mengganti
+   atribut data-palette pada <html>; nilai "" atau "dasa" mengembalikan tema Dasa bawaan.
+   Hanya mengubah tampilan sementara (tanpa penyimpanan); aplikasi yang ingin menyimpan
+   pilihan menulis atribut data-palette dari server atau penyimpanan miliknya sendiri. */
+(function () {
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest ? event.target.closest("[data-set-palette]") : null;
+    if (!trigger) return;
+    var value = trigger.getAttribute("data-set-palette");
+    var root = document.documentElement;
+    if (!value || value === "dasa") root.removeAttribute("data-palette");
+    else root.setAttribute("data-palette", value);
+    document.dispatchEvent(new CustomEvent("dasa:palette-changed", { detail: { palette: value || "dasa" } }));
+  });
+})();

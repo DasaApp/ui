@@ -769,6 +769,21 @@ img, video, svg, canvas { max-width: 100%; height: auto; }
 .accordion details[open] > summary::after { content: "\2212"; }
 .accordion__body { padding: 0 var(--space-5) var(--space-4); color: var(--color-text-secondary); font-family: var(--font-copy); }
 
+/* -- Disclosure (<details class="disclosure">; lipatan ringan tanpa bingkai) ---- */
+.disclosure > summary {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  list-style: none; cursor: pointer;
+  font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-secondary);
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::before {
+  content: ""; flex-shrink: 0; width: 0.4em; height: 0.4em;
+  border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--duration-base) var(--ease-standard);
+}
+.disclosure[open] > summary::before { transform: rotate(45deg); }
+.disclosure > summary:hover { color: var(--color-text-primary); }
+
 /* -- Switch (<input type="checkbox" role="switch">) --------------------------- */
 .switch { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-primary); }
 .switch input {

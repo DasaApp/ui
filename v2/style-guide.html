@@ -15,6 +15,13 @@
   .type-row { border-bottom: 1px solid var(--color-border); padding: 24px 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 32px; }
   .type-row .meta { font-family: var(--font-body); font-size: 12px; color: var(--color-text-tertiary); min-width:min(170px, 100%); }
   .doc-title { font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2rem); margin-bottom: var(--space-2); } /* header halaman: 24-32px */
+  .palette-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .palette-chip { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-heading); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); cursor: pointer; }
+  .palette-chip:hover { border-color: var(--color-brand-primary); }
+  .palette-chip__dots { display: inline-flex; }
+  .palette-chip__dot { width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-brand-primary); border: 2px solid var(--color-surface); }
+  .palette-chip__dot--brand { background: var(--dasa-orange-500); }
+  .palette-chip__dot--tint { margin-inline-start: -0.35rem; background: var(--color-surface-muted); border-color: var(--color-border); }
   .doc-section { margin-bottom: var(--space-10); }
   .doc-section > h2 { border-bottom: 2px solid var(--color-brand-secondary); padding-bottom: var(--space-3); margin-bottom: var(--space-6); }
   code { background: var(--color-surface-muted); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
@@ -503,7 +510,7 @@
       </details>
       <details name="faq-demo">
         <summary>Apakah perlu JavaScript?</summary>
-        <div class="accordion__body">Tidak. <code>dasa-ui.js</code> hanya untuk alert, toast, dan dropdown.</div>
+        <div class="accordion__body">Tidak. <code>dasa-ui.js</code> hanya untuk alert, toast, dropdown, dan pemilih palet opsional.</div>
       </details>
       <details name="faq-demo">
         <summary>Bagaimana memilih v1 atau v2?</summary>
@@ -516,6 +523,40 @@
     &lt;div class="accordion__body"&gt;Jawaban&lt;/div&gt;
   &lt;/details&gt;
 &lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="palet">
+    <h2>Palet Pastel</h2>
+    <p>Opsional, terinspirasi Material Design 3: aksen bernada plus permukaan bernuansa tipis, dengan varian terang dan gelap. Beri atribut <code>data-palette</code> pada <code>&lt;html&gt;</code> berdampingan dengan <code>data-theme</code>. Tanpa atribut = tema Dasa bawaan. Warna status (sukses, peringatan, bahaya) dan <code>--color-brand-ink</code> tidak berubah. Pasangan teks dan latar utama diuji minimal 5:1 (di atas AA 4.5:1).</p>
+    <div class="palette-row">
+      <button type="button" class="palette-chip" data-set-palette="dasa"><span class="palette-chip__dots"><i class="palette-chip__dot palette-chip__dot--brand"></i></span>Dasa</button>
+      <button type="button" class="palette-chip" data-set-palette="mint" data-palette="mint"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Mint</button>
+      <button type="button" class="palette-chip" data-set-palette="sky" data-palette="sky"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Sky</button>
+      <button type="button" class="palette-chip" data-set-palette="peach" data-palette="peach"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Peach</button>
+      <button type="button" class="palette-chip" data-set-palette="lavender" data-palette="lavender"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Lavender</button>
+      <button type="button" class="palette-chip" data-set-palette="sakura" data-palette="sakura"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Sakura</button>
+      <button type="button" class="palette-chip" data-set-palette="butter" data-palette="butter"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Butter</button>
+      <button type="button" class="palette-chip" data-set-palette="aqua" data-palette="aqua"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Aqua</button>
+      <button type="button" class="palette-chip" data-set-palette="lilac" data-palette="lilac"><span class="palette-chip__dots"><i class="palette-chip__dot"></i><i class="palette-chip__dot palette-chip__dot--tint"></i></span>Lilac</button>
+    </div>
+    <p>Klik untuk mencoba; halaman ini ikut berganti warna. Gunakan tombol tema di atas untuk membandingkan terang dan gelap.</p>
+    <pre class="doc-code"><code>&lt;html lang="id" data-theme="light" data-palette="lavender"&gt;
+
+/* Mengganti palet sementara (tanpa menyimpan) lewat dasa-ui.js: */
+&lt;button type="button" data-set-palette="mint"&gt;Mint&lt;/button&gt;</code></pre>
+  </section>
+
+  <section class="doc-section">
+    <h2>Disclosure</h2>
+    <p>Lipatan ringan tanpa bingkai untuk detail sekunder (mis. riwayat). Memakai <code>&lt;details class="disclosure"&gt;</code> dengan tanda panah kustom yang berputar saat terbuka, menggantikan penanda bawaan browser. Untuk daftar tanya-jawab berbingkai, pakai Accordion.</p>
+    <details class="disclosure">
+      <summary>Riwayat (3)</summary>
+      <p>12 Nov 2026 &middot; dev &middot; Dibuat</p>
+    </details>
+    <pre class="doc-code"><code>&lt;details class="disclosure"&gt;
+  &lt;summary&gt;Riwayat (3)&lt;/summary&gt;
+  ...isi...
+&lt;/details&gt;</code></pre>
   </section>
 
   <section class="doc-section">

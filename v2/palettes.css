@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Dasa Design System v2 — Palet pastel (opsional)
+   Terinspirasi Material Design 3: aksen bernada (tone) + permukaan bernuansa tipis.
+   Cara pakai: beri atribut data-palette="mint|sky|peach|lavender|sakura|butter|aqua|lilac"
+   pada <html> (berdampingan dengan data-theme="light|dark") atau pada elemen apa pun di bawah
+   ancestor data-theme="dark" untuk pratinjau lokal. Tanpa atribut = tema
+   Dasa bawaan (tidak berubah). Warna status (sukses, peringatan, bahaya) dan
+   --color-brand-ink tetap konstan. Dimuat setelah tokens.css dan components.css.
+
+   Terang : aksen ~tone 40 (putih di atas aksen >= 5:1), latar/permukaan tone 94-98.
+   Gelap  : aksen ~tone 80 pastel, teks-di-aksen gelap (--color-text-on-brand diganti),
+            permukaan tone 8-16 bernuansa rona palet.
+   Seluruh pasangan teks/latar utama diuji >= 4.5:1 (WCAG AA); lihat style-guide.html.
+   ========================================================================== */
+
+/* Mint (seed #7FB69E) */
+[data-palette="mint"] {
+  --color-bg: #f5fcf9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9f7f1;
+  --color-border: #d1e6dd;
+  --color-text-secondary: #53655d;
+  --color-text-tertiary: #5e6e67;
+  --color-brand-primary: #2f7456;
+  --color-brand-primary-hover: #235741;
+  --color-brand-secondary: #2f7456;
+  --color-brand-secondary-hover: #235741;
+  --color-brand-secondary-text: #2f7456;
+  --color-link: #2f7456;
+}
+[data-theme="dark"][data-palette="mint"],
+[data-theme="dark"] [data-palette="mint"] {
+  --color-bg: #101915;
+  --color-surface: #17231e;
+  --color-surface-muted: #21302a;
+  --color-border: #364a41;
+  --color-text-secondary: #bac9c3;
+  --color-text-tertiary: #94a89f;
+  --color-brand-primary: #a4eacc;
+  --color-brand-primary-hover: #bdefda;
+  --color-brand-secondary: #a4eacc;
+  --color-brand-secondary-hover: #bdefda;
+  --color-brand-secondary-text: #a4eacc;
+  --color-link: #a4eacc;
+  --color-text-on-brand: #0e251b;
+}
+
+/* Sky (seed #84A9F8) */
+[data-palette="sky"] {
+  --color-bg: #f5f7fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9edf7;
+  --color-border: #d1d7e6;
+  --color-text-secondary: #535865;
+  --color-text-tertiary: #5e636e;
+  --color-brand-primary: #3660ba;
+  --color-brand-primary-hover: #2d4f9a;
+  --color-brand-secondary: #3660ba;
+  --color-brand-secondary-hover: #2d4f9a;
+  --color-brand-secondary-text: #3660ba;
+  --color-link: #3660ba;
+}
+[data-theme="dark"][data-palette="sky"],
+[data-theme="dark"] [data-palette="sky"] {
+  --color-bg: #101319;
+  --color-surface: #171b23;
+  --color-surface-muted: #212630;
+  --color-border: #363c4a;
+  --color-text-secondary: #babfc9;
+  --color-text-tertiary: #949ba8;
+  --color-brand-primary: #9db7f1;
+  --color-brand-primary-hover: #b8cbf5;
+  --color-brand-secondary: #9db7f1;
+  --color-brand-secondary-hover: #b8cbf5;
+  --color-brand-secondary-text: #9db7f1;
+  --color-link: #9db7f1;
+  --color-text-on-brand: #0e1525;
+}
+
+/* Peach (seed #F4A688) */
+[data-palette="peach"] {
+  --color-bg: #fcf7f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7ede9;
+  --color-border: #e6d7d1;
+  --color-text-secondary: #655853;
+  --color-text-tertiary: #6e625e;
+  --color-brand-primary: #a54b27;
+  --color-brand-primary-hover: #843c1f;
+  --color-brand-secondary: #a54b27;
+  --color-brand-secondary-hover: #843c1f;
+  --color-brand-secondary-text: #a54b27;
+  --color-link: #a54b27;
+}
+[data-theme="dark"][data-palette="peach"],
+[data-theme="dark"] [data-palette="peach"] {
+  --color-bg: #191210;
+  --color-surface: #231b17;
+  --color-surface-muted: #302621;
+  --color-border: #4a3b36;
+  --color-text-secondary: #c9bfba;
+  --color-text-tertiary: #a89a94;
+  --color-brand-primary: #f1b59d;
+  --color-brand-primary-hover: #f5c9b8;
+  --color-brand-secondary: #f1b59d;
+  --color-brand-secondary-hover: #f5c9b8;
+  --color-brand-secondary-text: #f1b59d;
+  --color-link: #f1b59d;
+  --color-text-on-brand: #25150e;
+}
+
+/* Lavender (seed #B39DDB) */
+[data-palette="lavender"] {
+  --color-bg: #f8f5fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eee9f7;
+  --color-border: #d9d1e6;
+  --color-text-secondary: #5a5365;
+  --color-text-tertiary: #645e6e;
+  --color-brand-primary: #744fb0;
+  --color-brand-primary-hover: #624294;
+  --color-brand-secondary: #744fb0;
+  --color-brand-secondary-hover: #624294;
+  --color-brand-secondary-text: #744fb0;
+  --color-link: #744fb0;
+}
+[data-theme="dark"][data-palette="lavender"],
+[data-theme="dark"] [data-palette="lavender"] {
+  --color-bg: #131019;
+  --color-surface: #1c1723;
+  --color-surface-muted: #272130;
+  --color-border: #3d364a;
+  --color-text-secondary: #c0bac9;
+  --color-text-tertiary: #9c94a8;
+  --color-brand-primary: #bfa6e7;
+  --color-brand-primary-hover: #d1bfee;
+  --color-brand-secondary: #bfa6e7;
+  --color-brand-secondary-hover: #d1bfee;
+  --color-brand-secondary-text: #bfa6e7;
+  --color-link: #bfa6e7;
+  --color-text-on-brand: #170e25;
+}
+
+/* Sakura (seed #E8A0BF) */
+[data-palette="sakura"] {
+  --color-bg: #fcf5f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7e9ef;
+  --color-border: #e6d1db;
+  --color-text-secondary: #65535b;
+  --color-text-tertiary: #6e5e66;
+  --color-brand-primary: #a63a6e;
+  --color-brand-primary-hover: #88305a;
+  --color-brand-secondary: #a63a6e;
+  --color-brand-secondary-hover: #88305a;
+  --color-brand-secondary-text: #a63a6e;
+  --color-link: #a63a6e;
+}
+[data-theme="dark"][data-palette="sakura"],
+[data-theme="dark"] [data-palette="sakura"] {
+  --color-bg: #191014;
+  --color-surface: #23171d;
+  --color-surface-muted: #302129;
+  --color-border: #4a363f;
+  --color-text-secondary: #c9bac2;
+  --color-text-tertiary: #a8949e;
+  --color-brand-primary: #eda1c6;
+  --color-brand-primary-hover: #f2bad5;
+  --color-brand-secondary: #eda1c6;
+  --color-brand-secondary-hover: #f2bad5;
+  --color-brand-secondary-text: #eda1c6;
+  --color-link: #eda1c6;
+  --color-text-on-brand: #250e19;
+}
+
+/* Butter (seed #F2D27A) */
+[data-palette="butter"] {
+  --color-bg: #fcfaf5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f3e9;
+  --color-border: #e6e0d1;
+  --color-text-secondary: #656053;
+  --color-text-tertiary: #6e6a5e;
+  --color-brand-primary: #7e6216;
+  --color-brand-primary-hover: #5b4710;
+  --color-brand-secondary: #7e6216;
+  --color-brand-secondary-hover: #5b4710;
+  --color-brand-secondary-text: #7e6216;
+  --color-link: #7e6216;
+}
+[data-theme="dark"][data-palette="butter"],
+[data-theme="dark"] [data-palette="butter"] {
+  --color-bg: #191610;
+  --color-surface: #232017;
+  --color-surface-muted: #302c21;
+  --color-border: #4a4536;
+  --color-text-secondary: #c9c5ba;
+  --color-text-tertiary: #a8a394;
+  --color-brand-primary: #f1db9d;
+  --color-brand-primary-hover: #f5e4b8;
+  --color-brand-secondary: #f1db9d;
+  --color-brand-secondary-hover: #f5e4b8;
+  --color-brand-secondary-text: #f1db9d;
+  --color-link: #f1db9d;
+  --color-text-on-brand: #251f0e;
+}
+
+/* Aqua (seed #7ED3D8) */
+[data-palette="aqua"] {
+  --color-bg: #f5fcfc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9f6f7;
+  --color-border: #d1e5e6;
+  --color-text-secondary: #536465;
+  --color-text-tertiary: #5e6d6e;
+  --color-brand-primary: #1e7276;
+  --color-brand-primary-hover: #155256;
+  --color-brand-secondary: #1e7276;
+  --color-brand-secondary-hover: #155256;
+  --color-brand-secondary-text: #1e7276;
+  --color-link: #1e7276;
+}
+[data-theme="dark"][data-palette="aqua"],
+[data-theme="dark"] [data-palette="aqua"] {
+  --color-bg: #101819;
+  --color-surface: #172323;
+  --color-surface-muted: #212f30;
+  --color-border: #36494a;
+  --color-text-secondary: #bac8c9;
+  --color-text-tertiary: #94a7a8;
+  --color-brand-primary: #9dedf1;
+  --color-brand-primary-hover: #b8f2f5;
+  --color-brand-secondary: #9dedf1;
+  --color-brand-secondary-hover: #b8f2f5;
+  --color-brand-secondary-text: #9dedf1;
+  --color-link: #9dedf1;
+  --color-text-on-brand: #0e2425;
+}
+
+/* Lilac (seed #C9A2E8) */
+[data-palette="lilac"] {
+  --color-bg: #fbf5fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3e9f7;
+  --color-border: #e1d1e6;
+  --color-text-secondary: #615365;
+  --color-text-tertiary: #6a5e6e;
+  --color-brand-primary: #8c43a3;
+  --color-brand-primary-hover: #733786;
+  --color-brand-secondary: #8c43a3;
+  --color-brand-secondary-hover: #733786;
+  --color-brand-secondary-text: #8c43a3;
+  --color-link: #8c43a3;
+}
+[data-theme="dark"][data-palette="lilac"],
+[data-theme="dark"] [data-palette="lilac"] {
+  --color-bg: #171019;
+  --color-surface: #201723;
+  --color-surface-muted: #2d2130;
+  --color-border: #45364a;
+  --color-text-secondary: #c6bac9;
+  --color-text-tertiary: #a394a8;
+  --color-brand-primary: #d9a4ea;
+  --color-brand-primary-hover: #e4bdef;
+  --color-brand-secondary: #d9a4ea;
+  --color-brand-secondary-hover: #e4bdef;
+  --color-brand-secondary-text: #d9a4ea;
+  --color-link: #d9a4ea;
+  --color-text-on-brand: #200e25;
+}
