@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="sakura" data-theme="light" data-device="regular">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Galeri Uji A2UI — Dasa Design System v2</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .a2ui-gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    @media (min-width: 768px) {
+      .a2ui-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1200px) {
+      .a2ui-gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .a2ui-gallery-card {
+      min-width: 0;
+    }
+    .a2ui-gallery-card .sidebar {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-height: 0;
+    }
+    .a2ui-gallery-card .app-shell {
+      min-height: 0;
+    }
+    .a2ui-gallery-card figure.media {
+      margin: 0;
+      max-width: 100%;
+    }
+    .a2ui-gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: flex-end;
+      margin-bottom: var(--space-6);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" style="padding-inline: 0;">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3);">
+      <span class="navbar__brand">Dasa UI v2 &times; A2UI</span>
+      <nav class="navbar__links" aria-label="Navigasi galeri">
+        <a href="../a2ui-overview.html">Mengenal A2UI</a>
+        <a href="../a2ui-guide.html">Panduan &amp; Demo</a>
+        <a href="./gallery.html" aria-current="page">Galeri 36 Komponen</a>
+        <a href="../style-guide.html">Style Guide</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="padding-block: var(--space-6);">
+    <header class="stack" style="margin-bottom: var(--space-5);">
+      <h1 class="text--h2">Galeri Uji A2UI v1.0 &times; Dasa UI v2</h1>
+      <p class="text--body">Seluruh 36 komponen (18 Dasa Basic + 18 Dasa Extensions) dirender langsung dari fixture JSON A2UI melalui <code>v2/a2ui/mapping.json</code>.</p>
+    </header>
+
+    <section class="a2ui-gallery-controls" aria-label="Pengaturan tampilan galeri">
+      <div class="field">
+        <label class="field__label" for="ctrl-palette">Palet</label>
+        <select id="ctrl-palette" class="field__select">
+          <option value="">Dasa Default</option>
+          <option value="sakura" selected>Sakura</option>
+          <option value="mint">Mint</option>
+          <option value="sky">Sky</option>
+          <option value="peach">Peach</option>
+          <option value="lavender">Lavender</option>
+          <option value="butter">Butter</option>
+          <option value="aqua">Aqua</option>
+          <option value="lilac">Lilac</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="ctrl-theme">Tema</label>
+        <select id="ctrl-theme" class="field__select">
+          <option value="light" selected>Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="ctrl-device">Perangkat</label>
+        <select id="ctrl-device" class="field__select">
+          <option value="compact">Compact</option>
+          <option value="regular" selected>Regular</option>
+          <option value="large">Large</option>
+          <option value="tv">TV</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="gallery-root" class="a2ui-gallery-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="../dasa-ui.js"></script>
+  <script src="./renderer.js"></script>
+  <script>
+    (function () {
+      var rootEl = document.documentElement;
+      var galleryRoot = document.getElementById("gallery-root");
+
+      function bindSelect(id, attr) {
+        var el = document.getElementById(id);
+        el.addEventListener("change", function () {
+          if (el.value) rootEl.setAttribute(attr, el.value);
+          else rootEl.removeAttribute(attr);
+        });
+      }
+      bindSelect("ctrl-palette", "data-palette");
+      bindSelect("ctrl-theme", "data-theme");
+      bindSelect("ctrl-device", "data-device");
+
+      Promise.all([
+        fetch("./mapping.json").then(function (r) { return r.json(); }),
+        fetch("./fixtures-bundle.json").then(function (r) { return r.json(); })
+      ]).then(function (res) {
+        var mapping = res[0];
+        var bundle = res[1];
+        if (mapping.components && mapping.components.Icon) {
+          mapping.components.Icon.spritePath = "../icons.svg";
+        }
+        var items = (bundle.index || []).map(function (name) {
+          return { name: name, payload: bundle.fixtures[name] };
+        });
+        items.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "card a2ui-gallery-card";
+          card.setAttribute("data-fixture", item.name);
+
+          var body = document.createElement("div");
+          body.className = "card__body stack";
+
+          var title = document.createElement("h2");
+          title.className = "text--h5";
+          title.textContent = item.name;
+          body.appendChild(title);
+
+          var mount = document.createElement("div");
+          body.appendChild(mount);
+          card.appendChild(body);
+          galleryRoot.appendChild(card);
+
+          window.DasaA2UIRenderer.renderSurface(mount, item.payload, mapping);
+        });
+        galleryRoot.setAttribute("data-gallery-ready", String(items.length));
+      });
+    })();
+  </script>
+</body>
+</html>

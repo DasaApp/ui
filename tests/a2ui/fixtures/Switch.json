@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-sw",
+  "root": "sw1",
+  "components": {
+    "sw1": {
+      "component": "Switch",
+      "label": "Mode Gelap",
+      "value": false
+    }
+  }
+}

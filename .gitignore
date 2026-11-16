@@ -1,0 +1,16 @@
+# RAKIT: berisi token API (workspace.json) - JANGAN di-commit
+.rakit/
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Artefak E2E: video MP4 & trace disimpan lokal saja
+tests/e2e/artifacts/
+
+# >>> RAKIT: video bukti uji tetap di proyek, jangan di-commit
+*.mp4
+*.webm
+# <<< RAKIT

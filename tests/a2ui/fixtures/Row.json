@@ -1,0 +1,25 @@
+{
+  "surfaceId": "fx-row",
+  "root": "row1",
+  "components": {
+    "row1": {
+      "component": "Row",
+      "justify": "spaceBetween",
+      "align": "center",
+      "children": [
+        "r_t1",
+        "r_t2"
+      ]
+    },
+    "r_t1": {
+      "component": "Text",
+      "text": "Kiri",
+      "variant": "body"
+    },
+    "r_t2": {
+      "component": "Text",
+      "text": "Kanan",
+      "variant": "caption"
+    }
+  }
+}

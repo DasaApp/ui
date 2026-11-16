@@ -1,0 +1,24 @@
+{
+  "surfaceId": "fx-sidebar",
+  "root": "sb1",
+  "components": {
+    "sb1": {
+      "component": "Sidebar",
+      "brand": "Dasa",
+      "sections": [
+        {
+          "title": "Utama",
+          "items": [
+            {
+              "label": "Dashboard",
+              "active": true
+            },
+            {
+              "label": "Pengaturan"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

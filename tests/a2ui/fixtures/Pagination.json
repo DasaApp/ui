@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-page",
+  "root": "pg1",
+  "components": {
+    "pg1": {
+      "component": "Pagination",
+      "currentPage": 2,
+      "totalPages": 4
+    }
+  }
+}

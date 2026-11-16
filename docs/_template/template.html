@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE}}</title>
+<script>
+  /* Terapkan tema tersimpan sebelum render agar tidak berkedip. */
+  (function () {
+    try {
+      var t = localStorage.getItem("dasa-doc-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <header class="doc-topbar">
+    <button type="button" class="doc-btn doc-toc-open" id="toc-open" aria-expanded="false" aria-controls="doc-toc">&#9776; Daftar isi</button>
+    <span class="doc-topbar__title">{{TITLE}}</span>
+    <div class="doc-tools">
+      <button type="button" class="doc-btn" id="theme-toggle" aria-label="Ganti tema">Tema: Otomatis</button>
+      <button type="button" class="doc-btn" id="print-btn">Cetak</button>
+    </div>
+  </header>
+
+  <aside class="doc-toc" id="doc-toc" aria-label="Daftar isi">
+    <p class="doc-toc__label">Daftar isi</p>
+    <nav>
+{{TOC}}
+    </nav>
+  </aside>
+  <div class="doc-backdrop" id="toc-backdrop"></div>
+
+  <main class="doc-main" id="isi">
+    <header class="doc-head">
+      <p class="doc-eyebrow">{{EYEBROW}}</p>
+      <h1>{{TITLE}}</h1>
+      <p class="doc-subtitle">{{SUBTITLE}}</p>
+      <p class="doc-meta">{{META}}</p>
+    </header>
+{{BODY}}
+  </main>
+</div>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

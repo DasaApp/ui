@@ -1,0 +1,27 @@
+{
+  "surfaceId": "fx-tabs",
+  "root": "tab1",
+  "components": {
+    "tab1": {
+      "component": "Tabs",
+      "tabs": [
+        {
+          "title": "Ringkasan",
+          "child": "tb1"
+        },
+        {
+          "title": "Detail",
+          "child": "tb2"
+        }
+      ]
+    },
+    "tb1": {
+      "component": "Text",
+      "text": "Konten ringkasan"
+    },
+    "tb2": {
+      "component": "Text",
+      "text": "Konten detail"
+    }
+  }
+}

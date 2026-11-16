@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dasa.design/a2ui/v1_0/dasa-extensions.json",
+  "catalogId": "https://dasa.design/a2ui/v1_0/dasa-extensions.json",
+  "extends": "https://dasa.design/a2ui/v1_0/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Dasa UI Extensions",
+  "description": "Ekstensi katalog A2UI v1.0 untuk komponen khas Dasa Design System v2 dan palet pastel (kontrak agen, terpisah dari pemetaan kelas CSS renderer).",
+  "instructions": "Gunakan komponen ekstensi ini saat membangun antarmuka aplikasi lengkap di Dasa Design System v2 (seperti AppShell, Navbar, Sidebar, Table, Stat, Alert, Toast, Badge, Avatar, Switch, dan palet pastel). Tetap utamakan komponen Dasa Basic untuk tata letak dan input dasar.",
+  "surfaceExtensions": {
+    "palette": {
+      "type": "string",
+      "description": "Palet pastel lembut Dasa UI v2 untuk surface aplikasi.",
+      "enum": ["mint", "sky", "peach", "lavender", "sakura", "butter", "aqua", "lilac"],
+      "default": "sakura"
+    },
+    "theme": {
+      "type": "string",
+      "description": "Mode tema warna surface.",
+      "enum": ["light", "dark"],
+      "default": "light"
+    },
+    "device": {
+      "type": "string",
+      "description": "Profil perangkat target untuk kepadatan spasi dan fokus D-pad.",
+      "enum": ["compact", "regular", "large", "tv"],
+      "default": "regular"
+    }
+  },
+  "components": {
+    "Navbar": {
+      "type": "object",
+      "allowedParents": ["Surface", "AppShell", "Column"],
+      "description": "Bilah navigasi atas berisi merek dan tautan/aksi utama.",
+      "properties": {
+        "component": { "const": "Navbar" },
+        "brand": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+              "action": { "$ref": "common_types.json#/$defs/Action" },
+              "active": { "type": "boolean" }
+            },
+            "required": ["label"]
+          }
+        },
+        "actions": { "$ref": "common_types.json#/$defs/ChildList" }
+      },
+      "required": ["component", "brand"]
+    },
+    "Sidebar": {
+      "type": "object",
+      "allowedParents": ["Surface", "AppShell"],
+      "description": "Panel navigasi samping dengan daftar grup tautan dan footer opsional.",
+      "properties": {
+        "component": { "const": "Sidebar" },
+        "brand": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+                    "icon": { "type": "string" },
+                    "action": { "$ref": "common_types.json#/$defs/Action" },
+                    "active": { "type": "boolean" }
+                  },
+                  "required": ["label"]
+                }
+              }
+            },
+            "required": ["items"]
+          }
+        },
+        "footer": { "$ref": "common_types.json#/$defs/Child" }
+      },
+      "required": ["component", "sections"]
+    },
+    "AppShell": {
+      "type": "object",
+      "allowedParents": ["Surface"],
+      "description": "Kerangka tata letak aplikasi lengkap dengan Sidebar responsif, topbar, dan area konten utama.",
+      "properties": {
+        "component": { "const": "AppShell" },
+        "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "sidebar": { "$ref": "common_types.json#/$defs/Child" },
+        "content": { "$ref": "common_types.json#/$defs/Child" },
+        "contained": { "type": "boolean", "default": false }
+      },
+      "required": ["component", "sidebar", "content"]
+    },
+    "Accordion": {
+      "type": "object",
+      "description": "Panel lipat (collapsible) semantik untuk FAQ atau rincian bertahap.",
+      "properties": {
+        "component": { "const": "Accordion" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+              "content": { "$ref": "common_types.json#/$defs/Child" },
+              "open": { "type": "boolean", "default": false }
+            },
+            "required": ["title", "content"]
+          }
+        }
+      },
+      "required": ["component", "items"]
+    },
+    "Dropdown": {
+      "type": "object",
+      "description": "Menu tarik-turun kontekstual yang dipicu tombol.",
+      "properties": {
+        "component": { "const": "Dropdown" },
+        "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "align": { "type": "string", "enum": ["start", "end"], "default": "start" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+              "action": { "$ref": "common_types.json#/$defs/Action" }
+            },
+            "required": ["label"]
+          }
+        }
+      },
+      "required": ["component", "label", "items"]
+    },
+    "Avatar": {
+      "type": "object",
+      "description": "Foto profil atau inisial pengguna berbentuk lingkaran.",
+      "properties": {
+        "component": { "const": "Avatar" },
+        "name": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "url": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "size": { "type": "string", "enum": ["sm", "md", "lg"], "default": "md" }
+      },
+      "required": ["component", "name"]
+    },
+    "Badge": {
+      "type": "object",
+      "description": "Label status singkat atau penghitung kecil.",
+      "properties": {
+        "component": { "const": "Badge" },
+        "text": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "variant": {
+          "type": "string",
+          "enum": ["primary", "secondary", "success", "warning", "danger"],
+          "default": "primary"
+        }
+      },
+      "required": ["component", "text"]
+    },
+    "Alert": {
+      "type": "object",
+      "description": "Kotak pemberitahuan status di dalam alur halaman.",
+      "properties": {
+        "component": { "const": "Alert" },
+        "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "message": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "variant": {
+          "type": "string",
+          "enum": ["info", "success", "warning", "danger"],
+          "default": "info"
+        },
+        "dismissible": { "type": "boolean", "default": false }
+      },
+      "required": ["component", "message"]
+    },
+    "Toast": {
+      "type": "object",
+      "allowedParents": ["Surface"],
+      "description": "Notifikasi mengambang sementara pada region tertentu.",
+      "properties": {
+        "component": { "const": "Toast" },
+        "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "message": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "variant": {
+          "type": "string",
+          "enum": ["info", "success", "warning", "danger"],
+          "default": "info"
+        },
+        "position": {
+          "type": "string",
+          "enum": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right", "center"],
+          "default": "bottom-right"
+        },
+        "durationMs": { "type": "integer", "minimum": 0, "default": 4000 }
+      },
+      "required": ["component", "message"]
+    },
+    "EmptyState": {
+      "type": "object",
+      "description": "Tampilan keadaan kosong dengan ikon, judul, deskripsi, dan aksi opsional.",
+      "properties": {
+        "component": { "const": "EmptyState" },
+        "icon": { "type": "string" },
+        "title": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "description": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "action": { "$ref": "common_types.json#/$defs/Child" }
+      },
+      "required": ["component", "title"]
+    },
+    "Skeleton": {
+      "type": "object",
+      "description": "Placeholder animasi saat data sedang dimuat.",
+      "properties": {
+        "component": { "const": "Skeleton" },
+        "variant": { "type": "string", "enum": ["text", "circle", "block"], "default": "text" }
+      },
+      "required": ["component"]
+    },
+    "Stat": {
+      "type": "object",
+      "description": "Kartu metrik KPI ringkas berisi nilai dan label.",
+      "properties": {
+        "component": { "const": "Stat" },
+        "value": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "label": { "$ref": "common_types.json#/$defs/DynamicString" }
+      },
+      "required": ["component", "value", "label"]
+    },
+    "Table": {
+      "type": "object",
+      "description": "Tabel data terstruktur dengan pengguliran horizontal aman di mobile.",
+      "properties": {
+        "component": { "const": "Table" },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": { "type": "string" },
+              "label": { "$ref": "common_types.json#/$defs/DynamicString" }
+            },
+            "required": ["key", "label"]
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "stickyHeader": { "type": "boolean", "default": false }
+      },
+      "required": ["component", "columns", "rows"]
+    },
+    "Pagination": {
+      "type": "object",
+      "description": "Kontrol navigasi halaman untuk daftar atau tabel data.",
+      "properties": {
+        "component": { "const": "Pagination" },
+        "currentPage": { "type": "integer", "minimum": 1 },
+        "totalPages": { "type": "integer", "minimum": 1 },
+        "onPageChange": { "$ref": "common_types.json#/$defs/Action" }
+      },
+      "required": ["component", "currentPage", "totalPages"]
+    },
+    "Breadcrumb": {
+      "type": "object",
+      "description": "Jejak navigasi hierarkis lokasi halaman saat ini.",
+      "properties": {
+        "component": { "const": "Breadcrumb" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+              "action": { "$ref": "common_types.json#/$defs/Action" }
+            },
+            "required": ["label"]
+          }
+        }
+      },
+      "required": ["component", "items"]
+    },
+    "Tooltip": {
+      "type": "object",
+      "description": "Teks petunjuk singkat saat elemen pemicu diarahkan atau difokuskan.",
+      "properties": {
+        "component": { "const": "Tooltip" },
+        "text": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "child": { "$ref": "common_types.json#/$defs/Child" }
+      },
+      "required": ["component", "text", "child"]
+    },
+    "Fieldset": {
+      "type": "object",
+      "allowedParents": ["Surface", "Column", "Card", "Modal"],
+      "description": "Pengelompokan semantik beberapa kontrol formulir dengan judul legend.",
+      "properties": {
+        "component": { "const": "Fieldset" },
+        "legend": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "hint": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "variant": { "type": "string", "enum": ["default", "muted", "plain"], "default": "default" },
+        "disabled": { "type": "boolean", "default": false },
+        "children": { "$ref": "common_types.json#/$defs/ChildList" }
+      },
+      "required": ["component", "legend", "children"]
+    },
+    "Switch": {
+      "type": "object",
+      "description": "Sakelar hidup/mati (toggle switch) untuk pengaturan biner.",
+      "properties": {
+        "component": { "const": "Switch" },
+        "label": { "$ref": "common_types.json#/$defs/DynamicString" },
+        "value": { "$ref": "common_types.json#/$defs/DynamicBoolean" },
+        "disabled": { "type": "boolean", "default": false }
+      },
+      "required": ["component", "label", "value"]
+    }
+  }
+}

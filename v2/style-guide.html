@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <title>Dasa Design System v2</title>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="styles.css" />
 <script src="dasa-ui.js" defer></script>
 <style>
@@ -55,7 +55,8 @@
       <h1 class="doc-title">Dasa Design System</h1>
       <p style="color:var(--color-text-secondary); max-width:640px;">PT Dasa Aprilindo Sentosa — system integration &amp; data technology. Diturunkan dari identitas visual <strong>daas.co.id</strong>: navy korporat, aksen biru &amp; oranye, tipografi Montserrat/DM&nbsp;Sans/Roboto. Token yang sama mendukung tema terang dan gelap.</p>
     </div>
-    <button class="theme-toggle" style="background: var(--color-surface); color: var(--color-heading); border-color: var(--color-border);" onclick="document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'); this.textContent = document.documentElement.getAttribute('data-theme')==='dark' ? '☾ Dark mode' : '☀ Light mode';">☀ Light mode</button>
+    <button id="theme-toggle-btn" class="theme-toggle" style="background: var(--color-surface); color: var(--color-heading); border-color: var(--color-border);" onclick="(function(btn){var root=document.documentElement;var cur=root.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var next=cur==='dark'?'light':'dark';root.setAttribute('data-theme',next);btn.textContent=next==='dark'?'☾ Dark mode':'☀ Light mode';})(this);">☀ Light mode</button>
+    <script>(function(){var btn=document.getElementById('theme-toggle-btn');if(!btn)return;var cur=document.documentElement.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');btn.textContent=cur==='dark'?'☾ Dark mode':'☀ Light mode';})();</script>
   </div>
 </header>
 
@@ -371,6 +372,23 @@
       <button class="tabs__link">Portofolio</button>
       <button class="tabs__link">Kontak</button>
     </div>
+    <h3 style="margin-top: var(--space-6);">Tab Interaktif ARIA (<code>.tabs-group</code>)</h3>
+    <div class="tabs-group" id="demo-tabs-group">
+      <div class="tabs" role="tablist" aria-label="Contoh tab interaktif">
+        <button type="button" class="tabs__link tabs__link--active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Ringkasan</button>
+        <button type="button" class="tabs__link" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">Spesifikasi</button>
+        <button type="button" class="tabs__link" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">Riwayat</button>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+        <p style="margin:0;">Panel Ringkasan: ikhtisar modul dan kesiapan produksi.</p>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+        <p style="margin:0;">Panel Spesifikasi: skema komponen, properti, dan batasan ARIA.</p>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+        <p style="margin:0;">Panel Riwayat: catatan revisi versi terbaru.</p>
+      </div>
+    </div>
   </section>
 
   <section class="doc-section">
@@ -421,6 +439,22 @@
         </div>
       </div>
     </div>
+    <div style="margin-top: var(--space-4);">
+      <button type="button" class="btn btn--outline btn--sm" id="btn-open-demo-dialog" data-modal-open="demo-dialog">Buka Modal Interaktif (&lt;dialog&gt;)</button>
+    </div>
+    <dialog id="demo-dialog" class="modal" aria-labelledby="demo-dialog-title">
+      <div class="modal__header">
+        <h4 class="modal__title" id="demo-dialog-title">Konfirmasi Aksi A2UI</h4>
+        <button type="button" class="modal__close" data-modal-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p style="margin:0;">Modal interaktif berbasis <code>&lt;dialog&gt;</code> dengan <em>focus trap</em> dan pemulihan fokus otomatis lewat <code>dasa-ui.js</code>.</p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost btn--sm" data-modal-close>Batal</button>
+        <button type="button" class="btn btn--primary btn--sm" id="demo-dialog-confirm" data-modal-close>Setuju</button>
+      </div>
+    </dialog>
   </section>
 
   <section class="doc-section">
@@ -647,8 +681,18 @@ DasaUI.toast.position = "top-right";</code></pre>
       <span class="hide-mobile text-muted">Teks ini hanya tampil di tablet ke atas.</span>
       <span class="show-mobile text-muted">Teks ini hanya tampil di mobile.</span>
     </div>
+    <h3 style="margin-top: var(--space-6);">Wadah adaptif (<code>.surface</code> dengan Container Query)</h3>
+    <p>Panel <code>.surface</code> selebar maks. 360 px di bawah ini meruntuhkan <code>.grid--3</code> menjadi 1 kolom berdasarkan lebar wadahnya (<code>@container</code>), meski halaman dibuka pada layar desktop lebar.</p>
+    <div id="demo-surface-narrow" class="surface" style="max-width: 360px; padding: var(--space-4); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-muted);">
+      <div class="grid grid--3" style="gap: var(--space-3);">
+        <div class="card"><h4 style="margin-top:0;">Panel A</h4><p style="margin:0;">Kolom adaptif 1</p></div>
+        <div class="card"><h4 style="margin-top:0;">Panel B</h4><p style="margin:0;">Kolom adaptif 2</p></div>
+        <div class="card"><h4 style="margin-top:0;">Panel C</h4><p style="margin:0;">Kolom adaptif 3</p></div>
+      </div>
+    </div>
     <pre class="doc-code"><code>&lt;div class="stack"&gt;&lt;h3&gt;Judul&lt;/h3&gt;&lt;p&gt;Isi&lt;/p&gt;&lt;/div&gt;
-&lt;div class="cluster cluster--between"&gt;...&lt;/div&gt;</code></pre>
+&lt;div class="cluster cluster--between"&gt;...&lt;/div&gt;
+&lt;div class="surface"&gt;&lt;div class="grid grid--3"&gt;...&lt;/div&gt;&lt;/div&gt;</code></pre>
   </section>
 
   <section class="doc-section">
@@ -658,7 +702,225 @@ DasaUI.toast.position = "top-right";</code></pre>
       <li><strong>Kontras:</strong> oranye <code>#FF5F00</code> hanya ±3:1 di atas putih. Untuk <em>teks</em> oranye kecil di latar terang pakai <code>var(--color-brand-secondary-text)</code> (#C24100, ±5.2:1); eyebrow dan <code>.badge--secondary</code> sudah memakainya. Tombol oranye (teks putih tebal) pakai ukuran <code>btn--lg</code> atau 18px+ bila perlu AA penuh.</li>
       <li><strong>Penamaan tombol:</strong> <code>.btn--cta</code> = oranye (alias <code>.btn--primary</code>), <code>.btn--brand</code> = biru (alias <code>.btn--secondary</code>). Nama lama tetap berfungsi.</li>
       <li><strong>Lebar kartu:</strong> <code>.card--narrow</code> (40rem, alias <code>.card--form</code>) dan <code>.card--wide</code> (56rem).</li>
+      <li><strong>Profil perangkat (opsional):</strong> tambahkan atribut <code>data-device</code> bernilai <code>compact</code>, <code>regular</code>, <code>large</code>, atau <code>tv</code> pada <code>&lt;html&gt;</code> atau <code>.surface</code> untuk menyesuaikan skala teks, kepadatan, margin aman overscan, dan cincin fokus D-pad TV.</li>
     </ul>
+  </section>
+
+  <section class="doc-section" id="a2ui-text-divider">
+    <h2>A2UI Text &amp; Divider</h2>
+    <p>Kelas varian tipografi A2UI (<code>.text--h1</code> s.d. <code>.text--h5</code>, <code>.text--body</code>, <code>.text--caption</code>) dan garis pemisah (<code>.divider</code> horizontal serta <code>.divider--vertical</code> vertikal).</p>
+    <div class="card">
+      <div class="stack stack--sm">
+        <span class="text--h1">Varian H1</span>
+        <span class="text--h2">Varian H2</span>
+        <span class="text--h3">Varian H3</span>
+        <span class="text--h4">Varian H4</span>
+        <span class="text--h5">Varian H5</span>
+        <p class="text--body">Ini teks varian body dengan font isi utama Dasa.</p>
+        <span class="text--caption">Ini teks varian caption (12px) untuk catatan kaki atau metadata.</span>
+      </div>
+      <hr class="divider" />
+      <div class="cluster">
+        <span>Item Kiri</span>
+        <span class="divider divider--vertical" role="separator" aria-orientation="vertical"></span>
+        <span>Item Tengah</span>
+        <span class="divider divider--vertical" role="separator" aria-orientation="vertical"></span>
+        <span>Item Kanan</span>
+      </div>
+    </div>
+    <pre class="doc-code"><code>&lt;span class="text--h3"&gt;Judul Varian&lt;/span&gt;
+&lt;p class="text--body"&gt;Isi paragraf.&lt;/p&gt;
+&lt;span class="text--caption"&gt;Catatan&lt;/span&gt;
+&lt;hr class="divider" /&gt;
+&lt;div class="cluster"&gt;&lt;span&gt;A&lt;/span&gt;&lt;span class="divider divider--vertical"&gt;&lt;/span&gt;&lt;span&gt;B&lt;/span&gt;&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-media">
+    <h2>A2UI Image &amp; Video</h2>
+    <p>Pembungkus <code>.media</code> menjaga rasio aspek (<code>.aspect-16-9</code>, <code>.aspect-4-3</code>, <code>.aspect-1-1</code>), batas ukuran (<code>.media--sm|md|lg</code>), dan pemotongan (<code>.fit-cover</code> / <code>.fit-contain</code>) tanpa pergeseran tata letak.</p>
+    <div class="grid grid--3">
+      <div class="stack stack--sm">
+        <div class="media aspect-16-9">
+          <img class="fit-cover" alt="Rasio 16:9" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23086ad8'/%3E%3Ctext x='80' y='50' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle'%3E16:9%3C/text%3E%3C/svg%3E" />
+        </div>
+        <span class="text--caption">16:9 (<code>.aspect-16-9</code>)</span>
+      </div>
+      <div class="stack stack--sm">
+        <div class="media aspect-4-3">
+          <img class="fit-contain" alt="Rasio 4:3 contain" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Crect width='120' height='90' fill='%23ff5f00'/%3E%3Ctext x='60' y='50' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle'%3E4:3%3C/text%3E%3C/svg%3E" />
+        </div>
+        <span class="text--caption">4:3 (<code>.fit-contain</code>)</span>
+      </div>
+      <div class="stack stack--sm">
+        <div class="media media--sm aspect-1-1">
+          <img class="fit-cover" alt="Rasio 1:1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23142b4f'/%3E%3Ctext x='50' y='55' fill='white' font-family='sans-serif' font-size='14' text-anchor='middle'%3E1:1%3C/text%3E%3C/svg%3E" />
+        </div>
+        <span class="text--caption">1:1 (<code>.media--sm</code>)</span>
+      </div>
+    </div>
+    <pre class="doc-code"><code>&lt;div class="media aspect-16-9"&gt;&lt;img class="fit-cover" src="..." alt="..." /&gt;&lt;/div&gt;
+&lt;div class="media media--md aspect-4-3"&gt;&lt;video class="fit-contain" controls&gt;...&lt;/video&gt;&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-icon">
+    <h2>A2UI Icon</h2>
+    <p>Ikon SVG dari sprite <code>v2/icons.svg</code> mewarisi <code>currentColor</code> dan memiliki tiga ukuran: <code>.icon--sm</code> (16 px), <code>.icon--md</code> (20 px), dan <code>.icon--lg</code> (24 px).</p>
+    <div class="cluster">
+      <button type="button" class="btn btn--primary btn--sm">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-search" /></svg>
+        Cari
+      </button>
+      <span class="badge badge--primary">
+        <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-check" /></svg>
+        &nbsp;Terverifikasi
+      </span>
+      <span class="cluster" style="color: var(--color-brand-primary);">
+        <svg class="icon icon--sm" aria-label="Info kecil"><use href="icons.svg#icon-info" /></svg>
+        <svg class="icon icon--md" aria-label="Kalender sedang"><use href="icons.svg#icon-calendar" /></svg>
+        <svg class="icon icon--lg" aria-label="Pengguna besar"><use href="icons.svg#icon-user" /></svg>
+      </span>
+    </div>
+    <pre class="doc-code"><code>&lt;svg class="icon icon--sm" aria-hidden="true"&gt;&lt;use href="icons.svg#icon-check" /&gt;&lt;/svg&gt;
+&lt;svg class="icon icon--md" aria-hidden="true"&gt;&lt;use href="icons.svg#icon-calendar" /&gt;&lt;/svg&gt;
+&lt;svg class="icon icon--lg" aria-hidden="true"&gt;&lt;use href="icons.svg#icon-user" /&gt;&lt;/svg&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-audio">
+    <h2>A2UI AudioPlayer</h2>
+    <p>Pembungkus <code>.audio-player</code> menata elemen audio agar selaras token permukaan/border Dasa UI, aman di 320 px, dan memenuhi target sentuh 44 px pada perangkat sentuh.</p>
+    <div class="audio-player">
+      <div class="audio-player__header">
+        <span class="audio-player__title">Ringkasan Suara Harian</span>
+        <span class="audio-player__meta">01:45</span>
+      </div>
+      <audio controls preload="none" aria-label="Ringkasan Suara Harian"></audio>
+    </div>
+    <pre class="doc-code"><code>&lt;div class="audio-player"&gt;
+  &lt;div class="audio-player__header"&gt;
+    &lt;span class="audio-player__title"&gt;Judul Audio&lt;/span&gt;
+    &lt;span class="audio-player__meta"&gt;01:45&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;audio controls preload="none" src="..."&gt;&lt;/audio&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-row-column">
+    <h2>A2UI Row &amp; Column (align, justify, weight)</h2>
+    <p>Pengubah tata letak untuk <code>.cluster</code> (Row) dan <code>.stack</code> (Column): <code>.items-*</code> (align), <code>.justify-*</code> (justify), dan <code>.flex-1|2|3|auto</code> / <code>.weight-1|2|3|auto</code> (proporsi ruang).</p>
+    <div class="stack stack--sm">
+      <div class="cluster items-center justify-between" style="padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface);">
+        <span class="badge badge--primary">Kiri</span>
+        <span class="badge badge--secondary">Kanan</span>
+      </div>
+      <div class="cluster items-stretch">
+        <div class="card flex-1" style="padding: var(--space-3);"><span class="text--caption">weight-1</span></div>
+        <div class="card flex-2" style="padding: var(--space-3);"><span class="text--caption">weight-2 (2&times;)</span></div>
+      </div>
+    </div>
+    <pre class="doc-code"><code>&lt;div class="cluster items-center justify-between"&gt;...&lt;/div&gt;
+&lt;div class="cluster items-stretch"&gt;
+  &lt;div class="flex-1"&gt;1 bagian&lt;/div&gt;
+  &lt;div class="flex-2"&gt;2 bagian&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-list">
+    <h2>A2UI List</h2>
+    <p>Daftar berbaris (<code>.list--divided</code>), berkartu (<code>.list--cards</code>), horizontal (<code>.list--horizontal</code>), dan dapat digulir (<code>.list--scrollable</code>) untuk templat <code>children</code> berulang.</p>
+    <div class="grid grid--2">
+      <ul class="list list--divided">
+        <li class="list__item"><span>Sinkronisasi Basis Data</span><span class="badge badge--primary">Aktif</span></li>
+        <li class="list__item"><span>Alur ETL Harian</span><span class="badge badge--secondary">Selesai</span></li>
+        <li class="list__item"><span>Audit Keamanan</span><span class="badge">Terjadwal</span></li>
+      </ul>
+      <ul class="list list--cards">
+        <li class="list__item"><span>Penerbangan GA-402</span><strong>08:30</strong></li>
+        <li class="list__item"><span>Penerbangan SQ-953</span><strong>11:15</strong></li>
+      </ul>
+    </div>
+    <pre class="doc-code"><code>&lt;ul class="list list--divided"&gt;
+  &lt;li class="list__item"&gt;&lt;span&gt;Item 1&lt;/span&gt;&lt;span class="badge"&gt;Aktif&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ul class="list list--cards"&gt;...&lt;/ul&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-form-inputs">
+    <h2>A2UI Validasi Form, DateTimeInput, &amp; Slider</h2>
+    <p>Keadaan galat standar (<code>.field--error</code>, <code>aria-invalid</code>, <code>.field__error</code>, <code>.field__hint</code>), input tanggal/waktu terstandar, dan komponen rentang <code>.slider</code>.</p>
+    <div class="grid grid--2">
+      <div class="field field--error">
+        <label for="a2ui-err-input">Email Kontak</label>
+        <input id="a2ui-err-input" type="email" value="salah@" aria-invalid="true" aria-describedby="a2ui-err-msg" />
+        <p class="field__error" id="a2ui-err-msg">Format alamat email tidak valid.</p>
+      </div>
+      <div class="field">
+        <label for="a2ui-date-input">Tanggal Jadwal (<code>DateTimeInput</code>)</label>
+        <input id="a2ui-date-input" type="date" value="2026-11-16" />
+        <p class="field__hint">Pilih tanggal pelaksanaan.</p>
+      </div>
+    </div>
+    <div class="field" style="max-width: 24rem;">
+      <label for="a2ui-slider-input">Batas Kuota (<code>Slider</code>)</label>
+      <input id="a2ui-slider-input" class="slider" type="range" min="0" max="100" value="65" />
+    </div>
+    <pre class="doc-code"><code>&lt;div class="field field--error"&gt;
+  &lt;label for="x"&gt;Email&lt;/label&gt;
+  &lt;input id="x" type="email" aria-invalid="true" /&gt;
+  &lt;p class="field__error"&gt;Pesan galat.&lt;/p&gt;
+&lt;/div&gt;
+&lt;input type="range" class="slider" min="0" max="100" value="50" /&gt;</code></pre>
+  </section>
+
+  <section class="doc-section" id="a2ui-choice-picker">
+    <h2>A2UI ChoicePicker</h2>
+    <p>Pemilihan satu opsi (<code>radio</code>) maupun banyak opsi (<code>checkbox</code>) murni CSS dalam tiga gaya: <code>.choice-chips</code>, <code>.choice-segmented</code>, dan <code>.choice-cards</code>.</p>
+    <div class="stack">
+      <div>
+        <p class="text--caption" style="margin-bottom: var(--space-2);">Chips (multi-pilihan)</p>
+        <div class="choice-chips">
+          <label><input type="checkbox" name="cp-chips" value="api" checked /><span>REST API</span></label>
+          <label><input type="checkbox" name="cp-chips" value="etl" /><span>Pipeline ETL</span></label>
+          <label><input type="checkbox" name="cp-chips" value="a2ui" /><span>A2UI Ready</span></label>
+        </div>
+      </div>
+      <div>
+        <p class="text--caption" style="margin-bottom: var(--space-2);">Segmented control (satu pilihan)</p>
+        <div class="choice-segmented">
+          <label><input type="radio" name="cp-seg" value="harian" checked /><span>Harian</span></label>
+          <label><input type="radio" name="cp-seg" value="mingguan" /><span>Mingguan</span></label>
+          <label><input type="radio" name="cp-seg" value="bulanan" /><span>Bulanan</span></label>
+        </div>
+      </div>
+      <div>
+        <p class="text--caption" style="margin-bottom: var(--space-2);">Choice cards (jadwal pengiriman)</p>
+        <div class="choice-cards">
+          <label>
+            <input type="radio" name="cp-card" value="sat-10" checked />
+            <strong>Sabtu 10:00</strong>
+            <span class="text--caption">Pengiriman pagi reguler</span>
+          </label>
+          <label>
+            <input type="radio" name="cp-card" value="sat-13" />
+            <strong>Sabtu 13:00</strong>
+            <span class="text--caption">Pengiriman siang cepat</span>
+          </label>
+          <label>
+            <input type="radio" name="cp-card" value="sun-09" />
+            <strong>Minggu 09:00</strong>
+            <span class="text--caption">Akhir pekan terjadwal</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <pre class="doc-code"><code>&lt;div class="choice-chips"&gt;
+  &lt;label&gt;&lt;input type="checkbox" checked /&gt;&lt;span&gt;Opsi A&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="choice-segmented"&gt;
+  &lt;label&gt;&lt;input type="radio" name="s" checked /&gt;&lt;span&gt;Satu&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="choice-cards"&gt;
+  &lt;label&gt;&lt;input type="radio" name="c" checked /&gt;&lt;strong&gt;Judul&lt;/strong&gt;&lt;/label&gt;
+&lt;/div&gt;</code></pre>
   </section>
 
   <section class="doc-section">

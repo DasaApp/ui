@@ -1,0 +1,10 @@
+{
+  "surfaceId": "fx-icon",
+  "root": "ic1",
+  "components": {
+    "ic1": {
+      "component": "Icon",
+      "name": "check"
+    }
+  }
+}

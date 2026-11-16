@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Harness luapan horizontal</title>
+<pre id="out">running</pre>
+<script>
+/* Dimuat oleh check_overflow.py. Parameter query: pages=a.html,b.html & widths=320,375 */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var pages = (q.get("pages") || "v2/style-guide.html").split(",");
+  var widths = (q.get("widths") || "320,375,768,1024,1440,1920").split(",").map(Number);
+  var results = [];
+
+  function label(e) {
+    var s = e.tagName.toLowerCase();
+    if (e.id) s += "#" + e.id;
+    if (e.className && typeof e.className === "string") s += "." + e.className.trim().split(/\s+/).slice(0, 2).join(".");
+    return s;
+  }
+
+  function run(page, w) {
+    return new Promise(function (resolve) {
+      var f = document.createElement("iframe");
+      f.style.cssText = "width:" + w + "px;height:900px;border:0";
+      f.src = "../../" + page;
+      document.body.appendChild(f);
+      f.onload = function () {
+        setTimeout(function () {
+          var d = f.contentDocument, de = d.documentElement, win = f.contentWindow, over = [];
+          d.querySelectorAll("body *").forEach(function (e) {
+            var r = e.getBoundingClientRect();
+            if (r.width <= 0 || r.right <= de.clientWidth + 1) return;
+            var p = e.parentElement;
+            while (p && p !== d.body) {
+              var o = win.getComputedStyle(p).overflowX;
+              if (o === "auto" || o === "scroll" || o === "hidden") return; /* dipotong/bisa digulir: bukan luapan halaman */
+              p = p.parentElement;
+            }
+            over.push(label(e) + " (kanan=" + Math.round(r.right) + ")");
+          });
+          var culprits = over.filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 6);
+          if (de.scrollWidth > de.clientWidth + 1 && !culprits.length) {
+            /* diagnostik: penyebab tersembunyi di balik kontainer ber-overflow; tampilkan semua yang melewati tepi */
+            d.querySelectorAll("*").forEach(function (e) {
+              var r = e.getBoundingClientRect();
+              if (r.width > 0 && r.right > de.clientWidth + 1) culprits.push("[tak-terpotong?] " + label(e) + " (kanan=" + Math.round(r.right) + ")");
+            });
+            /* teks tak terputus bisa melewati tepi walau kotak elemennya tidak */
+            var tw = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+            for (var n; (n = tw.nextNode());) {
+              if (!n.nodeValue.trim() || !n.parentElement) continue;
+              var rg = d.createRange(); rg.selectNodeContents(n);
+              var rr = rg.getBoundingClientRect();
+              if (rr.width > 0 && rr.right > de.clientWidth + 1)
+                culprits.push("[teks] " + label(n.parentElement) + " \"" + n.nodeValue.trim().slice(0, 24) + "\" (kanan=" + Math.round(rr.right) + ")");
+            }
+            /* urut menurut kanan terdekat dengan scrollWidth: pelaku sebenarnya paling dekat dengan nilainya */
+            culprits.sort(function (a, b) {
+              var ra = +/kanan=(\d+)/.exec(a)[1], rb = +/kanan=(\d+)/.exec(b)[1];
+              return Math.abs(ra - de.scrollWidth) - Math.abs(rb - de.scrollWidth);
+            });
+            culprits = culprits.slice(0, 8);
+          }
+          results.push({
+            page: page, width: w, scrollWidth: de.scrollWidth, clientWidth: de.clientWidth,
+            overflow: de.scrollWidth > de.clientWidth + 1,
+            culprits: culprits
+          });
+          f.remove();
+          resolve();
+        }, 1200);
+      };
+    });
+  }
+
+  (async function () {
+    for (var i = 0; i < pages.length; i++)
+      for (var j = 0; j < widths.length; j++) await run(pages[i], widths[j]);
+    document.getElementById("out").textContent = "RESULT" + JSON.stringify(results);
+  })();
+})();
+</script>

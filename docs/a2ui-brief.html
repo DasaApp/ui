@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brief A2UI: protokol UI untuk agen AI</title>
+<script>
+  /* Terapkan tema tersimpan sebelum render agar tidak berkedip. */
+  (function () {
+    try {
+      var t = localStorage.getItem("dasa-doc-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+/* Template dokumen Dasa — mandiri (tanpa CDN). Warna mengikuti token Dasa Design System. */
+:root {
+  --bg: #fffaf7; --surface: #ffffff; --muted: #f3f2ed; --border: #e0e0e0;
+  --text: #00092c; --text2: #4d5365; --heading: #142b4f;
+  --blue: #086ad8; --orange: #ff5f00; --orange-text: #c24100;
+  --ok: #1f9d6e; --warn: #c77700; --danger: #cd201f;
+  --ok-bg: #e6f6ef; --warn-bg: #fff3dc; --danger-bg: #fdeaea; --info-bg: #e8f1fc;
+  --code-bg: #f3f2ed;
+  --sidebar-w: 17rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #05081c; --surface: #0b1430; --muted: #101c3d; --border: #1e3159;
+    --text: #f3f2ed; --text2: #aeb4c4; --heading: #f3f2ed;
+    --blue: #5da3ff; --orange-text: #ff8a47;
+    --ok-bg: #0f2a22; --warn-bg: #2e2308; --danger-bg: #331316; --info-bg: #0f2240;
+    --code-bg: #101c3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #05081c; --surface: #0b1430; --muted: #101c3d; --border: #1e3159;
+  --text: #f3f2ed; --text2: #aeb4c4; --heading: #f3f2ed;
+  --blue: #5da3ff; --orange-text: #ff8a47;
+  --ok-bg: #0f2a22; --warn-bg: #2e2308; --danger-bg: #331316; --info-bg: #0f2240;
+  --code-bg: #101c3d; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
+  font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 1rem; }
+
+/* Kerangka */
+.doc-shell { display: grid; grid-template-columns: minmax(0, 1fr); }
+.doc-topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: .75rem;
+  padding: .5rem 1rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.doc-topbar__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 700; color: var(--heading); font-size: .9375rem; }
+.doc-tools { display: flex; gap: .5rem; }
+.doc-btn { font: inherit; font-size: .8125rem; font-weight: 600; padding: .45rem .8rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--heading); cursor: pointer; min-height: 2.25rem; }
+.doc-btn:hover { background: var(--muted); }
+.doc-btn:focus-visible, .doc-toc a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.doc-toc { position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(var(--sidebar-w), 86vw);
+  overflow-y: auto; padding: 1.25rem .75rem; background: var(--surface); border-right: 1px solid var(--border);
+  transform: translateX(-102%); transition: transform .25s ease; }
+.doc-toc.is-open { transform: none; box-shadow: 0 0 30px rgba(0,0,0,.25); }
+.doc-toc__label { margin: 0 .75rem .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--orange-text); }
+.doc-toc a { display: block; padding: .4rem .75rem; border-radius: 8px; color: var(--heading);
+  text-decoration: none; font-size: .875rem; font-weight: 600; line-height: 1.35; }
+.doc-toc a.is-sub { padding-left: 1.5rem; font-weight: 400; color: var(--text2); font-size: .8125rem; }
+.doc-toc a:hover { background: var(--muted); }
+.doc-toc a.is-active { background: var(--info-bg); color: var(--blue); }
+.doc-backdrop { position: fixed; inset: 0; z-index: 35; background: rgba(0,9,44,.45); display: none; }
+.doc-backdrop.is-open { display: block; }
+
+.doc-main { min-width: 0; width: 100%; max-width: 62rem; margin-inline: auto; padding: 1.5rem 1rem 5rem;
+  overflow-wrap: anywhere; }
+
+@media (min-width: 1024px) {
+  .doc-shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .doc-topbar { grid-column: 1 / -1; }
+  .doc-toc-open, .doc-backdrop { display: none !important; }
+  .doc-topbar__title { display: block; }
+  .doc-toc { position: sticky; top: 3.25rem; grid-row: 2; transform: none; width: auto; height: calc(100vh - 3.25rem);
+    box-shadow: none; }
+  .doc-main { grid-row: 2; padding: 2.5rem 2rem 6rem; }
+}
+
+/* Teks */
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem); margin: 0 0 .5rem; font-weight: 800; }
+h2 { font-size: clamp(1.25rem, 1.05rem + .9vw, 1.625rem); margin: 3rem 0 1rem; padding-bottom: .5rem;
+  border-bottom: 2px solid var(--orange); font-weight: 700; }
+h3 { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); margin: 2rem 0 .5rem; font-weight: 700; }
+h4 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+p, li { max-width: 72ch; }
+a { color: var(--blue); }
+.doc-head { margin-bottom: 1.5rem; }
+.doc-eyebrow { margin: 0 0 .25rem; color: var(--orange-text); font-weight: 700; font-size: .75rem;
+  letter-spacing: .08em; text-transform: uppercase; }
+.doc-subtitle { color: var(--text2); font-size: 1.0625rem; margin: 0 0 .5rem; max-width: 60ch; }
+.doc-meta { color: var(--text2); font-size: .8125rem; margin: 0; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .875em; background: var(--code-bg);
+  padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto;
+  font-size: .8125rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+/* Tabel (bisa digulir horizontal di layar sempit) */
+.tbl { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 1rem 0; background: var(--surface); }
+.tbl:focus-visible { outline: 3px solid var(--blue); }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; min-width: 34rem; }
+th, td { padding: .6rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th { background: var(--muted); color: var(--heading); font-weight: 700; font-size: .8125rem; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+
+/* Penanda status */
+.tag { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.tag--ok { background: var(--ok-bg); color: var(--ok); }
+.tag--part { background: var(--warn-bg); color: var(--warn); }
+.tag--miss { background: var(--danger-bg); color: var(--danger); }
+.tag--info { background: var(--info-bg); color: var(--blue); }
+
+/* Callout */
+.callout { border-left: 4px solid var(--blue); background: var(--info-bg); padding: .85rem 1rem; border-radius: 0 8px 8px 0; margin: 1.25rem 0; }
+.callout > :first-child { margin-top: 0; } .callout > :last-child { margin-bottom: 0; }
+.callout--ok { border-color: var(--ok); background: var(--ok-bg); }
+.callout--warn { border-color: var(--warn); background: var(--warn-bg); }
+.callout--danger { border-color: var(--danger); background: var(--danger-bg); }
+.callout__title { font-weight: 700; color: var(--heading); margin: 0 0 .25rem; }
+
+/* Kartu & grid */
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 1rem 0; }
+.card { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 1rem 1.1rem; }
+.card h3, .card h4 { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+figure { margin: 1.5rem 0; }
+figure svg { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+figcaption { color: var(--text2); font-size: .8125rem; margin-top: .5rem; }
+details { border: 1px solid var(--border); border-radius: 8px; padding: .5rem 1rem; background: var(--surface); margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 700; color: var(--heading); padding: .25rem 0; }
+
+@media print {
+  .doc-topbar, .doc-toc, .doc-backdrop { display: none !important; }
+  .doc-shell { display: block; }
+  .doc-main { max-width: none; padding: 0; }
+  body { background: #fff; color: #000; }
+  .tbl { overflow: visible; } table { min-width: 0; }
+  pre { white-space: pre-wrap; }
+  h2 { break-after: avoid; } .card, .callout, tr { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .doc-toc { transition: none; } }
+
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <header class="doc-topbar">
+    <button type="button" class="doc-btn doc-toc-open" id="toc-open" aria-expanded="false" aria-controls="doc-toc">&#9776; Daftar isi</button>
+    <span class="doc-topbar__title">Brief A2UI: protokol UI untuk agen AI</span>
+    <div class="doc-tools">
+      <button type="button" class="doc-btn" id="theme-toggle" aria-label="Ganti tema">Tema: Otomatis</button>
+      <button type="button" class="doc-btn" id="print-btn">Cetak</button>
+    </div>
+  </header>
+
+  <aside class="doc-toc" id="doc-toc" aria-label="Daftar isi">
+    <p class="doc-toc__label">Daftar isi</p>
+    <nav>
+      <a href="#1-apa-itu-a2ui">1. Apa itu A2UI</a>
+      <a href="#tempat-a2ui-di-spektrum-generative-ui" class="is-sub">Tempat A2UI di spektrum generative UI</a>
+      <a href="#2-desain-sistem">2. Desain sistem</a>
+      <a href="#arsitektur-dan-aliran-data" class="is-sub">Arsitektur dan aliran data</a>
+      <a href="#model-pesan-v1-0" class="is-sub">Model pesan (v1.0)</a>
+      <a href="#model-komponen-daftar-datar-dengan-id" class="is-sub">Model komponen: daftar datar dengan ID</a>
+      <a href="#data-binding-dan-aksi" class="is-sub">Data binding dan aksi</a>
+      <a href="#katalog-dan-negosiasi" class="is-sub">Katalog dan negosiasi</a>
+      <a href="#fungsi-dua-arah-baru-di-1-0" class="is-sub">Fungsi dua arah (baru di 1.0)</a>
+      <a href="#transport-dan-sdk" class="is-sub">Transport dan SDK</a>
+      <a href="#keamanan" class="is-sub">Keamanan</a>
+      <a href="#tema-dan-aksesibilitas" class="is-sub">Tema dan aksesibilitas</a>
+      <a href="#satu-pesan-untuk-banyak-perangkat-apa-yang-sebenarnya-dijamin" class="is-sub">Satu pesan untuk banyak perangkat: apa yang sebenarnya dijamin</a>
+      <a href="#3-ekosistem-dan-status">3. Ekosistem dan status</a>
+      <a href="#riwayat-versi-dan-risiko-perubahan" class="is-sub">Riwayat versi dan risiko perubahan</a>
+      <a href="#4-mengapa-perusahaan-besar-memakainya">4. Mengapa perusahaan besar memakainya</a>
+      <a href="#5-apakah-a2ui-cocok-untuk-dasa">5. Apakah A2UI cocok untuk Dasa</a>
+      <a href="#6-mudahkah-dipakai-di-django">6. Mudahkah dipakai di Django?</a>
+      <a href="#sisi-server-mudah" class="is-sub">Sisi server: mudah</a>
+      <a href="#sisi-klien-butuh-keputusan" class="is-sub">Sisi klien: butuh keputusan</a>
+      <a href="#langkah-minimal-untuk-uji-coba-arsitektur-a" class="is-sub">Langkah minimal untuk uji coba (arsitektur A)</a>
+      <a href="#risiko" class="is-sub">Risiko</a>
+      <a href="#7-sumber">7. Sumber</a>
+    </nav>
+  </aside>
+  <div class="doc-backdrop" id="toc-backdrop"></div>
+
+  <main class="doc-main" id="isi">
+    <header class="doc-head">
+      <p class="doc-eyebrow">Brief · Riset</p>
+      <h1>Brief A2UI: protokol UI untuk agen AI</h1>
+      <p class="doc-subtitle">Apa itu A2UI, bagaimana desain sistemnya, mengapa perusahaan besar memakainya, dan seberapa mudah dipasang di Django.</p>
+      <p class="doc-meta">14 Nov 2026 · Berdasarkan A2UI 1.0 (dirilis 11 Nov 2026)</p>
+    </header>
+<div class="callout callout--ok">
+  <p class="callout__title">Ringkasan satu menit</p>
+  <ul>
+    <li><strong>A2UI</strong> (Agent-to-UI) adalah protokol terbuka (Apache 2.0) agar agen AI membalas dengan <em>layar interaktif</em> (form, kartu, grafik), bukan teks. Agen mengirim <strong>JSON deklaratif</strong>; aplikasi menggambarnya dengan <strong>komponen native</strong> miliknya sendiri.</li>
+    <li>Ide inti: <strong>UI sebagai data, bukan kode</strong>. Agen hanya boleh memakai komponen yang sudah Anda daftarkan di sebuah <strong>katalog</strong>. Hasilnya aman, sesuai merek, dan satu pesan bisa dirender di web, mobile, dan desktop.</li>
+    <li><strong>Di Django:</strong> sisi agen mudah (SDK Python tidak terikat framework). Sisi klien butuh renderer JavaScript dari npm, jadi ada langkah bundling yang bertabrakan dengan prinsip "tanpa build" Dasa UI. Tidak ada integrasi Django resmi. Ada tiga arsitektur yang layak (bagian 6).</li>
+    <li><strong>Peringatan kematangan:</strong> versi 1.0 baru stabil 3 hari sebelum dokumen ini ditulis, dan versi sebelumnya (0.8, 0.9, 0.9.1) punya perubahan yang memutus kompatibilitas.</li>
+  </ul>
+</div>
+
+<h2 id="1-apa-itu-a2ui">1. Apa itu A2UI</h2>
+<p>Agen AI biasanya membalas dengan teks. Untuk tugas seperti memilih jadwal pengiriman, mengisi form klaim, atau membandingkan grafik, teks panjang itu lambat dan rawan salah. A2UI memberi agen cara standar untuk berkata: <em>"tampilkan kartu ini, dengan pilihan ini, dan tombol ini"</em>. Aplikasi lalu menggambarnya sebagai UI asli.</p>
+
+<p>Gambar yang Anda kirim menunjukkan hal ini: satu pesan berisi <code>Card</code>, daftar pilihan, dan <code>Button</code> dirender pada TV, desktop, tablet, ponsel, dan jam. Pesan tidak memuat piksel, warna, atau ukuran. Pesan hanya berisi <em>niat</em>, dan tiap perangkat menerjemahkannya dengan renderer-nya sendiri.</p>
+
+<h3 id="tempat-a2ui-di-spektrum-generative-ui">Tempat A2UI di spektrum generative UI</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Pendekatan</th><th>Cara kerja</th><th>Kelebihan</th><th>Kekurangan</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Widget siap pakai</strong></td><td>Agen memilih satu widget dari daftar tetap.</td><td>Terkontrol, dimiliki aplikasi.</td><td>Agen tidak bisa menggabungkan widget untuk permintaan baru.</td></tr>
+    <tr><td><strong>Komposisi (A2UI)</strong></td><td>Agen merakit layar dari katalog komponen yang disetujui.</td><td>Fleksibel tetapi tetap dalam merek dan aman.</td><td>Terbatas pada komponen di katalog.</td></tr>
+    <tr><td><strong>Pembuatan kode</strong></td><td>Agen menulis HTML/JS di sandbox.</td><td>Paling bebas.</td><td>Terisolasi dari design system, lebih berat, dan permukaan serangan lebih besar.</td></tr>
+  </tbody>
+</table></div>
+<p>Sumber: <a href="https://a2ui.org/">a2ui.org</a> (bagian "Generative UI spectrum").</p>
+
+<h2 id="2-desain-sistem">2. Desain sistem</h2>
+
+<h3 id="arsitektur-dan-aliran-data">Arsitektur dan aliran data</h3>
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="fig1t fig1d">
+  <title id="fig1t">Arsitektur A2UI</title>
+  <desc id="fig1d">Pengguna meminta sesuatu ke agen. Agen dan SDK menghasilkan pesan A2UI yang divalidasi terhadap katalog, mengirimnya lewat transport ke renderer klien yang menggambar surface. Aksi pengguna kembali ke agen.</desc>
+  <style>
+    .a-box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+    .a-key{fill:var(--info-bg);stroke:var(--blue);stroke-width:1.5}
+    .a-cat{fill:var(--warn-bg);stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}
+    .a-t{fill:var(--heading);font:700 14px "DM Sans","Segoe UI",sans-serif}
+    .a-s{fill:var(--text2);font:400 12px "DM Sans","Segoe UI",sans-serif}
+    .a-l{stroke:var(--blue);stroke-width:2;fill:none}
+    .a-b{stroke:var(--orange);stroke-width:2;fill:none;stroke-dasharray:6 4}
+    .a-ah{fill:var(--blue)} .a-ao{fill:var(--orange)}
+  </style>
+  <rect class="a-box" x="20" y="110" width="120" height="70" rx="10"/>
+  <text class="a-t" x="80" y="140" text-anchor="middle">Pengguna</text>
+  <text class="a-s" x="80" y="160" text-anchor="middle">meminta / mengetuk</text>
+
+  <rect class="a-key" x="190" y="60" width="210" height="170" rx="10"/>
+  <text class="a-t" x="295" y="86" text-anchor="middle">Server (agen Anda)</text>
+  <text class="a-s" x="295" y="112" text-anchor="middle">LLM + alat domain</text>
+  <text class="a-s" x="295" y="132" text-anchor="middle">Agent SDK:</text>
+  <text class="a-s" x="295" y="150" text-anchor="middle">generator skill, compiler,</text>
+  <text class="a-s" x="295" y="168" text-anchor="middle">validator, makro</text>
+  <text class="a-s" x="295" y="200" text-anchor="middle">memvalidasi ke katalog</text>
+
+  <rect class="a-box" x="450" y="110" width="130" height="70" rx="10"/>
+  <text class="a-t" x="515" y="138" text-anchor="middle">Transport</text>
+  <text class="a-s" x="515" y="156" text-anchor="middle">A2A · AG-UI · MCP</text>
+  <text class="a-s" x="515" y="172" text-anchor="middle">SSE · WebSocket</text>
+
+  <rect class="a-key" x="630" y="60" width="250" height="170" rx="10"/>
+  <text class="a-t" x="755" y="86" text-anchor="middle">Klien (aplikasi Anda)</text>
+  <text class="a-s" x="755" y="112" text-anchor="middle">Renderer: React · Lit · Angular</text>
+  <text class="a-s" x="755" y="130" text-anchor="middle">Flutter · SwiftUI · Compose · dll.</text>
+  <rect class="a-box" x="660" y="146" width="190" height="62" rx="8"/>
+  <text class="a-t" x="755" y="170" text-anchor="middle">Surface</text>
+  <text class="a-s" x="755" y="190" text-anchor="middle">pohon komponen + data model</text>
+
+  <rect class="a-cat" x="330" y="268" width="330" height="52" rx="10"/>
+  <text class="a-t" x="495" y="291" text-anchor="middle">catalog.json (kontrak bersama)</text>
+  <text class="a-s" x="495" y="309" text-anchor="middle">komponen + fungsi + JSON Schema</text>
+
+  <path class="a-l" d="M140 145 H190"/><polygon class="a-ah" points="190,145 181,140 181,150"/>
+  <path class="a-l" d="M400 145 H450"/><polygon class="a-ah" points="450,145 441,140 441,150"/>
+  <path class="a-l" d="M580 145 H630"/><polygon class="a-ah" points="630,145 621,140 621,150"/>
+  <path class="a-b" d="M755 230 V250 H80 V180"/><polygon class="a-ao" points="80,180 75,189 85,189"/>
+  <text class="a-s" x="420" y="244" text-anchor="middle" style="fill:var(--orange-text)">action (ketukan, kirim form) kembali ke agen</text>
+  <path class="a-l" d="M360 230 V268" stroke-dasharray="4 4"/>
+  <path class="a-l" d="M700 230 V268 H660" stroke-dasharray="4 4"/>
+</svg>
+<figcaption>Garis biru: pesan UI dari agen ke klien. Garis oranye putus-putus: aksi pengguna kembali ke agen. Garis putus-putus ke katalog: kedua sisi memakai kontrak yang sama.</figcaption>
+</figure>
+
+<p>Urutan kerja (dari dokumentasi "Concepts: Overview"):</p>
+<ol>
+  <li>Anda mendefinisikan <code>catalog.json</code>: komponen dan fungsi, tiap properti dijelaskan dengan JSON Schema.</li>
+  <li>Generator skill membuat instruksi prompt dari katalog, sehingga prompt tidak basi saat komponen berubah.</li>
+  <li>Pengguna meminta sesuatu. Agen memanggil alat domain (mis. API pencarian penerbangan) dan meminta model menghasilkan UI.</li>
+  <li>Model mengalirkan keluaran (format "Express" atau JSON). Compiler mem-parse dan memvalidasinya terhadap katalog.</li>
+  <li>Compiler mengirim <code>createSurface</code>, <code>updateComponents</code>, <code>updateDataModel</code> lewat transport.</li>
+  <li>Renderer membuat <em>surface</em>, menyusun daftar komponen menjadi pohon mulai dari <code>root</code>, mengikat data, dan membangun widget native.</li>
+  <li>Edit pengguna memperbarui data model secara lokal. Pemicu seperti ketukan tombol mengirim pesan <code>action</code> ke agen.</li>
+</ol>
+<p>Ada juga jalur statis: konten disusun lebih dulu dan dikirim sebagai payload tetap, seperti server-driven UI konvensional.</p>
+
+<h3 id="model-pesan-v1-0">Model pesan (v1.0)</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Arah</th><th>Pesan</th><th>Fungsi</th></tr></thead>
+  <tbody>
+    <tr><td>Server → klien</td><td><code>createSurface</code></td><td>Membuka surface (<code>surfaceId</code>, <code>catalogId</code>). Di v1.0 bisa langsung memuat <code>components</code> dan <code>dataModel</code>.</td></tr>
+    <tr><td>Server → klien</td><td><code>updateComponents</code></td><td>Mengirim daftar komponen datar untuk sebuah surface.</td></tr>
+    <tr><td>Server → klien</td><td><code>updateDataModel</code></td><td>Mengisi nilai pada <code>path</code> (JSON Pointer). <code>null</code> menghapus kunci.</td></tr>
+    <tr><td>Server → klien</td><td><code>deleteSurface</code></td><td>Menghapus surface.</td></tr>
+    <tr><td>Server → klien</td><td><code>callRendererFunction</code></td><td>Meminta klien menjalankan fungsi terdaftar (mis. membaca resolusi layar).</td></tr>
+    <tr><td>Server → klien</td><td><code>agentFunctionResponse</code></td><td>Jawaban atas panggilan fungsi dari klien.</td></tr>
+    <tr><td>Klien → server</td><td><code>action</code></td><td>Pemicu pengguna: <code>name</code>, <code>surfaceId</code>, <code>sourceComponentId</code>, <code>timestamp</code>, <code>context</code>.</td></tr>
+    <tr><td>Klien → server</td><td><code>callAgentFunction</code>, <code>rendererFunctionResponse</code></td><td>Panggilan fungsi dua arah (baru di v1.0).</td></tr>
+    <tr><td>Klien → server</td><td><code>error</code></td><td>Laporan galat validasi (mis. <code>VALIDATION_FAILED</code>, <code>UNALLOWED_PARENT</code>).</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="model-komponen-daftar-datar-dengan-id">Model komponen: daftar datar dengan ID</h3>
+<p>Komponen <em>tidak</em> bersarang. Semuanya satu daftar datar; wadah merujuk anak lewat ID (<code>child</code> atau <code>children</code>), dan renderer menyusun pohon dari <code>root</code>. Bentuk datar ini ramah LLM: model bisa mengirim potongan demi potongan (streaming) dan memperbarui satu komponen tanpa mengirim ulang pohon.</p>
+<pre><code>{"version": "1.0",
+ "createSurface": {
+   "surfaceId": "delivery",
+   "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+   "components": [
+     {"id": "root",  "component": "Card",   "child": "col"},
+     {"id": "col",   "component": "Column", "children": ["title", "slots", "book"]},
+     {"id": "title", "component": "Text",   "text": "Delivery slot"},
+     {"id": "slots", "component": "ChoicePicker", "variant": "mutuallyExclusive",
+      "options": [{"label": "Sat 10am", "value": "sat-10"}, {"label": "Sat 1pm", "value": "sat-13"}],
+      "value": {"@path": "/slot"}},
+     {"id": "book",  "component": "Button", "variant": "primary", "child": "book_label",
+      "action": {"event": {"name": "bookSlot", "context": {"slot": {"@path": "/slot"}}}}},
+     {"id": "book_label", "component": "Text", "text": "Book Sat 10am"}
+   ],
+   "dataModel": {"slot": "sat-10"}}}</code></pre>
+<div class="callout callout--warn">
+  <p class="callout__title">Catatan keakuratan contoh</p>
+  <p>Contoh di atas saya susun dari potongan spesifikasi resmi (nama pesan, <code>{"@path": …}</code>, <code>ChoicePicker</code> dengan <code>mutuallyExclusive</code>, <code>Button</code> dengan <code>child</code>/<code>variant</code>/<code>action</code>). Bentuk persis <code>action.event</code> belum saya cocokkan dengan skema JSON v1.0, jadi validasi dengan skema resmi sebelum dipakai. Gambar Anda memakai nama <code>ChoiceGroup</code> dan <code>updateComponents</code> secara ilustratif; di spesifikasi v1.0 komponennya bernama <code>ChoicePicker</code>.</p>
+</div>
+<p>ID komponen mengikuti aturan UAX #31: <code>user_card</code> sah, <code>user-card</code> dan <code>1st_item</code> tidak.</p>
+
+<h3 id="data-binding-dan-aksi">Data binding dan aksi</h3>
+<ul>
+  <li>Properti dapat berupa nilai literal, <strong>ikatan data</strong> <code>{"@path": "/outbound/pax"}</code> (JSON Pointer RFC 6901), atau pemanggilan fungsi. Di v0.9.1 sintaksnya <code>{"path": …}</code>, jadi ini perubahan yang memutus.</li>
+  <li>Dalam templat daftar, path relatif dihitung terhadap item saat ini.</li>
+  <li>Komponen input (<code>TextField</code>, <code>CheckBox</code>, <code>Slider</code>, <code>ChoicePicker</code>, <code>DateTimeInput</code>) menulis ke data model <strong>secara lokal</strong>. Tidak ada yang dikirim ke server sampai sebuah <code>action</code> terpicu. Ini membuat UI responsif tanpa bolak-balik jaringan.</li>
+  <li>Dengan <code>sendDataModel: true</code>, seluruh data model surface ikut dikirim di metadata transport pada setiap pesan.</li>
+</ul>
+
+<h3 id="katalog-dan-negosiasi">Katalog dan negosiasi</h3>
+<p>Katalog adalah <strong>kontrak antara agen dan renderer</strong>: komponen, fungsi, dan panduan prompt yang dipakai bersama. Karena agen hanya boleh memakai tipe yang dibangun renderer secara native, agen <em>tidak bisa</em> mengirim HTML, CSS, atau skrip mentah.</p>
+<ul>
+  <li><strong>Katalog dasar:</strong> 18 komponen (tata letak, tampilan/media, input) dan 14 fungsi (format, validasi, logika, <code>openUrl</code>).</li>
+  <li><strong>Katalog kustom:</strong> menambah komponen domain (contoh resmi: <code>FlightStatusCard</code>; toolkit Google Maps menambah <code>GoogleMap</code>). Design system sendiri didaftarkan di sini.</li>
+  <li><strong>Negosiasi:</strong> klien mengiklankan <code>supportedCatalogIds</code> (lewat metadata <code>a2uiRendererCapabilities</code>); agen memilih satu saat <code>createSurface</code>. Jika tidak ada yang cocok, agen tidak mengirim UI. Katalog terkunci selama surface hidup.</li>
+  <li><strong>Pembatas komposisi:</strong> <code>allowedParents</code> dan <code>allowedChildren</code> mencegah susunan yang tidak masuk akal.</li>
+</ul>
+
+<h3 id="fungsi-dua-arah-baru-di-1-0">Fungsi dua arah (baru di 1.0)</h3>
+<p>Fungsi renderer berjalan lokal (format angka/tanggal, validasi, <code>openUrl</code>). Fungsi agen berjalan di server (mis. cek ketersediaan jadwal secara langsung saat pengguna memilih). <code>functionCallId</code> mencocokkan permintaan dengan jawaban; <code>allowedCallers</code> dan <code>requiresUserActivation</code> membatasi siapa boleh memanggil dan kapan.</p>
+
+<h3 id="transport-dan-sdk">Transport dan SDK</h3>
+<ul>
+  <li><strong>Transport-agnostik.</strong> Dokumentasi menyebut A2A, AG-UI, MCP, dan WebSocket; contoh resminya memakai SSE (<code>text/event-stream</code>) dari FastAPI. Inti SDK hanya butuh <em>async iterable</em>, sehingga framework apa pun yang bisa streaming dapat dipakai.</li>
+  <li><strong>Agent SDK:</strong> Python (<code>a2ui-agent-sdk</code>, <code>a2ui-adk</code>, <code>a2ui-a2a</code>), TypeScript (<code>@a2ui/agent</code>), Dart (<code>a2ui_agent</code>). Komponennya: generator skill, compiler (aliran model menjadi pesan), validator (galat dikembalikan ke model untuk dikoreksi sebelum dikirim), dan negosiasi katalog.</li>
+  <li><strong>Format inferensi:</strong> JSON langsung, atau <strong>A2UI Express</strong>, sintaks ringkas yang mengurangi token keluaran dan latensi tanpa perubahan di klien. <strong>Makro</strong> (Python) memperluas komponen dan ikatan data di sisi server.</li>
+</ul>
+
+<h3 id="keamanan">Keamanan</h3>
+<ul>
+  <li>Yang dikirim adalah <strong>data</strong>, bukan kode yang dieksekusi. Keluaran divalidasi terhadap skema katalog.</li>
+  <li>Agen hanya dapat menempatkan komponen yang terdaftar; pengembang aplikasi yang menentukan apa yang boleh dilakukan agen.</li>
+  <li>Menurut blog resmi, ikatan ke data dan komponen anak dilakukan di server, sehingga nilai sensitif tidak pernah sampai ke model.</li>
+  <li>Mengenai <em>sandboxed logic</em> (menempelkan logika ke komponen): masih ada di roadmap, belum menjadi fitur saat ini.</li>
+  <li>Halaman keamanan khusus tidak saya temukan di dokumentasi; pernyataan di atas berasal dari README repo dan blog.</li>
+</ul>
+
+<h3 id="tema-dan-aksesibilitas">Tema dan aksesibilitas</h3>
+<ul>
+  <li><strong>Tema dipisahkan dari protokol.</strong> Pada v1.0 properti merek dihapus; <code>createSurface</code> yang membawa <code>theme</code> dianggap tidak sah. Gaya diserahkan ke tema native renderer (di web: variabel CSS seperti <code>--a2ui-color-primary</code>, kelas <code>.a2ui-dark</code>/<code>.a2ui-light</code>).</li>
+  <li><strong>Aksesibilitas</strong> lewat objek <code>@accessibility</code>: <code>label</code>, <code>description</code>, <code>live</code> (<code>off|polite|assertive</code>), <code>hidden</code>. Renderer wajib memetakannya ke API native (di web: <code>aria-label</code>, <code>aria-describedby</code>, <code>aria-live</code>, <code>aria-hidden</code>).</li>
+</ul>
+
+<h3 id="satu-pesan-untuk-banyak-perangkat-apa-yang-sebenarnya-dijamin">Satu pesan untuk banyak perangkat: apa yang sebenarnya dijamin</h3>
+<div class="callout callout--warn">
+  <p class="callout__title">Temuan penting terkait gambar Anda</p>
+  <p>Spesifikasi v1.0, panduan integrasi klien, dan halaman katalog <strong>tidak memuat</strong> mekanisme responsif atau adaptasi perangkat (tidak ada breakpoint, tidak ada katalog per perangkat). Kompatibilitas lintas perangkat terjadi karena dua hal: (1) pesan bersifat <em>semantik</em> (tidak ada piksel), dan (2) <strong>tiap renderer</strong> menentukan tata letaknya secara native. Satu-satunya hal terkait adalah fungsi renderer opsional yang bisa membaca nilai seperti resolusi layar.</p>
+  <p>Artinya: jam, TV, dan ponsel masing-masing butuh <em>renderer</em> yang mampu tampil baik di perangkat itu. Gambar TV/jam adalah ilustrasi konsep, bukan jaminan dari protokol.</p>
+</div>
+<p>Properti tata letak yang ada: <code>weight</code> (bagian ruang ala flex), <code>align</code>, <code>justify</code> pada <code>Row</code>/<code>Column</code>.</p>
+
+<h2 id="3-ekosistem-dan-status">3. Ekosistem dan status</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Renderer</th><th>Platform</th><th>Status (menurut blog/situs)</th></tr></thead>
+  <tbody>
+    <tr><td><code>@a2ui/react</code>, <code>@a2ui/lit</code>, <code>@a2ui/angular</code></td><td>Web</td><td>Resmi, 1.0</td></tr>
+    <tr><td><code>a2ui_flutter</code></td><td>Mobile, web, desktop</td><td>Resmi, 1.0</td></tr>
+    <tr><td>SwiftUI</td><td>iOS/macOS</td><td>Resmi (status 1.0 belum disebut)</td></tr>
+    <tr><td>Jetpack Compose</td><td>Android</td><td>Resmi, 0.9.1 sekarang, 1.0 "segera"</td></tr>
+    <tr><td>Lynx (ByteDance)</td><td>Mobile, web, desktop</td><td>Dirilis Juni 2026, mendukung 0.9, menuju 1.0</td></tr>
+    <tr><td>Svelte, Vue, Compose Multiplatform, React Native, terminal (Go/Ink), WeChat Mini Program, dll.</td><td>Beragam</td><td>Komunitas; sebagian masih di v0.8/0.9</td></tr>
+  </tbody>
+</table></div>
+<p>Alat bantu: A2UI Composer (editor visual JSON), A2UI Theater (memutar skenario streaming), A2UI Playground (CopilotKit), serta perintah <code>npx skills add a2ui-project/a2ui</code> untuk agen koding.</p>
+
+<h3 id="riwayat-versi-dan-risiko-perubahan">Riwayat versi dan risiko perubahan</h3>
+<ul>
+  <li>0.8 → 0.9 (rilis April 2026 menurut satu sumber pihak ketiga) → 0.9.1 → <strong>1.0 (11 Nov 2026)</strong>.</li>
+  <li>Perubahan memutus yang terdokumentasi: ikatan data <code>path</code> menjadi <code>@path</code>; kunci amplop berawalan <code>@</code>; properti tema dihapus; <code>createSurface</code> dapat memuat komponen dan data.</li>
+  <li>Banyak renderer komunitas masih di 0.8/0.9, jadi satu katalog belum tentu jalan di semuanya.</li>
+</ul>
+
+<h2 id="4-mengapa-perusahaan-besar-memakainya">4. Mengapa perusahaan besar memakainya</h2>
+<p>Daftar pengguna yang disebut resmi:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Organisasi</th><th>Pemakaian yang disebut</th></tr></thead>
+  <tbody>
+    <tr><td>Google</td><td>Gemini Notebook (opsi slide dan kartu tinjauan), Gemini (mendukung 0.9.1), Gemini Enterprise (menuju 1.0), Google Cloud</td></tr>
+    <tr><td>Atlassian</td><td>Kartu tindak lanjut agen pada work item Jira</td></tr>
+    <tr><td>Alation</td><td>Feed data AIOS (kartu metrik, grafik) di Claude dan di Alation</td></tr>
+    <tr><td>ByteDance</td><td>Renderer Lynx dan playground</td></tr>
+    <tr><td>Bloomberg</td><td>Disebut sebagai pembangun dengan A2UI (rincian tidak diberikan)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="callout callout--warn">
+  <p class="callout__title">Batas pengetahuan</p>
+  <p>Sumber yang saya baca menyebut <em>apa</em> yang dibangun, bukan <em>mengapa</em> tiap perusahaan memilihnya. Alasan di bawah adalah <strong>analisis saya</strong> dari desain protokol dan sifat produk mereka, bukan pernyataan resmi perusahaan.</p>
+</div>
+<div class="cards">
+  <div class="card"><h4>Keamanan dan kepatuhan</h4><p>UI sebagai data yang divalidasi skema, tanpa kode dari model, menutup kelas serangan injeksi skrip. Penting bagi produk enterprise (Jira, data governance).</p></div>
+  <div class="card"><h4>Kendali merek</h4><p>Katalog terkunci menjaga keluaran agen tetap dalam design system. Perusahaan besar sudah punya design system dan tidak mau agen "mengarang" gaya.</p></div>
+  <div class="card"><h4>Satu agen, banyak permukaan</h4><p>Perusahaan dengan web, iOS, Android, dan desktop menghindari membangun UI agen empat kali. Satu payload, renderer per platform.</p></div>
+  <div class="card"><h4>Kinerja dan streaming</h4><p>Daftar datar yang bisa dialirkan, format Express yang hemat token, dan binding lokal membuat UI muncul bertahap dan terasa cepat.</p></div>
+  <div class="card"><h4>Standar terbuka</h4><p>Apache 2.0, tidak terikat satu transport (A2A, MCP, AG-UI, SSE, WebSocket), dan banyak renderer komunitas mengurangi risiko terkunci pada satu vendor.</p></div>
+  <div class="card"><h4>Privasi data</h4><p>Ikatan data di server membuat nilai sensitif tidak melewati model.</p></div>
+</div>
+
+<h2 id="5-apakah-a2ui-cocok-untuk-dasa">5. Apakah A2UI cocok untuk Dasa</h2>
+<p>A2UI baru bernilai bila ada <strong>agen LLM yang perlu menghasilkan UI</strong>. Jika produk Dasa hanya halaman Django biasa tanpa agen, A2UI tidak perlu dipasang. Namun <em>katalog</em> dan kontrak komponen tetap berguna sebagai disiplin desain (lihat dokumen perbandingan).</p>
+
+<h2 id="6-mudahkah-dipakai-di-django">6. Mudahkah dipakai di Django?</h2>
+<div class="callout">
+  <p class="callout__title">Jawaban singkat</p>
+  <p><strong>Sedang.</strong> Sisi agen/server mudah, sisi klien butuh keputusan. Saya tidak menemukan integrasi Django resmi atau contoh Django di dokumentasi (hasil pencarian juga tidak memuat Django); semua contoh resmi memakai FastAPI. Penilaian di bawah adalah inferensi saya dari struktur SDK.</p>
+</div>
+
+<h3 id="sisi-server-mudah">Sisi server: mudah</h3>
+<ul>
+  <li><code>a2ui-agent-sdk</code> adalah paket Python murni; inti hanya membutuhkan <em>async iterable</em>. Tidak ada ketergantungan ke FastAPI.</li>
+  <li>Django 4.1+ mendukung view async dan <code>StreamingHttpResponse</code>, cukup untuk SSE di bawah ASGI (uvicorn/daphne). Untuk WebSocket dibutuhkan Django Channels.</li>
+  <li>Pola resmi: satu endpoint <code>POST /api/agent</code> yang menerima <code>prompt</code> (giliran baru) atau <code>message</code> (aksi dari klien), lalu mengalirkan pesan sebagai <code>data: &lt;json&gt;</code>. Ini terjemahan langsung ke view Django.</li>
+  <li>Hal yang perlu dijaga: sesi (<code>RendererState</code> per sesi pengguna, simpan di cache/Redis, bukan memori proses), autentikasi dan CSRF pada endpoint aksi, dan timeout/proxy buffering untuk SSE.</li>
+</ul>
+
+<h3 id="sisi-klien-butuh-keputusan">Sisi klien: butuh keputusan</h3>
+<p>Renderer web resmi (<code>@a2ui/lit</code>, <code>@a2ui/react</code>, <code>@a2ui/angular</code>) didistribusikan lewat npm dan contohnya berupa modul TypeScript. Dokumentasi tidak membahas pemakaian tanpa bundler. Padahal Dasa UI bersifat "tanpa build". Ada tiga jalan:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Arsitektur</th><th>Cara kerja</th><th>Kelebihan</th><th>Kekurangan</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A. SDK Python + renderer Lit</strong></td><td>View Django mengalirkan JSON A2UI (SSE). Renderer <code>@a2ui/lit</code> di-bundle sekali menjadi berkas statis, dimuat di template. Katalog kustom Dasa = web component yang memakai kelas CSS Dasa.</td><td>Paling sesuai standar; mendapat binding lokal, streaming, dan pembaruan resmi. Lit merender ke <em>light DOM</em> secara bawaan, jadi stylesheet global Dasa langsung berlaku di dalam komponen.</td><td>Ada langkah build (sekali, bukan per proyek). Harus mengikuti perubahan versi renderer.</td></tr>
+    <tr><td><strong>B. Render di server (Cotton + HTMX)</strong></td><td>Django menerima JSON A2UI dari agen, memvalidasinya ke katalog, lalu merendernya menjadi HTML lewat komponen django-cotton dan mengirim fragmen via HTMX/SSE.</td><td>Tanpa renderer JS; selaras dengan tumpukan Django; kelas Dasa dipakai langsung.</td><td>Anda menulis sendiri "renderer" (daftar datar → pohon, binding, aksi). Binding dua arah lokal perlu Alpine.js. Tidak ikut kompatibilitas renderer resmi.</td></tr>
+    <tr><td><strong>C. Server-driven UI statis</strong></td><td>Tanpa LLM: JSON tersimpan di database dirender seperti B.</td><td>Paling sederhana.</td><td>Itu bukan A2UI penuh; hanya meminjam gagasan katalog dan data-sebagai-UI.</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Rekomendasi:</strong> mulai dari <strong>A</strong> jika agen LLM memang direncanakan, karena protokol ini baru bernilai jika Anda bisa memakai renderer dan alat bantu resminya. Pilih <strong>B</strong> bila membangun bundle JS tidak bisa diterima tim. Jangan menulis renderer sendiri dari nol sebelum 1.0 mengendap, karena kompatibilitas versi akan menjadi beban Anda.</p>
+
+<h3 id="langkah-minimal-untuk-uji-coba-arsitektur-a">Langkah minimal untuk uji coba (arsitektur A)</h3>
+<ol>
+  <li>Pasang <code>a2ui-agent-sdk</code>; buat <code>A2uiGenerator</code> dengan katalog dasar dan format Express.</li>
+  <li>Buat view async Django yang mengalirkan pesan sebagai SSE (<code>StreamingHttpResponse</code> dengan <code>text/event-stream</code>).</li>
+  <li>Bundle <code>@a2ui/lit</code>, <code>@a2ui/web_core</code>, <code>lit</code>, <code>zod</code> menjadi satu berkas ke <code>static/</code>.</li>
+  <li>Di template: <code>&lt;agent-surfaces&gt;</code> yang berlangganan <code>onSurfaceCreated</code>, mengirim <code>action</code> kembali lewat <code>fetch</code> ke endpoint Django (dengan token CSRF).</li>
+  <li>Timpa variabel CSS <code>--a2ui-*</code> dengan token Dasa agar tampilan seragam.</li>
+</ol>
+
+<h3 id="risiko">Risiko</h3>
+<ul>
+  <li>Versi 1.0 sangat baru; ekosistem komunitas tertinggal di 0.8/0.9.</li>
+  <li>Tidak ada rujukan Django; Anda perintis.</li>
+  <li>Biaya dan latensi LLM per giliran UI; jalur statis/makro mengurangi ini untuk layar yang bentuknya tetap.</li>
+  <li>Keamanan tetap perlu ditangani di sisi Anda: otorisasi atas aksi, validasi masukan pada setiap <code>action</code>, dan jangan memasukkan HTML dari model ke DOM.</li>
+</ul>
+
+<h2 id="7-sumber">7. Sumber</h2>
+<ul>
+  <li><a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">A2UI 1.0: Build delightful, fast, reliable, agentic experiences</a> (Google Developers Blog, 11 Nov 2026)</li>
+  <li><a href="https://a2ui.org/">a2ui.org</a>, <a href="https://a2ui.org/concepts/overview/">Concepts: Overview</a>, <a href="https://a2ui.org/concepts/catalogs/">Catalogs</a>, <a href="https://a2ui.org/concepts/sdks/">SDKs</a></li>
+  <li><a href="https://a2ui.org/specification/v1.0-a2ui/">Spesifikasi v1.0</a> (halaman terpotong: ±16 ribu karakter terakhir tidak terbaca)</li>
+  <li><a href="https://a2ui.org/guides/client-integration/">Client integration</a>, <a href="https://a2ui.org/guides/agent-integration/">Agent integration</a>, <a href="https://a2ui.org/guides/authoring-universal-components/">Authoring universal web components</a>, <a href="https://a2ui.org/ecosystem/renderers/">Community renderers</a></li>
+  <li><a href="https://github.com/a2ui-project/a2ui">github.com/a2ui-project/a2ui</a></li>
+</ul>
+<p>Dokumen pendamping: <a href="a2ui-vs-dasa-ui.html">Perbandingan Dasa UI v2 dengan A2UI dan kesiapan device</a>.</p>
+
+  </main>
+</div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var KEY = "dasa-doc-theme";
+  var LABEL = { auto: "Otomatis", light: "Terang", dark: "Gelap" };
+
+  function stored() {
+    try { var t = localStorage.getItem(KEY); return t === "light" || t === "dark" ? t : "auto"; } catch (e) { return "auto"; }
+  }
+  function apply(mode) {
+    if (mode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    try { if (mode === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch (e) {}
+    var b = document.getElementById("theme-toggle");
+    if (b) b.textContent = "Tema: " + LABEL[mode];
+  }
+  var mode = stored();
+  apply(mode);
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    mode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
+    apply(mode);
+  });
+  document.getElementById("print-btn").addEventListener("click", function () { window.print(); });
+
+  /* Daftar isi: laci di layar sempit */
+  var toc = document.getElementById("doc-toc");
+  var openBtn = document.getElementById("toc-open");
+  var backdrop = document.getElementById("toc-backdrop");
+  function setToc(open) {
+    toc.classList.toggle("is-open", open);
+    backdrop.classList.toggle("is-open", open);
+    openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  openBtn.addEventListener("click", function () { setToc(!toc.classList.contains("is-open")); });
+  backdrop.addEventListener("click", function () { setToc(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setToc(false); });
+  toc.addEventListener("click", function (e) { if (e.target.closest("a")) setToc(false); });
+
+  /* Sorot bagian aktif */
+  var links = {};
+  toc.querySelectorAll("a[href^='#']").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var heads = Array.prototype.slice.call(document.querySelectorAll("main h2[id], main h3[id]"));
+  function setActive(id) {
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle("is-active", k === id); });
+    var a = links[id];
+    if (a && toc.scrollHeight > toc.clientHeight) {
+      var r = a.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      if (r.top < tr.top || r.bottom > tr.bottom) a.scrollIntoView({ block: "nearest" });
+    }
+  }
+  function onScroll() {
+    var cur = heads.length ? heads[0].id : null;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 96) cur = heads[i].id; else break;
+    }
+    if (cur) setActive(cur);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; onScroll(); });
+  }, { passive: true });
+  onScroll();
+
+  /* Tabel lebar bisa difokus keyboard */
+  document.querySelectorAll(".tbl").forEach(function (t) { t.setAttribute("tabindex", "0"); });
+})();
+
+</script>
+</body>
+</html>

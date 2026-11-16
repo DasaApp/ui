@@ -1,0 +1,20 @@
+{
+  "surfaceId": "fx-acc",
+  "root": "acc1",
+  "components": {
+    "acc1": {
+      "component": "Accordion",
+      "items": [
+        {
+          "title": "Apa itu A2UI?",
+          "content": "acc_c",
+          "open": true
+        }
+      ]
+    },
+    "acc_c": {
+      "component": "Text",
+      "text": "Protokol UI deklaratif untuk agen."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "surfaceId": "fx-dt",
+  "root": "dt1",
+  "components": {
+    "dt1": {
+      "component": "DateTimeInput",
+      "label": "Tanggal Rilis",
+      "enableDate": true,
+      "enableTime": false,
+      "value": "2026-11-16"
+    }
+  }
+}

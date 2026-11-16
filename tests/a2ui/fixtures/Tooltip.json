@@ -1,0 +1,25 @@
+{
+  "surfaceId": "fx-tt",
+  "root": "tt1",
+  "components": {
+    "tt1": {
+      "component": "Tooltip",
+      "text": "Petunjuk singkat",
+      "child": "tt_btn"
+    },
+    "tt_btn": {
+      "component": "Button",
+      "child": "tt_lbl",
+      "variant": "default",
+      "action": {
+        "event": {
+          "name": "noop"
+        }
+      }
+    },
+    "tt_lbl": {
+      "component": "Text",
+      "text": "Arahkan kursor"
+    }
+  }
+}

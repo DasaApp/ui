@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="sakura" data-theme="light" data-device="regular">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Panduan & Contoh UI/UX A2UI — Dasa Design System v2</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .guide-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: flex-end;
+    }
+    .guide-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    @media (min-width: 960px) {
+      .guide-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+    .guide-pane {
+      min-width: 0;
+    }
+    .guide-code {
+      margin: 0;
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+      line-height: 1.5;
+      overflow-x: auto;
+      max-width: 100%;
+      max-height: 22rem;
+    }
+    .guide-preview {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" style="padding-inline: 0;">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3);">
+      <span class="navbar__brand">Dasa UI v2 &times; A2UI</span>
+      <nav class="navbar__links" aria-label="Navigasi panduan">
+        <a href="./a2ui-overview.html">Mengenal A2UI</a>
+        <a href="#alur">Alur Kerja</a>
+        <a href="#contoh-uiux">Contoh UI/UX</a>
+        <a href="./a2ui/gallery.html">Galeri 36 Komponen</a>
+        <a href="./style-guide.html">Style Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack" style="padding-block: var(--space-6); gap: var(--space-6);">
+    <section id="alur" class="card">
+      <div class="card__body stack">
+        <span class="badge badge--primary" style="align-self: flex-start;">A2UI v1.0 &bull; Dasa Design System v2</span>
+        <h1 class="text--h2">Panduan Penggunaan &amp; Contoh UI/UX A2UI</h1>
+        <p class="text--body">
+          A2UI memungkinkan agen AI menyusun antarmuka dalam bentuk JSON deklaratif tanpa menyentuh kelas CSS secara langsung.
+          Kontrak agen memakai <code>v2/a2ui/catalog.json</code> (18 komponen Dasa Basic) dan <code>v2/a2ui/dasa-extensions.json</code> (18 komponen Dasa UI), lalu renderer menerjemahkannya melalui <code>v2/a2ui/mapping.json</code> ke komponen Dasa UI v2.
+        </p>
+
+        <div class="guide-controls" aria-label="Pengaturan preview UI/UX">
+          <div class="field">
+            <label class="field__label" for="guide-palette">Palet Pastel</label>
+            <select id="guide-palette" class="field__select">
+              <option value="">Dasa Default</option>
+              <option value="sakura" selected>Sakura</option>
+              <option value="mint">Mint</option>
+              <option value="sky">Sky</option>
+              <option value="peach">Peach</option>
+              <option value="lavender">Lavender</option>
+              <option value="butter">Butter</option>
+              <option value="aqua">Aqua</option>
+              <option value="lilac">Lilac</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="guide-theme">Tema</label>
+            <select id="guide-theme" class="field__select">
+              <option value="light" selected>Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="guide-device">Perangkat</label>
+            <select id="guide-device" class="field__select">
+              <option value="compact">Compact</option>
+              <option value="regular" selected>Regular</option>
+              <option value="large">Large</option>
+              <option value="tv">TV</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contoh-uiux" class="stack" style="gap: var(--space-5);">
+      <h2 class="text--h3">Contoh Kasus UI/UX Nyata (JSON A2UI &rarr; Render Dasa UI v2)</h2>
+      <div id="examples-mount" class="stack" style="gap: var(--space-5);"></div>
+    </section>
+
+    <section id="demo-runtime" class="card">
+      <div class="card__body stack">
+        <h2 class="text--h3">4. Demo Streaming &amp; Validasi Runtime (<code>&lt;dasa-a2ui-surface&gt;</code>)</h2>
+        <p class="text--caption">Menunjukkan elemen kustom light DOM <code>&lt;dasa-a2ui-surface&gt;</code> menerima pesan <code>createSurface</code>, <code>updateDataModel</code>, validasi <code>checks</code>, dan memancarkan event <code>a2ui:action</code>.</p>
+        <div class="cluster" style="gap: var(--space-3);">
+          <button id="btn-stream-demo" type="button" class="btn btn--primary">Jalankan Simulasi Streaming</button>
+          <button id="btn-stream-update" type="button" class="btn btn--secondary">Ubah Data Model</button>
+        </div>
+        <div class="guide-preview">
+          <dasa-a2ui-surface id="live-stream-surface" surface-id="demo-live" mapping-url="./a2ui/mapping.json"></dasa-a2ui-surface>
+        </div>
+        <pre id="action-log" class="guide-code" aria-live="polite">Menunggu aksi atau simulasi streaming...</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="./dasa-ui.js"></script>
+  <script src="./a2ui/runtime.js"></script>
+  <script src="./a2ui/functions.js"></script>
+  <script src="./a2ui/renderer.js"></script>
+  <script src="./a2ui/surface-element.js"></script>
+  <script>
+    (function () {
+      var rootEl = document.documentElement;
+      function bindAttr(id, attr) {
+        var el = document.getElementById(id);
+        el.addEventListener("change", function () {
+          if (el.value) rootEl.setAttribute(attr, el.value);
+          else rootEl.removeAttribute(attr);
+        });
+      }
+      bindAttr("guide-palette", "data-palette");
+      bindAttr("guide-theme", "data-theme");
+      bindAttr("guide-device", "data-device");
+
+      var EXAMPLES = [
+        {
+          id: "form-onboarding",
+          title: "1. Formulir Pendaftaran & Preferensi Paket",
+          summary: "Menggabungkan Fieldset, TextField, ChoicePicker (chips), DateTimeInput, Switch, dan Button primary.",
+          payload: {
+            surfaceId: "ex-onboarding",
+            root: "card_root",
+            components: {
+              card_root: { component: "Card", child: "col_form" },
+              col_form: { component: "Column", align: "stretch", children: ["fs_akun", "cp_paket", "dt_mulai", "sw_notif", "row_aksi"] },
+              fs_akun: { component: "Fieldset", legend: "Informasi Akun", hint: "Gunakan email aktif", variant: "muted", children: ["tf_nama", "tf_email"] },
+              tf_nama: { component: "TextField", label: "Nama Lengkap", value: "", placeholder: "Mis. Sari Pratiwi", variant: "shortText" },
+              tf_email: { component: "TextField", label: "Email Kerja", value: "", placeholder: "nama@perusahaan.id", variant: "shortText" },
+              cp_paket: {
+                component: "ChoicePicker",
+                label: "Pilih Paket Layanan",
+                variant: "mutuallyExclusive",
+                displayStyle: "chips",
+                value: ["pro"],
+                options: [
+                  { label: "Starter", value: "starter" },
+                  { label: "Pro", value: "pro" },
+                  { label: "Enterprise", value: "enterprise" }
+                ]
+              },
+              dt_mulai: { component: "DateTimeInput", label: "Tanggal Mulai", enableDate: true, enableTime: false, value: "2026-11-20" },
+              sw_notif: { component: "Switch", label: "Kirim ringkasan mingguan via email", value: true },
+              row_aksi: { component: "Row", justify: "end", children: ["btn_batal", "btn_simpan"] },
+              btn_batal: { component: "Button", child: "lbl_batal", variant: "borderless", action: { event: { name: "cancel" } } },
+              lbl_batal: { component: "Text", text: "Batal" },
+              btn_simpan: { component: "Button", child: "lbl_simpan", variant: "primary", action: { event: { name: "submit" } } },
+              lbl_simpan: { component: "Text", text: "Daftar Sekarang" }
+            }
+          }
+        },
+        {
+          id: "dashboard-ringkasan",
+          title: "2. Ringkasan Dashboard, KPI Stat & Tabel Data",
+          summary: "Menggabungkan Breadcrumb, Alert, Stat, Badge, Table responsif, dan Pagination.",
+          payload: {
+            surfaceId: "ex-dashboard",
+            root: "dash_col",
+            components: {
+              dash_col: { component: "Column", align: "stretch", children: ["bc_top", "al_info", "stat_row", "tbl_proyek", "pg_tbl"] },
+              bc_top: { component: "Breadcrumb", items: [{ label: "Beranda" }, { label: "Operasional" }, { label: "Ringkasan" }] },
+              al_info: { component: "Alert", title: "Sinkronisasi Aktif", message: "Seluruh metrik diperbarui otomatis setiap 5 menit.", variant: "info" },
+              stat_row: { component: "Row", justify: "spaceBetween", children: ["st_tiket", "st_komponen"] },
+              st_tiket: { component: "Stat", value: "98.4%", label: "Ketersediaan Layanan" },
+              st_komponen: { component: "Stat", value: "36", label: "Komponen A2UI Terdaftar" },
+              tbl_proyek: {
+                component: "Table",
+                columns: [
+                  { key: "modul", label: "Modul" },
+                  { key: "paket", label: "Katalog" },
+                  { key: "status", label: "Status" }
+                ],
+                rows: [
+                  { modul: "Autentikasi", paket: "Dasa Basic", status: "Stabil" },
+                  { modul: "Analitik KPI", paket: "Dasa Extensions", status: "Siap Uji" }
+                ]
+              },
+              pg_tbl: { component: "Pagination", currentPage: 1, totalPages: 3 }
+            }
+          }
+        },
+        {
+          id: "tabs-modal-accordion",
+          title: "3. Tabs Interaktif, Modal Konfirmasi & Accordion",
+          summary: "Menunjukkan interaksi WAI-ARIA Tabs, dialog Modal responsif, dan panel lipat Accordion.",
+          payload: {
+            surfaceId: "ex-interactive",
+            root: "inter_col",
+            components: {
+              inter_col: { component: "Column", align: "stretch", children: ["tabs_main", "acc_faq", "mod_confirm"] },
+              tabs_main: {
+                component: "Tabs",
+                tabs: [
+                  { title: "Ikhtisar", child: "t_tab1" },
+                  { title: "Keamanan", child: "t_tab2" }
+                ]
+              },
+              t_tab1: { component: "Text", text: "Gunakan Tabs untuk membagi informasi padat di layar mobile maupun desktop." },
+              t_tab2: { component: "Text", text: "Renderer A2UI Dasa merender teks memakai textContent agar aman dari injeksi HTML." },
+              acc_faq: {
+                component: "Accordion",
+                items: [
+                  { title: "Apakah palet pastel bisa diganti dinamis?", content: "acc_ans", open: true }
+                ]
+              },
+              acc_ans: { component: "Text", text: "Ya, cukup ubah atribut data-palette pada elemen root atau surface." },
+              mod_confirm: { component: "Modal", trigger: "m_trig", content: "m_body" },
+              m_trig: { component: "Button", child: "m_trig_txt", variant: "default", action: { event: { name: "previewModal" } } },
+              m_trig_txt: { component: "Text", text: "Buka Dialog Konfirmasi" },
+              m_body: { component: "Text", text: "Perubahan konfigurasi A2UI siap diterapkan ke produksi." }
+            }
+          }
+        }
+      ];
+
+      fetch("./a2ui/mapping.json")
+        .then(function (r) { return r.json(); })
+        .then(function (mapping) {
+          if (mapping.components && mapping.components.Icon) {
+            mapping.components.Icon.spritePath = "./icons.svg";
+          }
+          var mount = document.getElementById("examples-mount");
+          EXAMPLES.forEach(function (ex) {
+            var card = document.createElement("article");
+            card.className = "card";
+            card.setAttribute("data-example", ex.id);
+
+            var body = document.createElement("div");
+            body.className = "card__body stack";
+
+            var h = document.createElement("h3");
+            h.className = "text--h4";
+            h.textContent = ex.title;
+            body.appendChild(h);
+
+            var p = document.createElement("p");
+            p.className = "text--caption";
+            p.textContent = ex.summary;
+            body.appendChild(p);
+
+            var split = document.createElement("div");
+            split.className = "guide-split";
+
+            var left = document.createElement("div");
+            left.className = "guide-pane stack";
+            var lTitle = document.createElement("strong");
+            lTitle.className = "text--caption";
+            lTitle.textContent = "Payload JSON A2UI";
+            var pre = document.createElement("pre");
+            pre.className = "guide-code";
+            pre.textContent = JSON.stringify(ex.payload, null, 2);
+            left.appendChild(lTitle);
+            left.appendChild(pre);
+
+            var right = document.createElement("div");
+            right.className = "guide-pane stack";
+            var rTitle = document.createElement("strong");
+            rTitle.className = "text--caption";
+            rTitle.textContent = "Hasil Render Dasa UI v2";
+            var preview = document.createElement("div");
+            preview.className = "guide-preview";
+            right.appendChild(rTitle);
+            right.appendChild(preview);
+
+            split.appendChild(left);
+            split.appendChild(right);
+            body.appendChild(split);
+            card.appendChild(body);
+            mount.appendChild(card);
+
+            window.DasaA2UIRenderer.renderSurface(preview, ex.payload, mapping);
+          });
+          mount.setAttribute("data-guide-ready", String(EXAMPLES.length));
+        });
+
+      var liveSurface = document.getElementById("live-stream-surface");
+      var actionLog = document.getElementById("action-log");
+      var btnStream = document.getElementById("btn-stream-demo");
+      var btnUpdate = document.getElementById("btn-stream-update");
+
+      function initLiveSurface() {
+        return liveSurface.processMessage({
+          createSurface: {
+            surfaceId: "demo-live",
+            root: "live_col",
+            dataModel: { email: "salah-format", status: "Siap menerima stream" },
+            components: {
+              live_col: { component: "Column", align: "stretch", children: ["live_status", "live_email", "live_btn"] },
+              live_status: { component: "Text", text: { "@path": "/status" }, variant: "caption" },
+              live_email: {
+                component: "TextField",
+                label: "Email Verifikasi (validasi real-time)",
+                value: { "@path": "/email" },
+                variant: "shortText",
+                checks: [
+                  { condition: { "@call": "email", args: { value: { "@path": "/email" } } }, message: "Masukkan alamat email yang valid." }
+                ]
+              },
+              live_btn: {
+                component: "Button",
+                child: "live_btn_lbl",
+                variant: "primary",
+                action: { event: { name: "kirimStream", context: { email: { "@path": "/email" } } } }
+              },
+              live_btn_lbl: { component: "Text", text: "Kirim Event a2ui:action" }
+            }
+          }
+        });
+      }
+
+      liveSurface.addEventListener("a2ui:action", function (e) {
+        actionLog.textContent = "a2ui:action diterima:\n" + JSON.stringify(e.detail, null, 2);
+      });
+
+      btnStream.addEventListener("click", function () {
+        initLiveSurface().then(function () {
+          actionLog.textContent = "createSurface selesai. Coba perbaiki email atau klik tombol aksi.";
+        });
+      });
+
+      btnUpdate.addEventListener("click", function () {
+        liveSurface.processMessages([
+          { updateDataModel: { surfaceId: "demo-live", path: "/email", value: "tim@dasa.design" } },
+          { updateDataModel: { surfaceId: "demo-live", path: "/status", value: "Data model diperbarui via updateDataModel!" } }
+        ]);
+      });
+
+      initLiveSurface();
+    })();
+  </script>
+</body>
+</html>

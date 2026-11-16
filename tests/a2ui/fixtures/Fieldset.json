@@ -1,0 +1,21 @@
+{
+  "surfaceId": "fx-fs",
+  "root": "fs1",
+  "components": {
+    "fs1": {
+      "component": "Fieldset",
+      "legend": "Data Akun",
+      "hint": "Wajib diisi",
+      "variant": "muted",
+      "children": [
+        "fs_tf"
+      ]
+    },
+    "fs_tf": {
+      "component": "TextField",
+      "label": "Email",
+      "value": "",
+      "variant": "shortText"
+    }
+  }
+}

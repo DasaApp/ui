@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-checkbox",
+  "root": "cb1",
+  "components": {
+    "cb1": {
+      "component": "CheckBox",
+      "label": "Saya setuju",
+      "value": true
+    }
+  }
+}

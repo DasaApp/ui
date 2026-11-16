@@ -1,0 +1,219 @@
+<!--meta {"title": "Dasa UI v2 vs A2UI: kesenjangan dan kesiapan device", "subtitle": "Apa yang sudah ada, apa yang belum, seberapa siap lintas perangkat, dan urutan kerja untuk meniru A2UI.", "eyebrow": "Analisis · Dasa UI v2", "date": "14 Nov 2026", "status": "Diuji pada commit d08c49f"} -->
+
+<div class="callout callout--ok">
+  <p class="callout__title">Kesimpulan</p>
+  <ul>
+    <li><strong>Keduanya bukan pesaing, melainkan dua lapisan.</strong> A2UI menentukan <em>apa</em> yang ditampilkan (protokol + katalog + renderer). Dasa UI menentukan <em>seperti apa</em> tampilannya (token + CSS). Dasa UI v2 setara dengan "kulit" sebuah renderer web, bukan penggantinya. Protokol, data binding, aksi, dan katalog yang bisa dibaca mesin belum ada.</li>
+    <li><strong>Kesiapan device: siap untuk halaman web biasa di ponsel, tablet, dan desktop. Belum siap untuk sasaran seperti di gambar A2UI</strong> (komponen yang ditanam di panel sempit, TV, jam). Sebabnya: tidak ada container query, tidak ada profil perangkat/skala untuk TV, dan ada beberapa bug nyata (bagian 3).</li>
+    <li><strong>Jam sebaiknya di luar cakupan CSS web.</strong> Sumber A2UI yang saya baca tidak menyebut renderer khusus jam; gambar itu ilustrasi. Dugaan saya, jam akan membutuhkan renderer native, bukan stylesheet.</li>
+    <li><strong>Cakupan komponen dasar A2UI:</strong> dari 18 komponen, 4 sudah setara, 9 sebagian, 5 belum ada (bagian 4).</li>
+    <li><strong>Jalan terpendek meniru A2UI:</strong> perbaiki fondasi device, lengkapi 14 komponen yang kurang, tulis <code>catalog.json</code> + pemetaan ke kelas Dasa, lalu pakai renderer resmi <code>@a2ui/lit</code> (bukan menulis sendiri). Rinciannya di bagian 6.</li>
+  </ul>
+</div>
+
+<p>Dokumen pendamping: <a href="a2ui-brief.html">Brief A2UI (apa itu, desain sistem, Django)</a>.</p>
+
+<h2>1. Cara membaca perbandingan ini</h2>
+<p>A2UI memisahkan tiga hal. Dasa UI saat ini hanya mengisi yang ketiga.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Lapisan A2UI</th><th>Isinya</th><th>Padanan di Dasa UI v2</th></tr></thead>
+  <tbody>
+    <tr><td>1. Protokol</td><td>Pesan JSON (<code>createSurface</code>, <code>updateComponents</code>, <code>action</code>, …), data model, binding</td><td><span class="tag tag--miss">Belum ada</span></td></tr>
+    <tr><td>2. Katalog</td><td><code>catalog.json</code>: komponen + fungsi + JSON Schema, dipakai agen dan renderer</td><td><span class="tag tag--miss">Belum ada</span> (hanya dokumentasi prosa: README, <code>docs/KOMPONEN.md</code>, <code>SKILL.md</code>)</td></tr>
+    <tr><td>3. Renderer + tema</td><td>Komponen native per platform, ditata lewat tema</td><td><span class="tag tag--part">Sebagian</span>: kelas CSS dan token ada; perilaku (modal, tab) dan runtime belum</td></tr>
+  </tbody>
+</table></div>
+<p>Jadi pertanyaan "apa yang tidak ada" punya dua bentuk: <em>komponen yang kurang</em> (bagian 4) dan <em>lapisan yang belum dibangun sama sekali</em> (bagian 5).</p>
+
+<h2>2. Gambar A2UI: apa yang sebenarnya diminta dari design system</h2>
+<p>Gambar menampilkan satu pesan dirender di TV, desktop, tablet, ponsel, dan jam. Dari dokumentasi resmi, kemampuan itu <strong>tidak datang dari protokol</strong> (spesifikasi v1.0 tidak memuat breakpoint atau katalog per perangkat). Ia datang dari renderer yang menata dirinya sendiri. Bagi Dasa UI, artinya setiap komponen harus:</p>
+<ol>
+  <li>menyesuaikan diri dengan <strong>lebar wadahnya</strong>, bukan hanya lebar jendela (surface agen sering tampil di panel obrolan 320–420px di dalam layar desktop 1440px);</li>
+  <li>punya <strong>skala dan kepadatan</strong> yang bisa diganti per jenis perangkat (TV butuh teks besar dan target fokus besar; ponsel butuh target sentuh 44px);</li>
+  <li>tetap utuh pada rentang lebar yang dinyatakan didukung, tanpa scroll horizontal.</li>
+</ol>
+
+<h2>3. Kesiapan device Dasa UI v2</h2>
+
+<h3>Hasil pengujian</h3>
+<p>Saya memuat <code>v2/style-guide.html</code> di Chrome headless pada delapan lebar viewport dan mengukur lebar scroll terhadap lebar klien serta elemen yang melewati tepi kanan (metode dan batasan di bagian 8). Saya juga mengambil tangkapan layar pada 200, 1024, dan 3840 piksel dan memeriksanya secara visual.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Lebar viewport</th><th>Mewakili</th><th>Hasil</th><th>Temuan</th></tr></thead>
+  <tbody>
+    <tr><td>200</td><td>Jam / layar sangat sempit</td><td><span class="tag tag--miss">Rusak</span></td><td>Konten 316px di viewport 185px; teks dan tombol terpotong (terlihat di tangkapan layar).</td></tr>
+    <tr><td>320</td><td>Ponsel kecil</td><td><span class="tag tag--part">Hampir</span></td><td>Scroll horizontal 12px. Penyebab: menu <code>dropdown</code> pada demo melewati tepi kanan (~30px).</td></tr>
+    <tr><td>375</td><td>Ponsel umum</td><td><span class="tag tag--ok">Baik</span></td><td>Tanpa luapan horizontal.</td></tr>
+    <tr><td>768</td><td>Tablet portrait</td><td><span class="tag tag--ok">Baik</span></td><td>Tanpa luapan.</td></tr>
+    <tr><td>1024</td><td>Tablet landscape (mis. iPad)</td><td><span class="tag tag--miss">Bug</span></td><td>Konten 1185px di viewport 1009px; judul bagian terpotong di kanan (terlihat di tangkapan layar). Lihat penyebab di bawah.</td></tr>
+    <tr><td>1440</td><td>Laptop</td><td><span class="tag tag--ok">Baik</span></td><td>Container 1320px.</td></tr>
+    <tr><td>1920</td><td>Desktop Full HD</td><td><span class="tag tag--ok">Baik</span></td><td>Container 1600px.</td></tr>
+    <tr><td>3840</td><td>4K / TV</td><td><span class="tag tag--part">Terbaca, tidak sesuai TV</span></td><td>Tidak rusak, tetapi konten hanya 42% lebar layar dan teks tetap 16px: terlalu kecil untuk jarak tonton TV.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Bug yang ditemukan</h3>
+<div class="callout callout--danger">
+  <p class="callout__title">B1. <code>.container</code> meluap di dalam grid atau flex (terlihat di 1024px)</p>
+  <p><code>.container</code> hanya punya <code>max-width</code> dan <code>margin-inline: auto</code>, tanpa <code>width</code>. Di dalam kolom grid, margin <code>auto</code> membuat item menyusut ke lebar isinya, bukan mengisi kolom. Hasil ukur di 1024px: kolom grid 769px, tetapi <code>.doc-main</code> (sebuah <code>.container</code>) selebar 945px. Ini terjadi di halaman style-guide, tetapi komponen yang sama dipakai di <code>.app-shell</code> dan di mana pun container ditaruh dalam grid, jadi pola ini akan berulang di aplikasi nyata. Perbaikan yang masuk akal: <code>width: 100%</code> pada <code>.container</code> (belum saya terapkan atau uji).</p>
+</div>
+<div class="callout callout--danger">
+  <p class="callout__title">B2. Menu dropdown melewati tepi layar sempit</p>
+  <p>Pada 320px menu <code>.dropdown__menu</code> berakhir di x=350. Aturan <code>max-width: calc(100vw - 2rem)</code> membatasi lebar, tetapi tidak posisi: menu menempel di pemicu yang berada di kanan. Modifier <code>.dropdown--end</code> sudah ada, tetapi pemakai harus tahu menambahkannya.</p>
+</div>
+<div class="callout callout--warn">
+  <p class="callout__title">B3. Target sentuh 44px hanya berlaku untuk 4 selektor</p>
+  <p>Aturan <code>@media (pointer: coarse)</code> hanya mencakup <code>.btn</code>, <code>.navbar__links a</code>, <code>.alert__close</code>, dan <code>.modal__close</code>. <code>.pagination__item</code> berukuran 36×36px dan tidak tercakup. Komponen interaktif lain (tab, item dropdown, link sidebar, switch) belum dijamin. Pengujian saya tidak mengemulasi pointer sentuh, jadi ini temuan dari membaca CSS, bukan dari pengukuran.</p>
+</div>
+
+<h3>Fitur kesiapan perangkat di CSS</h3>
+<p>Hasil pencarian di <code>components.css</code>, <code>tokens.css</code>, dan <code>palettes.css</code>:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Fitur</th><th>Status</th><th>Catatan</th></tr></thead>
+  <tbody>
+    <tr><td>Breakpoint mobile-first (480/768/1024/1440/1920)</td><td><span class="tag tag--ok">Ada</span></td><td>Aturan nyata: 479 (maks), 600, 768, 1024, 1440, 1920.</td></tr>
+    <tr><td>Tipografi dan spasi fluid (<code>clamp()</code>)</td><td><span class="tag tag--ok">Ada</span></td><td>Skala teks dan spasi besar fluid.</td></tr>
+    <tr><td>Navigasi adaptif (hamburger, drawer, bottom-sheet)</td><td><span class="tag tag--ok">Ada</span></td><td>Navbar, sidebar/app-shell, modal menjadi bottom-sheet di bawah 480px.</td></tr>
+    <tr><td><code>prefers-reduced-motion</code>, <code>:focus-visible</code></td><td><span class="tag tag--ok">Ada</span></td><td>Cincin fokus 3px.</td></tr>
+    <tr><td>Safe-area (<code>env(safe-area-inset-*)</code>)</td><td><span class="tag tag--part">Ada, belum aktif</span></td><td>Dipakai di container, modal, toast. Nilainya baru bukan nol bila meta viewport memuat <code>viewport-fit=cover</code>; README dan halaman contoh tidak menyertakannya.</td></tr>
+    <tr><td><strong>Container query</strong> (<code>@container</code>)</td><td><span class="tag tag--miss">Tidak ada</span></td><td>Semua adaptasi berdasarkan lebar jendela. Ini kesenjangan terbesar untuk surface A2UI yang tampil di panel/kartu/obrolan.</td></tr>
+    <tr><td>Profil perangkat / skala (kompak, reguler, TV)</td><td><span class="tag tag--miss">Tidak ada</span></td><td>Tidak ada token skala atau kepadatan; container tertahan 1600px.</td></tr>
+    <tr><td>Navigasi fokus untuk TV (D-pad), margin overscan</td><td><span class="tag tag--miss">Tidak ada</span></td><td>Hanya cincin fokus bawaan.</td></tr>
+    <tr><td>Satuan <code>dvh</code>/<code>svh</code>, orientasi, <code>hover: none</code></td><td><span class="tag tag--miss">Tidak ada</span></td><td>Relevan untuk bar alamat ponsel dan perangkat tanpa kursor.</td></tr>
+    <tr><td><code>prefers-color-scheme</code> (ikut tema sistem)</td><td><span class="tag tag--miss">Tidak ada</span></td><td>Mode gelap hanya lewat <code>data-theme</code> manual.</td></tr>
+    <tr><td><code>forced-colors</code>, <code>prefers-contrast</code></td><td><span class="tag tag--miss">Tidak ada</span></td><td>Mode kontras tinggi Windows belum ditangani.</td></tr>
+    <tr><td>Gaya cetak (<code>@media print</code>)</td><td><span class="tag tag--miss">Tidak ada</span></td><td></td></tr>
+  </tbody>
+</table></div>
+
+<h3>Matriks kesiapan per perangkat</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Perangkat / konteks</th><th>Status</th><th>Yang perlu dilakukan</th></tr></thead>
+  <tbody>
+    <tr><td>Ponsel (≥ 360px)</td><td><span class="tag tag--ok">Siap</span></td><td>Perbaiki B2, B3.</td></tr>
+    <tr><td>Ponsel kecil (320px)</td><td><span class="tag tag--part">Hampir</span></td><td>Perbaiki B2; tetapkan 320px sebagai lebar minimum yang didukung.</td></tr>
+    <tr><td>Tablet portrait (768px)</td><td><span class="tag tag--ok">Siap</span></td><td>—</td></tr>
+    <tr><td>Tablet landscape (1024px)</td><td><span class="tag tag--part">Ada bug</span></td><td>Perbaiki B1.</td></tr>
+    <tr><td>Laptop dan desktop (1280–1920px)</td><td><span class="tag tag--ok">Siap</span></td><td>—</td></tr>
+    <tr><td>Panel sempit di layar lebar (obrolan, sidebar, iframe)</td><td><span class="tag tag--miss">Belum</span></td><td>Container query; tandai wadah surface sebagai <code>container-type: inline-size</code>.</td></tr>
+    <tr><td>TV (1920 atau 3840px)</td><td><span class="tag tag--miss">Belum</span></td><td>Profil TV: skala teks dan target, margin aman, fokus D-pad. Catatan: banyak browser TV melaporkan viewport 1920px CSS meski panelnya 4K (dugaan saya; verifikasi pada perangkat target sebelum menentukan angka).</td></tr>
+    <tr><td>Jam (≤ 220px)</td><td><span class="tag tag--miss">Di luar cakupan</span></td><td>Jam umumnya tidak menjalankan browser web umum (dugaan saya, belum diverifikasi per perangkat). Putuskan secara eksplisit bahwa CSS web tidak mendukungnya.</td></tr>
+    <tr><td>Foldable / layar ganda</td><td><span class="tag tag--info">Belum diuji</span></td><td>—</td></tr>
+  </tbody>
+</table></div>
+
+<h2>4. Perbandingan komponen: 18 komponen dasar A2UI</h2>
+<p>Katalog dasar A2UI v1.0 punya 18 komponen. Pemetaan ke kelas Dasa UI v2:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Komponen A2UI</th><th>Status</th><th>Padanan Dasa UI v2</th><th>Yang kurang</th></tr></thead>
+  <tbody>
+    <tr><td colspan="4"><strong>Tampilan dan media</strong></td></tr>
+    <tr><td><code>Text</code></td><td><span class="tag tag--part">Sebagian</span></td><td>Tag HTML (<code>h1</code>–<code>h4</code>, <code>p</code>) dan token; <code>.text-muted</code>, <code>.eyebrow</code></td><td>Kelas varian (<code>caption</code>, <code>h1</code>–<code>h5</code>, <code>body</code>) yang bisa dipetakan dari properti <code>variant</code></td></tr>
+    <tr><td><code>Image</code></td><td><span class="tag tag--part">Sebagian</span></td><td>Aturan global <code>img { max-width: 100% }</code>; <code>.avatar</code></td><td>Kelas rasio aspek, <code>object-fit</code>, ukuran</td></tr>
+    <tr><td><code>Icon</code></td><td><span class="tag tag--miss">Belum</span></td><td>—</td><td>Set ikon (SVG sprite) dan kelas ukuran; <code>.card__icon</code> hanya kotak badge</td></tr>
+    <tr><td><code>Video</code></td><td><span class="tag tag--part">Sebagian</span></td><td>Hanya <code>max-width</code> global</td><td>Pembungkus dengan rasio aspek</td></tr>
+    <tr><td><code>AudioPlayer</code></td><td><span class="tag tag--miss">Belum</span></td><td>—</td><td>Gaya pemutar audio</td></tr>
+    <tr><td colspan="4"><strong>Tata letak</strong></td></tr>
+    <tr><td><code>Row</code></td><td><span class="tag tag--part">Sebagian</span></td><td><code>.cluster</code>, <code>.cluster--between</code>, <code>.cluster--end</code></td><td>Pengatur <code>align</code>, <code>justify</code>, dan <code>weight</code> lengkap</td></tr>
+    <tr><td><code>Column</code></td><td><span class="tag tag--part">Sebagian</span></td><td><code>.stack</code>, <code>.stack--sm|lg</code></td><td>Pengatur <code>align</code>, <code>justify</code>, <code>weight</code></td></tr>
+    <tr><td><code>List</code></td><td><span class="tag tag--miss">Belum</span></td><td>— (<code>.table</code> bukan daftar)</td><td>Daftar berkartu/berbaris, bisa digulir, untuk templat <code>children</code> berulang</td></tr>
+    <tr><td><code>Card</code></td><td><span class="tag tag--ok">Setara</span></td><td><code>.card</code></td><td>—</td></tr>
+    <tr><td><code>Tabs</code></td><td><span class="tag tag--part">Sebagian</span></td><td><code>.tabs</code>, <code>.tabs__link</code></td><td>Hanya baris tab: tidak ada panel, peran ARIA <code>tablist/tab/tabpanel</code>, atau perilaku</td></tr>
+    <tr><td><code>Divider</code></td><td><span class="tag tag--miss">Belum</span></td><td>—</td><td>Garis horizontal/vertikal</td></tr>
+    <tr><td><code>Modal</code></td><td><span class="tag tag--part">Sebagian</span></td><td><code>.modal__overlay</code>, <code>.modal</code></td><td>Markup statis: tidak ada buka/tutup, jebakan fokus, atau <code>&lt;dialog&gt;</code></td></tr>
+    <tr><td colspan="4"><strong>Input dan aksi</strong></td></tr>
+    <tr><td><code>Button</code></td><td><span class="tag tag--ok">Setara</span></td><td><code>.btn</code> + <code>--cta</code>, <code>--brand</code>, <code>--outline</code>, <code>--ghost</code></td><td>Petakan <code>primary</code>/<code>borderless</code> ke varian Dasa</td></tr>
+    <tr><td><code>CheckBox</code></td><td><span class="tag tag--ok">Setara</span></td><td><code>.field__checkbox</code>, <code>.switch</code></td><td>—</td></tr>
+    <tr><td><code>TextField</code></td><td><span class="tag tag--ok">Setara</span></td><td><code>.field</code> + input/textarea</td><td>Keadaan galat/valid (lihat bagian 5)</td></tr>
+    <tr><td><code>DateTimeInput</code></td><td><span class="tag tag--part">Sebagian</span></td><td>Input native di dalam <code>.field</code></td><td>Tidak ada gaya khusus tanggal/waktu</td></tr>
+    <tr><td><code>ChoicePicker</code></td><td><span class="tag tag--part">Sebagian</span></td><td><code>select</code>, radio dan checkbox di <code>.field__checkbox</code></td><td>Pilihan berbentuk chip, segmented, atau daftar kartu seperti di gambar A2UI; varian satu pilihan dan multi</td></tr>
+    <tr><td><code>Slider</code></td><td><span class="tag tag--miss">Belum</span></td><td>—</td><td>Gaya <code>input[type=range]</code></td></tr>
+  </tbody>
+</table></div>
+<p><strong>Rekap:</strong> 4 setara (<code>Card</code>, <code>Button</code>, <code>CheckBox</code>, <code>TextField</code>), 9 sebagian, 5 belum (<code>Icon</code>, <code>AudioPlayer</code>, <code>List</code>, <code>Divider</code>, <code>Slider</code>).</p>
+
+<h3>Yang ada di Dasa UI tetapi bukan komponen dasar A2UI</h3>
+<p>Dalam istilah A2UI, ini akan menjadi <strong>komponen katalog kustom</strong> (seperti <code>FlightCard</code> atau <code>StatCard</code> di contoh resmi): <code>navbar</code>, <code>sidebar</code> + <code>app-shell</code>, <code>accordion</code>, <code>dropdown</code>, <code>avatar</code>, <code>badge</code>, <code>alert</code>, <code>toast</code>, <code>empty-state</code>, <code>skeleton</code>, <code>stat</code>, <code>table</code>, <code>pagination</code>, <code>breadcrumb</code>, <code>tooltip</code>, <code>fieldset</code>, <code>switch</code>, dan palet pastel. Ini keunggulan Dasa: agen bisa menyusun dashboard, bukan hanya form.</p>
+
+<h2>5. Fitur A2UI selain komponen</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Fitur A2UI</th><th>Status Dasa UI v2</th><th>Catatan</th></tr></thead>
+  <tbody>
+    <tr><td>Pesan protokol (<code>createSurface</code>, dst.)</td><td><span class="tag tag--miss">Belum</span></td><td>Di luar lingkup CSS; butuh lapisan runtime.</td></tr>
+    <tr><td><strong>Katalog yang bisa dibaca mesin</strong> (<code>catalog.json</code> + JSON Schema)</td><td><span class="tag tag--miss">Belum</span></td><td>Inilah yang membatasi agen. Dokumentasi prosa tidak bisa memvalidasi keluaran LLM.</td></tr>
+    <tr><td>Data model, JSON Pointer, binding</td><td><span class="tag tag--miss">Belum</span></td><td>—</td></tr>
+    <tr><td>Aksi ke server (<code>action</code>)</td><td><span class="tag tag--miss">Belum</span></td><td>Hanya <code>CustomEvent</code> untuk alert.</td></tr>
+    <tr><td>Fungsi (format angka/tanggal/mata uang, validasi)</td><td><span class="tag tag--miss">Belum</span></td><td>Tidak ada juga gaya keadaan <code>:invalid</code> / <code>aria-invalid</code> pada form.</td></tr>
+    <tr><td>Streaming / tampil bertahap</td><td><span class="tag tag--part">Sebagian</span></td><td><code>.skeleton</code> cocok sebagai placeholder komponen yang belum tiba; belum ada konsep render bertahap.</td></tr>
+    <tr><td>Tema terpisah dari protokol</td><td><span class="tag tag--ok">Setara / lebih maju</span></td><td>Token + <code>data-theme</code> + 8 palet pastel. Selaras dengan keputusan v1.0 A2UI yang memisahkan tema dari protokol.</td></tr>
+    <tr><td>Aksesibilitas semantik (<code>@accessibility</code>)</td><td><span class="tag tag--part">Sebagian</span></td><td>Ada fokus, kontras, <code>role="status"</code> pada toast; belum ada pemetaan sistematis label/deskripsi/live region, dan modal tanpa jebakan fokus.</td></tr>
+    <tr><td>Negosiasi kapabilitas dan versi</td><td><span class="tag tag--miss">Belum</span></td><td>v1/v2 dipilih manual lewat folder.</td></tr>
+    <tr><td>Uji kesesuaian dan alat dev (Composer, Theater)</td><td><span class="tag tag--part">Sebagian</span></td><td><code>style-guide.html</code> berfungsi sebagai galeri; belum ada fixture otomatis per komponen per viewport.</td></tr>
+    <tr><td>Keamanan masukan</td><td><span class="tag tag--ok">Baik</span></td><td><code>DasaUI.toast</code> memakai <code>textContent</code>. Pertahankan aturan ini di renderer.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Ketidakkonsistenan dokumentasi yang perlu dibereskan lebih dulu</h3>
+<p>Karena <code>SKILL.md</code> menyuruh model membaca README untuk membuat UI, README yang usang akan menghasilkan keluaran yang salah. Temuan:</p>
+<ul>
+  <li>README menyebut font display <strong>Montserrat</strong>; <code>tokens.css</code> v2 memakai <strong>DM Sans</strong>.</li>
+  <li>README menyebut grid runtuh di 900/600px; kode v2 memakai 600 dan 1024px (mobile-first).</li>
+  <li>README dan <code>SKILL.md</code> merujuk <code>guidelines/style-guide.html</code>, tetapi folder itu tidak ada; berkas nyatanya <code>v1/style-guide.html</code> dan <code>v2/style-guide.html</code>.</li>
+  <li>README dan <code>SKILL.md</code> menyebut skrip hanya untuk alert, padahal <code>v2/dasa-ui.js</code> juga memuat toast, dropdown, penutup navbar/sidebar, dan pengganti palet.</li>
+</ul>
+
+<h2>6. Rencana menyalin fitur A2UI</h2>
+<p>Urutan menurut dampak dan ketergantungan. Ukuran: S ≈ jam, M ≈ hari, L ≈ minggu (perkiraan kasar, bukan komitmen).</p>
+
+<h3>Fase 0: fondasi device (perlu sebelum yang lain)</h3>
+<div class="tbl"><table>
+  <thead><tr><th>#</th><th>Pekerjaan</th><th>Ukuran</th><th>Menutup</th></tr></thead>
+  <tbody>
+    <tr><td>0.1</td><td><code>.container { width: 100% }</code></td><td>S</td><td>B1</td></tr>
+    <tr><td>0.2</td><td>Posisi dropdown aman di tepi layar</td><td>S</td><td>B2</td></tr>
+    <tr><td>0.3</td><td>Target sentuh 44px untuk semua kontrol interaktif (pagination, tab, item menu, switch)</td><td>S</td><td>B3</td></tr>
+    <tr><td>0.4</td><td>Tetapkan dan dokumentasikan rentang didukung: 320px sampai 1920px; jam di luar cakupan</td><td>S</td><td>Keputusan</td></tr>
+    <tr><td>0.5</td><td>Tambah <code>viewport-fit=cover</code> pada contoh; <code>dvh</code> untuk bottom-sheet; <code>prefers-color-scheme</code> otomatis; <code>forced-colors</code>; gaya cetak</td><td>S–M</td><td>Tabel fitur</td></tr>
+    <tr><td>0.6</td><td><strong>Container query</strong>: tandai wadah (mis. <code>.surface</code>, <code>.card</code>) dengan <code>container-type: inline-size</code>, ubah grid, card, row, form, dan tabel agar mengikuti lebar wadah</td><td>M–L</td><td>Panel sempit</td></tr>
+    <tr><td>0.7</td><td><strong>Profil perangkat</strong>: atribut <code>data-device="compact|regular|large|tv"</code> yang mengubah token skala, kepadatan, dan batas container; untuk TV tambahkan margin aman ±5%, target fokus besar, gaya fokus D-pad</td><td>M</td><td>TV</td></tr>
+    <tr><td>0.8</td><td>Perbaiki dokumentasi yang usang (bagian 5)</td><td>S</td><td>Keandalan skill</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Fase 1: lengkapi katalog dasar (14 komponen)</h3>
+<ul>
+  <li><strong>Baru:</strong> <code>Icon</code> (sprite SVG), <code>Divider</code>, <code>List</code>, <code>Slider</code>, <code>AudioPlayer</code>.</li>
+  <li><strong>Lengkapi:</strong> <code>Text</code> (varian), <code>Image</code>/<code>Video</code> (rasio), <code>Row</code>/<code>Column</code> (<code>align</code>, <code>justify</code>, <code>weight</code>), <code>Tabs</code> (panel + ARIA), <code>Modal</code> (<code>&lt;dialog&gt;</code>, jebakan fokus), <code>DateTimeInput</code>, <code>ChoicePicker</code> (chip, segmented, daftar kartu; satu atau banyak pilihan), keadaan galat form.</li>
+  <li>Setiap komponen diuji pada 320, 768, 1024, 1920, dan profil TV.</li>
+</ul>
+
+<h3>Fase 2: kontrak katalog</h3>
+<ul>
+  <li><code>catalog.json</code> "Dasa Basic" mengikuti format A2UI: <code>catalogId</code>, <code>components</code> (JSON Schema), <code>functions</code>, <code>instructions</code>, <code>allowedParents</code>/<code>allowedChildren</code>. Dua berkas dipisah: <em>skema</em> (standar A2UI, dipakai agen) dan <em>pemetaan</em> ke kelas Dasa (khusus Dasa, dipakai renderer).</li>
+  <li>Komponen kustom (navbar, sidebar, alert, stat, dst.) didaftarkan sebagai tambahan katalog.</li>
+  <li><strong>Galeri uji:</strong> satu fixture JSON A2UI per komponen, dirender dan di-<em>screenshot</em> otomatis pada tiap viewport. Pengujian ini menjawab "apakah siap device?" secara permanen, bukan sekali lihat. Skrip pengukuran yang saya pakai di dokumen ini bisa menjadi dasarnya.</li>
+</ul>
+
+<h3>Fase 3: runtime</h3>
+<p>Dua pilihan; <strong>saya sarankan memakai renderer resmi</strong>:</p>
+<ul>
+  <li><strong>@a2ui/lit dengan katalog Dasa.</strong> Lit merender ke light DOM secara bawaan, sehingga CSS global Dasa langsung berlaku. Anda menulis komponen kustom sebagai web component tipis yang memakai kelas Dasa. Konsekuensi: butuh bundler satu kali.</li>
+  <li><strong>Renderer sendiri (vanilla JS).</strong> Sesuai prinsip "tanpa build", tetapi Anda memegang beban mengikuti perubahan protokol (0.9 → 1.0 sudah memutus kompatibilitas).</li>
+</ul>
+<p>Detail integrasi Django ada di <a href="a2ui-brief.html">brief</a>.</p>
+
+<h2>7. Keputusan yang perlu Anda ambil</h2>
+<ol>
+  <li><strong>Apakah ada agen LLM yang akan menghasilkan UI di produk Dasa?</strong> Jika belum, kerjakan Fase 0–2 saja (nilai tetap tinggi: perbaikan device, komponen lengkap, katalog sebagai disiplin) dan tunda Fase 3.</li>
+  <li><strong>Apakah TV benar-benar sasaran?</strong> Jika ya, tentukan perangkat target agar angka profil TV berdasarkan viewport nyata. Jika tidak, hapus dari klaim "didukung".</li>
+  <li><strong>Renderer resmi (Lit, ada build) atau sendiri (tanpa build)?</strong> Rekomendasi: Lit.</li>
+</ol>
+
+<h2>8. Metode dan batasan pengujian</h2>
+<ul>
+  <li>Alat: Chrome (headless), halaman <code>v2/style-guide.html</code> di dalam <code>&lt;iframe&gt;</code> selebar 200/320/375/768/1024/1440/1920/3840px, disajikan dari salinan folder <code>v2/</code> (repo tidak diubah). Diukur: <code>scrollWidth</code> vs <code>clientWidth</code>, daftar elemen yang melewati tepi kanan di luar wadah yang bisa digulir.</li>
+  <li><strong>Yang diuji adalah halaman style-guide</strong>, bukan tiap komponen terisolasi. Temuan B1 ada pada tata letak halaman itu, tetapi akar masalahnya ada di aturan <code>.container</code> milik <code>components.css</code>.</li>
+  <li><strong>Tidak diuji:</strong> perangkat nyata, Safari/Firefox, pointer sentuh (target 44px dinilai dari membaca CSS), kepadatan piksel, foldable, perilaku fokus D-pad, tema gelap dan palet pastel pada tiap lebar.</li>
+  <li>Lebar 3840px mensimulasikan viewport, bukan perilaku TV sungguhan.</li>
+  <li>Spesifikasi A2UI v1.0: sekitar 16 ribu karakter terakhir halaman tidak terbaca; daftar komponen dan properti diambil dari bagian yang terbaca, jadi properti per komponen perlu dicek ke skema resmi (<a href="https://a2ui.org/specification/v1.0/schemas/">a2ui.org/specification/v1.0/schemas</a>) sebelum Fase 2.</li>
+  <li>Tidak ada berkas proyek yang saya ubah selain menambah folder <code>docs/_template/</code>, <code>docs/_src/</code>, dan dua dokumen ini.</li>
+</ul>

@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-audio",
+  "root": "aud1",
+  "components": {
+    "aud1": {
+      "component": "AudioPlayer",
+      "url": "",
+      "description": "Ringkasan suara A2UI"
+    }
+  }
+}

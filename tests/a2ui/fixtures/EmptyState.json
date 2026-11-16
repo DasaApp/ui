@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-empty",
+  "root": "es1",
+  "components": {
+    "es1": {
+      "component": "EmptyState",
+      "title": "Belum ada data",
+      "description": "Tambahkan item pertama Anda."
+    }
+  }
+}

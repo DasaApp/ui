@@ -1,0 +1,31 @@
+{
+  "surfaceId": "fx-appshell",
+  "root": "as1",
+  "components": {
+    "as1": {
+      "component": "AppShell",
+      "title": "Panel Dasa",
+      "contained": true,
+      "sidebar": "as_sb",
+      "content": "as_cnt"
+    },
+    "as_sb": {
+      "component": "Sidebar",
+      "sections": [
+        {
+          "title": "Menu",
+          "items": [
+            {
+              "label": "Ringkasan",
+              "active": true
+            }
+          ]
+        }
+      ]
+    },
+    "as_cnt": {
+      "component": "Text",
+      "text": "Area konten utama"
+    }
+  }
+}

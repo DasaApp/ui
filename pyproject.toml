@@ -1,0 +1,17 @@
+[project]
+name = "dasa-ui"
+version = "0.0.0"
+description = "Dasa UI v2 - CSS design system (pyproject hanya untuk alat uji, bukan paket Python)"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "playwright>=1.65.2",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+markers = ["e2e: uji end-to-end Playwright"]
+testpaths = ["tests/e2e"]

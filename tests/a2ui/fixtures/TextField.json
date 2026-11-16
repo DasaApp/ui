@@ -1,0 +1,13 @@
+{
+  "surfaceId": "fx-textfield",
+  "root": "tf1",
+  "components": {
+    "tf1": {
+      "component": "TextField",
+      "label": "Nama Lengkap",
+      "value": "",
+      "placeholder": "Masukkan nama",
+      "variant": "shortText"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-stat",
+  "root": "st1",
+  "components": {
+    "st1": {
+      "component": "Stat",
+      "value": "36",
+      "label": "Komponen A2UI"
+    }
+  }
+}

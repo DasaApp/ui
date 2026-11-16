@@ -1,0 +1,14 @@
+{
+  "surfaceId": "fx-card",
+  "root": "crd1",
+  "components": {
+    "crd1": {
+      "component": "Card",
+      "child": "crd_t"
+    },
+    "crd_t": {
+      "component": "Text",
+      "text": "Isi kartu A2UI"
+    }
+  }
+}

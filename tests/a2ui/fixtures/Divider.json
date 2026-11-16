@@ -1,0 +1,10 @@
+{
+  "surfaceId": "fx-divider",
+  "root": "div1",
+  "components": {
+    "div1": {
+      "component": "Divider",
+      "axis": "horizontal"
+    }
+  }
+}

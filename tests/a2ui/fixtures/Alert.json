@@ -1,0 +1,12 @@
+{
+  "surfaceId": "fx-alert",
+  "root": "al1",
+  "components": {
+    "al1": {
+      "component": "Alert",
+      "title": "Informasi",
+      "message": "Katalog A2UI aktif.",
+      "variant": "info"
+    }
+  }
+}

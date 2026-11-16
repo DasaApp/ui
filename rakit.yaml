@@ -1,0 +1,19 @@
+# rakit.yaml — Konfigurasi Orkestrasi Proyek RAKIT v2.0
+version: 2
+project:
+  slug: "dasa-ui"
+  name: "dasa-ui"
+  default_branch: "main"
+  daily_token_limit: 1000000
+security:
+  block_dotenv: true
+  staging_allowlist:
+    - "127.0.0.1"
+    - "localhost"
+verification:
+  # Repo ini murni CSS (tanpa pyproject.toml/pytest). Lint = cek sintaks skrip uji; tes = uji luapan horizontal.
+  lint_command: "uv run python -m py_compile tests/device/check_overflow.py"
+  test_command: "uv run python tests/device/check_overflow.py"
+  e2e_dir: "tests/e2e/"
+  e2e_command: "uv run pytest -m e2e --no-cov"
+  evidence_dir: "tests/e2e/artifacts/{ticket}"

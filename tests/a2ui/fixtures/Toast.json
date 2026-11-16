@@ -1,0 +1,13 @@
+{
+  "surfaceId": "fx-toast",
+  "root": "tst1",
+  "components": {
+    "tst1": {
+      "component": "Toast",
+      "title": "Tersimpan",
+      "message": "Data berhasil dikirim.",
+      "variant": "success",
+      "position": "bottom-right"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "surfaceId": "fx-slider",
+  "root": "sl1",
+  "components": {
+    "sl1": {
+      "component": "Slider",
+      "label": "Volume",
+      "min": 0,
+      "max": 100,
+      "steps": 5,
+      "value": 40
+    }
+  }
+}

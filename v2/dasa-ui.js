@@ -105,8 +105,180 @@
     dismissAlert(button.closest(".alert"));
   });
 
+  function initTabs(root) {
+    var scope = root || document;
+    var lists = [];
+    if (scope.matches && scope.matches('.tabs[role="tablist"]')) lists.push(scope);
+    if (scope.querySelectorAll) {
+      scope.querySelectorAll('.tabs[role="tablist"]').forEach(function (el) { lists.push(el); });
+    }
+    lists.forEach(function (tablist) {
+      if (tablist.dataset.dasaTabsReady) return;
+      tablist.dataset.dasaTabsReady = "1";
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('.tabs__link[role="tab"]'));
+      if (!tabs.length) return;
+
+      function activateTab(tab, moveFocus) {
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.classList.toggle("tabs__link--active", selected);
+          t.setAttribute("aria-selected", selected ? "true" : "false");
+          t.setAttribute("tabindex", selected ? "0" : "-1");
+          var panelId = t.getAttribute("aria-controls");
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) {
+            if (selected) panel.removeAttribute("hidden");
+            else panel.setAttribute("hidden", "");
+          }
+        });
+        if (moveFocus) tab.focus();
+      }
+
+      var initial =
+        tabs.find(function (t) { return t.getAttribute("aria-selected") === "true"; }) ||
+        tabs.find(function (t) { return t.classList.contains("tabs__link--active"); }) ||
+        tabs[0];
+      activateTab(initial, false);
+
+      tablist.addEventListener("click", function (event) {
+        var tab = event.target.closest && event.target.closest('.tabs__link[role="tab"]');
+        if (!tab || tabs.indexOf(tab) === -1) return;
+        activateTab(tab, false);
+      });
+
+      tablist.addEventListener("keydown", function (event) {
+        var tab = event.target.closest && event.target.closest('.tabs__link[role="tab"]');
+        if (!tab) return;
+        var idx = tabs.indexOf(tab);
+        if (idx === -1) return;
+        var nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx !== -1) {
+          event.preventDefault();
+          activateTab(tabs[nextIdx], true);
+        }
+      });
+    });
+  }
+
+  function resolveModal(target) {
+    return typeof target === "string" ? document.getElementById(target) : target;
+  }
+
+  function focusableInModal(modal) {
+    var selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.prototype.slice.call(modal.querySelectorAll(selector)).filter(function (el) {
+      return el.offsetParent !== null || el === document.activeElement;
+    });
+  }
+
+  function restoreModalFocus(modal) {
+    var trigger = modal._dasaTrigger;
+    modal._dasaTrigger = null;
+    if (trigger && typeof trigger.focus === "function" && document.contains(trigger)) {
+      trigger.focus();
+    }
+  }
+
+  function openModal(idOrEl, triggerEl) {
+    var modal = resolveModal(idOrEl);
+    if (!modal) return null;
+    modal._dasaTrigger = triggerEl || document.activeElement;
+    if (modal.tagName === "DIALOG" && typeof modal.showModal === "function") {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+      modal.classList.add("is-open");
+    }
+    var items = focusableInModal(modal);
+    if (items.length) items[0].focus();
+    else {
+      if (!modal.hasAttribute("tabindex")) modal.setAttribute("tabindex", "-1");
+      modal.focus();
+    }
+    return modal;
+  }
+
+  function closeModal(idOrEl) {
+    var modal = resolveModal(idOrEl);
+    if (!modal) return;
+    if (modal.tagName === "DIALOG" && typeof modal.close === "function") {
+      if (modal.open) modal.close();
+    } else {
+      modal.removeAttribute("open");
+      modal.classList.remove("is-open");
+      restoreModalFocus(modal);
+    }
+  }
+
+  function initModals(root) {
+    var scope = root || document;
+    if (!initModals._bound) {
+      initModals._bound = true;
+      document.addEventListener("click", function (event) {
+        var openTrigger = event.target.closest && event.target.closest("[data-modal-open]");
+        if (openTrigger) {
+          openModal(openTrigger.getAttribute("data-modal-open"), openTrigger);
+          return;
+        }
+        var closeTrigger = event.target.closest && event.target.closest("[data-modal-close]");
+        if (closeTrigger) {
+          var host = closeTrigger.closest("dialog.modal, .modal.is-open, .modal__overlay");
+          if (host) closeModal(host.classList.contains("modal__overlay") ? host.querySelector(".modal") || host : host);
+          return;
+        }
+        if (event.target.matches && event.target.matches("dialog.modal[open]")) {
+          var rect = event.target.getBoundingClientRect();
+          var inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+          if (!inside) closeModal(event.target);
+        }
+      });
+      document.addEventListener("keydown", function (event) {
+        var active = document.querySelector("dialog.modal[open], .modal.is-open");
+        if (!active) return;
+        if (event.key === "Escape" && active.tagName !== "DIALOG") {
+          closeModal(active);
+          return;
+        }
+        if (event.key === "Tab") {
+          var items = focusableInModal(active);
+          if (!items.length) {
+            event.preventDefault();
+            return;
+          }
+          var first = items[0];
+          var last = items[items.length - 1];
+          if (event.shiftKey && (document.activeElement === first || !active.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && (document.activeElement === last || !active.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+    var dialogs = [];
+    if (scope.matches && scope.matches("dialog.modal")) dialogs.push(scope);
+    if (scope.querySelectorAll) {
+      scope.querySelectorAll("dialog.modal").forEach(function (d) { dialogs.push(d); });
+    }
+    dialogs.forEach(function (dlg) {
+      if (dlg.dataset.dasaModalReady) return;
+      dlg.dataset.dasaModalReady = "1";
+      dlg.addEventListener("close", function () {
+        restoreModalFocus(dlg);
+      });
+    });
+  }
+
   function boot() {
     initAlerts(document);
+    initTabs(document);
+    initModals(document);
     if (!window.MutationObserver) return;
     new MutationObserver(function (mutations) {
       mutations.forEach(function (mutation) {
@@ -114,6 +286,8 @@
           if (node.nodeType !== 1) return;
           if (node.matches && node.matches(".alert[data-autoclose], .alert--dismissible")) initAlert(node);
           if (node.querySelectorAll) initAlerts(node);
+          initTabs(node);
+          initModals(node);
         });
       });
     }).observe(document.body, { childList: true, subtree: true });
@@ -202,7 +376,7 @@
       if (!region.children.length) region.remove();
     });
   });
-  window.DasaUI = { dismissAlert: dismissAlert, initAlerts: initAlerts, toast: toast };
+  window.DasaUI = { dismissAlert: dismissAlert, initAlerts: initAlerts, initTabs: initTabs, openModal: openModal, closeModal: closeModal, initModals: initModals, toast: toast };
 })();
 
 /* Palet pastel (opsional): klik elemen [data-set-palette="mint|sky|..."] untuk mengganti

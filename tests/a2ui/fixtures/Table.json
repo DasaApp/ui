@@ -1,0 +1,29 @@
+{
+  "surfaceId": "fx-table",
+  "root": "tbl1",
+  "components": {
+    "tbl1": {
+      "component": "Table",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Komponen"
+        },
+        {
+          "key": "status",
+          "label": "Status"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Text",
+          "status": "Siap"
+        },
+        {
+          "name": "ChoicePicker",
+          "status": "Siap"
+        }
+      ]
+    }
+  }
+}

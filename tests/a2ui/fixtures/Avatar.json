@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-avatar",
+  "root": "av1",
+  "components": {
+    "av1": {
+      "component": "Avatar",
+      "name": "Radian Dasa",
+      "size": "md"
+    }
+  }
+}

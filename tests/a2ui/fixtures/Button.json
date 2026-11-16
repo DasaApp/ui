@@ -1,0 +1,20 @@
+{
+  "surfaceId": "fx-button",
+  "root": "btn1",
+  "components": {
+    "btn1": {
+      "component": "Button",
+      "child": "btn_lbl",
+      "variant": "primary",
+      "action": {
+        "event": {
+          "name": "submit"
+        }
+      }
+    },
+    "btn_lbl": {
+      "component": "Text",
+      "text": "Simpan"
+    }
+  }
+}

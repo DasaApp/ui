@@ -2,8 +2,7 @@
 
 CSS-only design system for **PT Dasa Aprilindo Sentosa** (daas.co.id) — a
 system integration & data technology company in Indonesia. Tokens and
-class-based components only, no React, no build step (one optional ~2 KB
-vanilla script, `dasa-ui.js`, adds behaviour to dismissible alerts). Derived from the
+class-based components only, no React, no build step (one optional vanilla script, `v2/dasa-ui.js`, adds behaviour to dismissible alerts, toast notifications, dropdown outside-click/Escape closing, collapsible navbar/sidebar auto-close, and pastel palette switching). Derived from the
 computed styles of the live site and refined with the brand's official
 color/type/spacing specification (Aug 2026).
 
@@ -16,7 +15,7 @@ color/type/spacing specification (Aug 2026).
 
 Pilih versi di `index.html` (ui.dasa.my.id), atau langsung pada path stylesheet: `v1/styles.css` atau `v2/styles.css`.
 
-**Perbedaan v2:** token tipografi dan spasi fluid (`clamp()`), grid mobile-first, breakpoint 480/768/1024/1440/1920, container melebar di layar besar (1320px di 1440+, 1600px di 1920+), navbar membungkus, modal menjadi bottom-sheet di mobile, target sentuh 44px (`pointer: coarse`), dan dukungan safe-area. Penyesuaian otomatis lewat media query, tanpa deteksi device. Pastikan halaman memiliki `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+**Perbedaan v2:** token tipografi dan spasi fluid (`clamp()`), grid mobile-first (1 kolom -> 2 kolom di `>= 600px`, 3/4 kolom di `>= 1024px`), breakpoint 480/600/768/1024/1440/1920, container melebar di layar besar (1320px di 1440+, 1600px di 1920+), navbar membungkus, modal menjadi bottom-sheet di mobile, target sentuh 44px (`pointer: coarse`), dan dukungan safe-area. Rentang viewport yang didukung resmi adalah **320 px s.d. 1920 px**; layar smartwatch (`<= 220 px`) berada di luar cakupan CSS web. Penyesuaian otomatis lewat media query, tanpa deteksi device. Pastikan halaman memiliki `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`.
 
 Komponen tambahan v2 (navbar hamburger, sidebar/app-shell, accordion, switch, dropdown, avatar, empty state, skeleton, toast, utilitas layout, fokus keyboard & kontras) dijelaskan di [`docs/KOMPONEN.md`](docs/KOMPONEN.md).
 
@@ -39,12 +38,7 @@ container explicitly.
 
 ## Optional script: `dasa-ui.js`
 
-The system is CSS-only; the script is needed **only** for dismissible/auto-closing
-alerts. Load it once (`<script src="dasa-ui.js" defer></script>`). Alerts inserted later
-(HTMX, fetch) are picked up automatically. Events on the alert: `dasa:alert-close`
-(cancelable, before closing) and `dasa:alert-removed` (on `document`, after removal —
-useful to re-measure layout). API: `DasaUI.dismissAlert(el)`, `DasaUI.initAlerts(root)`.
-Without the script alerts render normally; the close button is inert.
+The system remains CSS-only; `v2/dasa-ui.js` is an optional vanilla script (no build step) for dismissible/auto-closing alerts, `DasaUI.toast`, dropdown outside-click/Escape closing, collapsible navbar/sidebar auto-close, and `[data-set-palette]` switching. Load it once (`<script src="v2/dasa-ui.js" defer></script>`). Alerts inserted later (HTMX, fetch) are picked up automatically. Events on the alert: `dasa:alert-close` (cancelable, before closing) and `dasa:alert-removed` (on `document`, after removal — useful to re-measure layout). API: `DasaUI.dismissAlert(el)`, `DasaUI.initAlerts(root)`, `DasaUI.toast(msg, opts)`. Without the script alerts and CSS-only components render normally; interactive JS helpers are inactive.
 
 ## Light & dark mode
 
@@ -59,7 +53,7 @@ into separate components. Default is light; add `data-theme="dark"` to
 Brand accent colors (navy heading, blue, orange) and `--color-brand-ink`
 (the fixed decorative navy panel color) stay constant across both themes —
 only backgrounds, surfaces, borders, and body/heading text adapt. See
-`guidelines/style-guide.html` for a live toggle demo.
+`v2/style-guide.html` (and `v1/style-guide.html`) for a live toggle demo.
 
 ## Styling idiom: real classes and tokens, nothing invented
 
@@ -67,7 +61,7 @@ Three font roles — pick the right one per role:
 
 | Token | Font | Use for |
 |---|---|---|
-| `var(--font-display)` | Montserrat (500–800) | headings, buttons, brand/logo |
+| `var(--font-display)` | DM Sans (400–700) di v2 (v1: Montserrat 500–800) | headings, buttons, brand/logo |
 | `var(--font-body)` | DM Sans (400–700) | nav links, form labels, UI microcopy, badges |
 | `var(--font-copy)` | Roboto (400–700) | paragraph body copy (also the `body` default) |
 
@@ -91,7 +85,7 @@ Component classes defined in `components.css`:
 | `.eyebrow` | small uppercase kicker line above a heading, orange |
 | `.section`, `.section--lg`, `.section--dark` | page-section padding rhythm; `--dark` is a fixed decorative navy panel that intentionally does NOT follow the light/dark theme — use for highlight content, not as a default surface |
 | `.container` | centers content, `max-width: var(--container-max)` (1140px) |
-| `.grid`, `.grid--2`, `.grid--3`, `.grid--4` | responsive grid, collapses at 900px/600px |
+| `.grid`, `.grid--2`, `.grid--3`, `.grid--4` | responsive grid: di v2 *mobile-first* (1 kolom, menjadi 2 kolom di `>= 600px`, 3/4 kolom di `>= 1024px`; di v1 runtuh di `900px/600px`) |
 | `.alert`, `.alert--info/success/warning/danger` | tinted notice block, `.alert__dot` + `.alert__title` |
 | `.alert--dismissible`, `.alert__close` | adds a close button: `<button type="button" class="alert__close" data-alert-close aria-label="Tutup">&times;</button>` (needs `dasa-ui.js`) |
 | `data-autoclose="ms"` on `.alert` | closes itself after `ms` milliseconds (`true` = 5000) with a countdown bar (`.alert__progress`, added automatically); pauses while hovered/focused. Combine with `.alert--dismissible` for both. Don't auto-close error messages |
@@ -118,10 +112,7 @@ For anything not covered by a class, use tokens directly — never a raw hex/px:
 
 ## Where the truth lives
 
-Read `tokens.css` (every custom property) and `components.css` (every class,
-plus responsive breakpoints and the dark-theme override block) before
-styling anything non-trivial. `guidelines/style-guide.html` renders every
-token and component together with a light/dark toggle.
+Read `v2/tokens.css` (every custom property) and `v2/components.css` (every class, plus responsive breakpoints and the dark-theme override block) before styling anything non-trivial. `v2/style-guide.html` (and `v1/style-guide.html` for v1) renders every token and component together with a light/dark toggle.
 
 ## Example
 
@@ -158,8 +149,8 @@ language per surface and keep it consistent.
 | `styles.css` | Entry point — `@import`s Google Fonts, then `tokens.css`, then `components.css` |
 | `tokens.css` | Custom properties: raw brand/neutral colors, semantic aliases (light + dark theme), typography, spacing, radius, shadow, motion |
 | `components.css` | Class-based components: button, card, badge, nav, form, stat, layout section/grid — dark-theme aware |
-| `dasa-ui.js` | Optional vanilla script for alert close button and auto-close |
-| `guidelines/style-guide.html` | Live reference page with a light/dark toggle, rendering every class and token |
+| `dasa-ui.js` | Optional vanilla script for alert close/auto-close, `DasaUI.toast`, dropdown outside-click/Escape, navbar/sidebar auto-close, and palette switcher (`v2/dasa-ui.js`) |
+| `v2/style-guide.html`, `v1/style-guide.html` | Live reference page with a light/dark toggle, rendering every class and token (`v2/` recommended) |
 | `SKILL.md` | Portable skill file for use in Claude Code |
 
 Source: extracted from computed styles of [daas.co.id](https://daas.co.id/),

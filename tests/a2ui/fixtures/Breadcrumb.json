@@ -1,0 +1,20 @@
+{
+  "surfaceId": "fx-bc",
+  "root": "bc1",
+  "components": {
+    "bc1": {
+      "component": "Breadcrumb",
+      "items": [
+        {
+          "label": "Beranda"
+        },
+        {
+          "label": "A2UI"
+        },
+        {
+          "label": "Galeri"
+        }
+      ]
+    }
+  }
+}

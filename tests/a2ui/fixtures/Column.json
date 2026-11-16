@@ -1,0 +1,24 @@
+{
+  "surfaceId": "fx-col",
+  "root": "col1",
+  "components": {
+    "col1": {
+      "component": "Column",
+      "align": "start",
+      "children": [
+        "c_t1",
+        "c_t2"
+      ]
+    },
+    "c_t1": {
+      "component": "Text",
+      "text": "Baris satu",
+      "variant": "body"
+    },
+    "c_t2": {
+      "component": "Text",
+      "text": "Baris dua",
+      "variant": "caption"
+    }
+  }
+}

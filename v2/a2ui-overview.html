@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="sakura" data-theme="light" data-device="regular">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mengenal A2UI — Asal-Usul, Implementasi Django & Framework Lain | Dasa UI v2</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .ov-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    @media (min-width: 768px) {
+      .ov-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .ov-code {
+      margin: 0;
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-muted);
+      border: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+      line-height: 1.55;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .ov-card,
+    .ov-card .card__body,
+    .ov-card .stack,
+    .ov-card .tabs-group,
+    .ov-card .tabs__panel {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .ov-card code {
+      overflow-wrap: anywhere;
+    }
+    .ov-tabs {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: var(--space-2) var(--space-4);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" style="padding-inline: 0;">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3);">
+      <span class="navbar__brand">Dasa UI v2 &times; A2UI</span>
+      <nav class="navbar__links" aria-label="Navigasi utama A2UI">
+        <a href="./a2ui-overview.html" aria-current="page">Mengenal A2UI</a>
+        <a href="./a2ui-guide.html">Panduan &amp; Demo</a>
+        <a href="./a2ui/gallery.html">Galeri 36 Komponen</a>
+        <a href="./style-guide.html">Style Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack" style="padding-block: var(--space-6); gap: var(--space-6);">
+    <section class="card ov-card">
+      <div class="card__body stack">
+        <span class="badge badge--primary" style="align-self: flex-start;">Referensi Lengkap A2UI v1.0</span>
+        <h1 class="text--h1">Mengenal A2UI (Agent-to-User Interface)</h1>
+        <p class="text--body">
+          <strong>A2UI</strong> adalah protokol dan spesifikasi terbuka untuk menyusun antarmuka pengguna secara deklaratif dari agen AI ke klien (browser, mobile, maupun TV). Alih-alih menyuruh LLM menulis HTML atau JavaScript mentah yang rawan rusak dan berisiko keamanan, agen hanya mengirim pesan JSON terstruktur berdasarkan katalog komponen yang disepakati.
+        </p>
+        <div class="cluster" style="gap: var(--space-3); flex-wrap: wrap;">
+          <a href="./a2ui-guide.html" class="btn btn--primary">Buka Demo &amp; Contoh UI/UX</a>
+          <a href="./a2ui/gallery.html" class="btn btn--secondary">Lihat Galeri 36 Komponen</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="asal-usul" class="ov-grid-2">
+      <article class="card ov-card">
+        <div class="card__body stack">
+          <h2 class="text--h3">Dari Mana Asal A2UI?</h2>
+          <p class="text--body">
+            A2UI diprakarsai oleh tim <strong>Google</strong> dan ekosistem terbuka di <code>a2ui.org</code> (spesifikasi resmi v1.0). Protokol ini lahir dari kebutuhan aplikasi berbasis AI/LLM yang tidak lagi cukup hanya menampilkan teks chat panjang, tetapi perlu menghadirkan formulir, kartu data, tabel, atau konfirmasi interaktif secara aman dan konsisten.
+          </p>
+          <p class="text--caption">
+            Referensi spesifikasi: <code>https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json</code>
+          </p>
+        </div>
+      </article>
+
+      <article class="card ov-card">
+        <div class="card__body stack">
+          <h2 class="text--h3">Cara Kerja Singkat (4 Pesan Inti)</h2>
+          <ul class="list list--divided">
+            <li class="list__item"><strong>1. <code>createSurface</code>:</strong> Membuka area UI baru beserta <code>catalogId</code>, palet/tema, dan tree komponen awal.</li>
+            <li class="list__item"><strong>2. <code>updateComponents</code>:</strong> Menambah atau memperbarui definisi komponen secara inkremental.</li>
+            <li class="list__item"><strong>3. <code>updateDataModel</code>:</strong> Mengubah data via JSON Pointer (<code>@path</code>) tanpa me-render ulang input yang sedang aktif.</li>
+            <li class="list__item"><strong>4. <code>deleteSurface</code>:</strong> Menutup dan membersihkan area UI saat alur selesai.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="perbedaan" class="card ov-card">
+      <div class="card__body stack">
+        <h2 class="text--h3">Apa Bedanya A2UI dengan Design System / Style?</h2>
+        <p class="text--body">
+          A2UI <strong>bukan</strong> pengganti CSS atau Design System. A2UI adalah <em>bahasa kontrak</em> untuk agen AI, sedangkan Design System (seperti <strong>Dasa UI v2</strong>) adalah <em>sistem visual dan implementasi antarmuka</em> di sisi klien.
+        </p>
+        <div class="table-wrap" tabindex="0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>A2UI (Protokol Agen &rarr; UI)</th>
+                <th>Design System / Style (Dasa UI v2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Peran Utama</strong></td>
+                <td>Menyatakan <em>struktur &amp; niat</em> UI dalam JSON (mis. <code>TextField</code>, <code>ChoicePicker</code>, <code>Action</code>).</td>
+                <td>Menentukan <em>tampilan visual</em>: warna, palet pastel, tipografi, grid responsif, dan kelas CSS.</td>
+              </tr>
+              <tr>
+                <td><strong>Pemakai</strong></td>
+                <td>Agen AI / Backend LLM dan Renderer.</td>
+                <td>Pengembang Frontend, Template Django, dan Renderer klien.</td>
+              </tr>
+              <tr>
+                <td><strong>Berkas di Repo Ini</strong></td>
+                <td><code>v2/a2ui/catalog.json</code> &amp; <code>v2/a2ui/dasa-extensions.json</code>.</td>
+                <td><code>v2/tokens.css</code>, <code>v2/palettes.css</code>, <code>v2/components.css</code>, <code>v2/dasa-ui.js</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Penghubung</strong></td>
+                <td colspan="2"><code>v2/a2ui/mapping.json</code> memetakan komponen abstrak A2UI ke kelas CSS &amp; hook JS Dasa UI v2 secara terpisah.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro-kontra" class="ov-grid-2">
+      <article class="card ov-card">
+        <div class="card__body stack">
+          <h2 class="text--h3">Kelebihan A2UI</h2>
+          <ul class="list list--divided">
+            <li class="list__item"><strong>Aman secara bawaan:</strong> Agen hanya mengirim JSON komponen terdaftar; tidak ada eksekusi HTML/JS arbitrer dari LLM.</li>
+            <li class="list__item"><strong>Agnostik framework:</strong> Satu skema JSON yang sama bisa dirender di Django/HTMX, Lit, React, Vue, maupun Flutter.</li>
+            <li class="list__item"><strong>Streaming &amp; inkremental:</strong> Data dapat diperbarui lewat <code>@path</code> tanpa merusak fokus ketikan pengguna.</li>
+            <li class="list__item"><strong>Konsisten dengan brand:</strong> Tampilan akhir selalu mengikuti token warna, jarak, dan aksesibilitas Dasa UI v2.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card ov-card">
+        <div class="card__body stack">
+          <h2 class="text--h3">Kekurangan &amp; Tantangan A2UI</h2>
+          <ul class="list list--divided">
+            <li class="list__item"><strong>Terbatas pada katalog:</strong> Agen hanya bisa memakai komponen yang sudah didaftarkan di <code>catalog.json</code> / ekstensi.</li>
+            <li class="list__item"><strong>Butuh renderer di klien:</strong> Aplikasi perlu menyertakan runtime/renderer (di Dasa UI sudah siap pakai tanpa build).</li>
+            <li class="list__item"><strong>Evolusi spesifikasi:</strong> Perlu menjaga keselarasan jika versi protokol A2UI naik (misal 0.9 &rarr; 1.0).</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="implementasi" class="card ov-card">
+      <div class="card__body stack">
+        <h2 class="text--h3">Implementasi di Django &amp; Framework Lainnya</h2>
+        <p class="text--body">
+          Karena Dasa UI v2 menyediakan <code>&lt;dasa-a2ui-surface&gt;</code> berbasis <strong>light DOM</strong> tanpa bundler, integrasinya sangat ringan di Django maupun framework frontend modern.
+        </p>
+
+        <div class="tabs-group">
+          <div class="tabs ov-tabs" role="tablist" aria-label="Pilih framework implementasi">
+            <button type="button" class="tabs__link tabs__link--active" role="tab" aria-selected="true" aria-controls="fw-django">Django + Cotton + HTMX</button>
+            <button type="button" class="tabs__link" role="tab" aria-selected="false" aria-controls="fw-react">React / Next.js</button>
+            <button type="button" class="tabs__link" role="tab" aria-selected="false" aria-controls="fw-vue">Vue / Nuxt</button>
+            <button type="button" class="tabs__link" role="tab" aria-selected="false" aria-controls="fw-lit">Lit (@a2ui/lit)</button>
+            <button type="button" class="tabs__link" role="tab" aria-selected="false" aria-controls="fw-flutter">Flutter</button>
+          </div>
+
+          <div id="fw-django" class="tabs__panel" role="tabpanel">
+            <div class="stack">
+              <p class="text--caption">Gunakan komponen Cotton <code>&lt;c-a2ui-surface&gt;</code> atau tag langsung <code>&lt;dasa-a2ui-surface&gt;</code>, lalu kirim event <code>a2ui:action</code> ke endpoint Django:</p>
+<pre class="ov-code"><code>&lt;!-- templates/cotton/a2ui_surface.html --&gt;
+&lt;dasa-a2ui-surface
+  id="{{ id|default:'agent-ui' }}"
+  palette="{{ palette|default:'sakura' }}"
+  mapping-url="{% static 'dasa/v2/a2ui/mapping.json' %}"&gt;
+&lt;/dasa-a2ui-surface&gt;
+
+&lt;script&gt;
+  const surface = document.getElementById("agent-ui");
+  surface.addEventListener("a2ui:action", async (e) =&gt; {
+    const res = await fetch("{% url 'a2ui_action' %}", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": "{{ csrf_token }}" },
+      body: JSON.stringify(e.detail)
+    });
+    const messages = await res.json(); // [{"updateDataModel": ...}]
+    await surface.processMessages(messages);
+  });
+&lt;/script&gt;</code></pre>
+            </div>
+          </div>
+
+          <div id="fw-react" class="tabs__panel" role="tabpanel" hidden>
+            <div class="stack">
+              <p class="text--caption">Di React / Next.js, bungkus <code>&lt;dasa-a2ui-surface&gt;</code> atau petakan tipe komponen dari <code>mapping.json</code> ke komponen JSX:</p>
+<pre class="ov-code"><code>import { useEffect, useRef } from "react";
+
+export function DasaA2UISurface({ messages, onAction }) {
+  const ref = useRef(null);
+  useEffect(() =&gt; {
+    const el = ref.current;
+    if (!el) return;
+    el.processMessages(messages);
+    const handler = (e) =&gt; onAction?.(e.detail);
+    el.addEventListener("a2ui:action", handler);
+    return () =&gt; el.removeEventListener("a2ui:action", handler);
+  }, [messages, onAction]);
+
+  return &lt;dasa-a2ui-surface ref={ref} palette="sky" mapping-url="/a2ui/mapping.json" /&gt;;
+}</code></pre>
+            </div>
+          </div>
+
+          <div id="fw-vue" class="tabs__panel" role="tabpanel" hidden>
+            <div class="stack">
+              <p class="text--caption">Di Vue 3 / Nuxt, tandai <code>dasa-a2ui-surface</code> sebagai custom element dan dengarkan <code>@a2ui:action</code>:</p>
+<pre class="ov-code"><code>&lt;template&gt;
+  &lt;dasa-a2ui-surface
+    ref="surfaceRef"
+    palette="mint"
+    mapping-url="/a2ui/mapping.json"
+    @a2ui:action="handleAction"
+  /&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { onMounted, ref } from "vue";
+const surfaceRef = ref(null);
+const props = defineProps({ messages: Array });
+onMounted(() =&gt; surfaceRef.value?.processMessages(props.messages));
+function handleAction(e) { console.log(e.detail); }
+&lt;/script&gt;</code></pre>
+            </div>
+          </div>
+
+          <div id="fw-lit" class="tabs__panel" role="tabpanel" hidden>
+            <div class="stack">
+              <p class="text--caption">Jika memakai paket resmi <code>@a2ui/lit</code> (dengan bundler Vite/Rollup), Lit merender ke light DOM secara default sehingga kelas CSS Dasa di <code>mapping.json</code> langsung berlaku:</p>
+<pre class="ov-code"><code>import { SignalWatcher } from "@lit-labs/signals";
+import "@a2ui/lit/ui";
+// Daftarkan komponen kustom Dasa (Navbar, Stat, Table, Alert) ke registry @a2ui/lit
+// memakai kelas CSS dari v2/a2ui/mapping.json.</code></pre>
+            </div>
+          </div>
+
+          <div id="fw-flutter" class="tabs__panel" role="tabpanel" hidden>
+            <div class="stack">
+              <p class="text--caption">Di Flutter, agen mengirim payload <code>catalog.json</code> yang sama, lalu widget builder Flutter memetakan setiap tipe komponen ke widget Material/Dasa Pastel:</p>
+<pre class="ov-code"><code>Widget buildA2UINode(Map&lt;String, dynamic&gt; spec) {
+  switch (spec['component']) {
+    case 'Text': return Text(spec['text'].toString());
+    case 'Button': return FilledButton(onPressed: () =&gt; dispatch(spec['action']), child: ...);
+    case 'ChoicePicker': return Wrap(children: ...);
+    default: return const SizedBox.shrink();
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contoh-komponen" class="card ov-card">
+      <div class="card__body stack">
+        <h2 class="text--h3">Contoh Kode Payload Komponen A2UI</h2>
+        <div class="ov-grid-2">
+          <div class="stack">
+            <strong class="text--caption">TextField + Validasi &amp; Data Binding</strong>
+<pre class="ov-code"><code>{
+  "component": "TextField",
+  "label": "Email Kerja",
+  "value": { "@path": "/user/email" },
+  "variant": "shortText",
+  "checks": [
+    {
+      "condition": { "@call": "email", "args": { "value": { "@path": "/user/email" } } },
+      "message": "Format email tidak valid."
+    }
+  ]
+}</code></pre>
+          </div>
+          <div class="stack">
+            <strong class="text--caption">ChoicePicker (Chips / Cards / Segmented)</strong>
+<pre class="ov-code"><code>{
+  "component": "ChoicePicker",
+  "label": "Pilih Paket",
+  "variant": "mutuallyExclusive",
+  "displayStyle": "chips",
+  "value": ["pro"],
+  "options": [
+    { "label": "Basic", "value": "basic" },
+    { "label": "Pro", "value": "pro" }
+  ]
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perangkat" class="card ov-card">
+      <div class="card__body stack">
+        <h2 class="text--h3">Perangkat &amp; Lingkungan yang Didukung</h2>
+        <div class="table-wrap" tabindex="0">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Profil (<code>data-device</code>)</th>
+                <th>Rentang Layar</th>
+                <th>Adaptasi Dasa UI v2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>compact</code></td>
+                <td>320 – 479 px (HP)</td>
+                <td>Grid 1 kolom, modal bottom-sheet, tabel gulir horizontal aman, target sentuh &ge; 44 px.</td>
+              </tr>
+              <tr>
+                <td><code>regular</code></td>
+                <td>480 – 1023 px (Tablet)</td>
+                <td>Grid 2 kolom, spasi seimbang, sidebar lipat responsif.</td>
+              </tr>
+              <tr>
+                <td><code>large</code></td>
+                <td>1024 – 1919 px (Desktop)</td>
+                <td>Grid multi-kolom, sidebar permanen pada AppShell, container queries pada panel.</td>
+              </tr>
+              <tr>
+                <td><code>tv</code></td>
+                <td>&ge; 1920 px (Smart TV / 10-foot)</td>
+                <td>Skala teks lebih besar dan cincin fokus D-pad tebal (<code>:focus-visible</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Aksesibilitas &amp; Media</strong></td>
+                <td>Semua perangkat</td>
+                <td><code>prefers-color-scheme: dark</code>, <code>forced-colors: active</code>, <code>dvh</code> mobile, dan <code>@media print</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./dasa-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "surfaceId": "fx-dd",
+  "root": "dd1",
+  "components": {
+    "dd1": {
+      "component": "Dropdown",
+      "label": "Opsi",
+      "align": "start",
+      "items": [
+        {
+          "label": "Ubah"
+        },
+        {
+          "label": "Hapus"
+        }
+      ]
+    }
+  }
+}

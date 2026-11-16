@@ -1,0 +1,19 @@
+{
+  "surfaceId": "fx-navbar",
+  "root": "nav1",
+  "components": {
+    "nav1": {
+      "component": "Navbar",
+      "brand": "Dasa App",
+      "links": [
+        {
+          "label": "Beranda",
+          "active": true
+        },
+        {
+          "label": "Panduan"
+        }
+      ]
+    }
+  }
+}

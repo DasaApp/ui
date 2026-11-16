@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-badge",
+  "root": "bd1",
+  "components": {
+    "bd1": {
+      "component": "Badge",
+      "text": "Stabil",
+      "variant": "success"
+    }
+  }
+}

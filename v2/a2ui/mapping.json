@@ -1,0 +1,394 @@
+{
+  "$schema": "https://dasa.design/a2ui/v1_0/mapping.schema.json",
+  "catalogId": "https://dasa.design/a2ui/v1_0/catalog.json",
+  "extensionCatalogId": "https://dasa.design/a2ui/v1_0/dasa-extensions.json",
+  "dasaVersion": "2.0",
+  "description": "Pemetaan deklaratif komponen, varian, dan properti A2UI v1.0 ke kelas CSS, elemen HTML5 semantik, dan hook JS Dasa Design System v2.",
+  "surfaceAttributes": {
+    "theme": {
+      "attribute": "data-theme",
+      "values": ["light", "dark"],
+      "default": "light"
+    },
+    "palette": {
+      "attribute": "data-palette",
+      "values": ["mint", "sky", "peach", "lavender", "sakura", "butter", "aqua", "lilac"],
+      "default": "sakura"
+    },
+    "device": {
+      "attribute": "data-device",
+      "values": ["compact", "regular", "large", "tv"],
+      "default": "regular"
+    }
+  },
+  "sharedProps": {
+    "weight": {
+      "1": "flex-1",
+      "2": "flex-2",
+      "3": "flex-3",
+      "auto": "flex-auto"
+    },
+    "validation": {
+      "errorContainerClass": "field--error",
+      "errorTextClass": "field__error",
+      "hintClass": "field__hint"
+    }
+  },
+  "components": {
+    "Text": {
+      "tag": "p",
+      "baseClass": "text--body",
+      "variants": {
+        "body": { "tag": "p", "class": "text--body" },
+        "caption": { "tag": "span", "class": "text--caption" },
+        "h1": { "tag": "h1", "class": "text--h1" },
+        "h2": { "tag": "h2", "class": "text--h2" },
+        "h3": { "tag": "h3", "class": "text--h3" },
+        "h4": { "tag": "h4", "class": "text--h4" },
+        "h5": { "tag": "h5", "class": "text--h5" }
+      }
+    },
+    "Image": {
+      "tag": "img",
+      "wrapperTag": "figure",
+      "wrapperClass": "media",
+      "baseClass": "media__img",
+      "props": {
+        "fit": {
+          "cover": "fit-cover",
+          "contain": "fit-contain",
+          "fill": "fit-fill",
+          "none": "fit-none",
+          "scaleDown": "fit-scale-down"
+        },
+        "variant": {
+          "icon": "icon",
+          "avatar": "avatar",
+          "smallFeature": "aspect-4-3",
+          "mediumFeature": "aspect-16-9",
+          "largeFeature": "aspect-16-9",
+          "header": "aspect-16-9"
+        }
+      }
+    },
+    "Icon": {
+      "tag": "svg",
+      "baseClass": "icon",
+      "spritePath": "v2/icons.svg",
+      "attrs": {
+        "aria-hidden": "true"
+      }
+    },
+    "Video": {
+      "tag": "video",
+      "wrapperTag": "figure",
+      "wrapperClass": "media aspect-16-9",
+      "baseClass": "media__video",
+      "attrs": {
+        "controls": true,
+        "playsinline": true
+      }
+    },
+    "AudioPlayer": {
+      "tag": "div",
+      "baseClass": "audio-player",
+      "childTag": "audio",
+      "attrs": {
+        "controls": true
+      }
+    },
+    "Row": {
+      "tag": "div",
+      "baseClass": "cluster",
+      "props": {
+        "justify": {
+          "start": "justify-start",
+          "center": "justify-center",
+          "end": "justify-end",
+          "spaceBetween": "justify-between",
+          "spaceAround": "justify-around",
+          "spaceEvenly": "justify-evenly",
+          "stretch": "justify-stretch"
+        },
+        "align": {
+          "start": "items-start",
+          "center": "items-center",
+          "end": "items-end",
+          "stretch": "items-stretch"
+        }
+      }
+    },
+    "Column": {
+      "tag": "div",
+      "baseClass": "stack",
+      "props": {
+        "justify": {
+          "start": "justify-start",
+          "center": "justify-center",
+          "end": "justify-end",
+          "spaceBetween": "justify-between",
+          "spaceAround": "justify-around",
+          "spaceEvenly": "justify-evenly",
+          "stretch": "justify-stretch"
+        },
+        "align": {
+          "start": "items-start",
+          "center": "items-center",
+          "end": "items-end",
+          "stretch": "items-stretch"
+        }
+      }
+    },
+    "List": {
+      "tag": "div",
+      "baseClass": "list",
+      "props": {
+        "direction": {
+          "vertical": "list--vertical",
+          "horizontal": "list--horizontal"
+        },
+        "align": {
+          "start": "items-start",
+          "center": "items-center",
+          "end": "items-end",
+          "stretch": "items-stretch"
+        }
+      }
+    },
+    "Card": {
+      "tag": "article",
+      "baseClass": "card",
+      "bodyClass": "card__body"
+    },
+    "Tabs": {
+      "tag": "div",
+      "baseClass": "tabs-group",
+      "navClass": "tabs",
+      "tabClass": "tabs__link",
+      "activeTabClass": "tabs__link--active",
+      "panelClass": "tabs__panel",
+      "jsHook": "DasaUI.initTabs"
+    },
+    "Modal": {
+      "tag": "dialog",
+      "baseClass": "modal",
+      "headerClass": "modal__header",
+      "bodyClass": "modal__body",
+      "footerClass": "modal__footer",
+      "jsHook": "DasaUI.initModals"
+    },
+    "Divider": {
+      "tag": "hr",
+      "baseClass": "divider",
+      "props": {
+        "axis": {
+          "horizontal": "divider",
+          "vertical": "divider divider--vertical"
+        }
+      }
+    },
+    "Button": {
+      "tag": "button",
+      "baseClass": "btn",
+      "variants": {
+        "default": "btn btn--secondary",
+        "primary": "btn btn--primary",
+        "borderless": "btn btn--ghost"
+      },
+      "attrs": {
+        "type": "button"
+      }
+    },
+    "TextField": {
+      "tag": "div",
+      "baseClass": "field",
+      "labelClass": "field__label",
+      "inputClass": "field__input",
+      "textareaClass": "field__textarea",
+      "variants": {
+        "shortText": { "tag": "input", "type": "text", "class": "field__input" },
+        "longText": { "tag": "textarea", "class": "field__textarea" },
+        "number": { "tag": "input", "type": "number", "class": "field__input" },
+        "obscured": { "tag": "input", "type": "password", "class": "field__input" }
+      }
+    },
+    "CheckBox": {
+      "tag": "label",
+      "baseClass": "field__checkbox",
+      "inputType": "checkbox"
+    },
+    "ChoicePicker": {
+      "tag": "fieldset",
+      "baseClass": "field",
+      "legendClass": "field__label",
+      "variants": {
+        "mutuallyExclusive": { "inputType": "radio" },
+        "multipleSelection": { "inputType": "checkbox" }
+      },
+      "displayStyles": {
+        "chips": "choice-chips",
+        "checkbox": "choice-cards",
+        "segmented": "choice-segmented",
+        "cards": "choice-cards"
+      }
+    },
+    "Slider": {
+      "tag": "div",
+      "baseClass": "field",
+      "labelClass": "field__label",
+      "inputTag": "input",
+      "inputType": "range",
+      "inputClass": "slider"
+    },
+    "DateTimeInput": {
+      "tag": "div",
+      "baseClass": "field",
+      "labelClass": "field__label",
+      "inputTag": "input",
+      "inputClass": "field__input",
+      "modes": {
+        "dateOnly": { "type": "date" },
+        "timeOnly": { "type": "time" },
+        "dateTime": { "type": "datetime-local" }
+      }
+    },
+    "Navbar": {
+      "tag": "header",
+      "baseClass": "navbar",
+      "brandClass": "navbar__brand",
+      "linksClass": "navbar__links"
+    },
+    "Sidebar": {
+      "tag": "aside",
+      "baseClass": "sidebar",
+      "brandClass": "sidebar__brand",
+      "titleClass": "sidebar__title",
+      "navClass": "sidebar__nav",
+      "footerClass": "sidebar__footer"
+    },
+    "AppShell": {
+      "tag": "div",
+      "baseClass": "app-shell",
+      "variants": {
+        "contained": "app-shell app-shell--contained"
+      },
+      "topbarClass": "app-topbar",
+      "toggleClass": "sidebar-toggle"
+    },
+    "Accordion": {
+      "tag": "div",
+      "baseClass": "accordion",
+      "itemTag": "details",
+      "summaryTag": "summary"
+    },
+    "Dropdown": {
+      "tag": "details",
+      "baseClass": "dropdown",
+      "summaryClass": "btn btn--secondary",
+      "menuClass": "dropdown__menu",
+      "alignEndClass": "dropdown--end",
+      "jsHook": "DasaUI.initDropdowns"
+    },
+    "Avatar": {
+      "tag": "div",
+      "baseClass": "avatar",
+      "sizes": {
+        "sm": "avatar avatar--sm",
+        "md": "avatar",
+        "lg": "avatar avatar--lg"
+      }
+    },
+    "Badge": {
+      "tag": "span",
+      "baseClass": "badge",
+      "variants": {
+        "primary": "badge badge--primary",
+        "secondary": "badge badge--secondary",
+        "success": "badge badge--success",
+        "warning": "badge badge--warning",
+        "danger": "badge badge--danger"
+      }
+    },
+    "Alert": {
+      "tag": "div",
+      "baseClass": "alert",
+      "titleClass": "alert__title",
+      "dismissibleClass": "alert--dismissible",
+      "closeClass": "alert__close",
+      "variants": {
+        "info": "alert alert--info",
+        "success": "alert alert--success",
+        "warning": "alert alert--warning",
+        "danger": "alert alert--danger"
+      },
+      "jsHook": "DasaUI.initAlerts"
+    },
+    "Toast": {
+      "tag": "div",
+      "regionClass": "toast-region",
+      "baseClass": "alert",
+      "jsHook": "DasaUI.toast"
+    },
+    "EmptyState": {
+      "tag": "div",
+      "baseClass": "empty-state",
+      "iconClass": "empty-state__icon",
+      "titleClass": "empty-state__title"
+    },
+    "Skeleton": {
+      "tag": "div",
+      "baseClass": "skeleton",
+      "variants": {
+        "text": "skeleton skeleton--text",
+        "circle": "skeleton skeleton--circle",
+        "block": "skeleton skeleton--block"
+      }
+    },
+    "Stat": {
+      "tag": "div",
+      "baseClass": "stat",
+      "valueClass": "stat__value",
+      "labelClass": "stat__label"
+    },
+    "Table": {
+      "tag": "div",
+      "wrapperClass": "table-wrap",
+      "baseClass": "table",
+      "stickyClass": "table-wrap--sticky"
+    },
+    "Pagination": {
+      "tag": "nav",
+      "baseClass": "pagination",
+      "itemClass": "pagination__item",
+      "activeClass": "pagination__item--active",
+      "disabledClass": "pagination__item--disabled"
+    },
+    "Breadcrumb": {
+      "tag": "nav",
+      "listClass": "breadcrumb"
+    },
+    "Tooltip": {
+      "tag": "span",
+      "baseClass": "tooltip",
+      "attr": "data-tooltip"
+    },
+    "Fieldset": {
+      "tag": "fieldset",
+      "baseClass": "fieldset",
+      "hintClass": "fieldset__hint",
+      "variants": {
+        "default": "fieldset",
+        "muted": "fieldset fieldset--muted",
+        "plain": "fieldset fieldset--plain"
+      }
+    },
+    "Switch": {
+      "tag": "label",
+      "baseClass": "switch",
+      "inputType": "checkbox",
+      "attrs": {
+        "role": "switch"
+      }
+    }
+  }
+}

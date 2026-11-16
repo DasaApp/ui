@@ -1,0 +1,25 @@
+{
+  "surfaceId": "fx-choice",
+  "root": "cp1",
+  "components": {
+    "cp1": {
+      "component": "ChoicePicker",
+      "label": "Pilih Paket",
+      "variant": "mutuallyExclusive",
+      "displayStyle": "chips",
+      "value": [
+        "basic"
+      ],
+      "options": [
+        {
+          "label": "Basic",
+          "value": "basic"
+        },
+        {
+          "label": "Pro",
+          "value": "pro"
+        }
+      ]
+    }
+  }
+}

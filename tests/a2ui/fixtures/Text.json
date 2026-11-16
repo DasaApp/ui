@@ -1,0 +1,11 @@
+{
+  "surfaceId": "fx-text",
+  "root": "t1",
+  "components": {
+    "t1": {
+      "component": "Text",
+      "text": "Contoh teks body A2UI.",
+      "variant": "body"
+    }
+  }
+}

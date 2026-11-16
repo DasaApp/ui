@@ -1,0 +1,10 @@
+{
+  "surfaceId": "fx-skel",
+  "root": "sk1",
+  "components": {
+    "sk1": {
+      "component": "Skeleton",
+      "variant": "block"
+    }
+  }
+}
