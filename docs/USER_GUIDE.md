@@ -2,7 +2,7 @@
 
 Dokumen ini menjelaskan cara menggunakan kontrak katalog **A2UI v1.0** bersama **Dasa Design System v2**, baik untuk agen AI penyusun antarmuka maupun pengembang frontend/renderer.
 
-> **Versi Interaktif HTML:** Buka [v2/a2ui-guide.html](../v2/a2ui-guide.html) di browser untuk melihat contoh payload JSON A2UI berdampingan dengan hasil render visual serta pengalih palet pastel, tema, dan perangkat secara langsung. Untuk melihat semua 36 komponen sekaligus, buka [v2/a2ui/gallery.html](../v2/a2ui/gallery.html).
+> **Versi Interaktif HTML:** Baca pengenalan lengkap di [v2/a2ui-overview.html](../v2/a2ui-overview.html) (asal-usul A2UI, beda dengan Design System, &amp; implementasi Django/framework lain), buka [v2/a2ui-guide.html](../v2/a2ui-guide.html) untuk melihat contoh payload JSON A2UI berdampingan dengan hasil render visual serta pengalih palet pastel, tema, dan perangkat secara langsung, atau lihat semua 36 komponen sekaligus di [v2/a2ui/gallery.html](../v2/a2ui/gallery.html).
 
 ---
 

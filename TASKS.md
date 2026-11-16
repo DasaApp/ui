@@ -331,3 +331,13 @@ Sumber temuan: [docs/a2ui-vs-dasa-ui.html](docs/a2ui-vs-dasa-ui.html) (bagian 3,
     - **When:** opsi palet diselaraskan ke 8 palet resmi (+ Dasa Default) dan diuji perubahan palet & tema di Playwright
     - **Then:** memilih palet (mis. `mint`, `sky`, `sakura`) dan tema (`light`/`dark`) langsung mengubah token warna komponen (`Button`, `Tabs`, `ChoicePicker`, `Card`) secara nyata; seluruh tes lulus
   - **Cakupan:** Perbarui daftar palet pada `v2/a2ui/gallery.html`, `v2/a2ui-guide.html`, `v2/a2ui/mapping.json`, `v2/a2ui/dasa-extensions.json`, serta test terkait (`test_a2ui_mapping_w036.py`, `test_a2ui_extensions_w037.py`, `test_a2ui_guide_w039.py`, `test_a2ui_gallery_w038.py`) agar memakai 8 palet resmi `v2/palettes.css` + opsi `default` (menghapus atribut `data-palette`). Wajib non-breaking.
+
+- [x] T32 [A2UI] — Tautan & kartu Panduan A2UI di halaman utama (`index.html`), header `v2/style-guide.html`, dan `docs/USER_GUIDE.md`
+  - **Kategori:** Implementasi A2UI
+  - **Story Points:** 1
+  - **Allowed Paths:** index.html, v2/style-guide.html, docs/, tests/
+  - **Given-When-Then (GWT):**
+    - **Given:** pengguna membuka halaman portal `index.html` atau `v2/style-guide.html` (user guide v2)
+    - **When:** pengguna mencari akses menuju dokumentasi, demo, dan galeri A2UI
+    - **Then:** `index.html` menampilkan kartu A2UI (tautan ke `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`) dan `v2/style-guide.html` menyertakan tautan A2UI tanpa luapan di 320 px; tes lulus
+  - **Cakupan:** Tambahkan kartu/tautan **A2UI v1.0** di `index.html` (menuju `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`), tambahkan tautan **A2UI** di eyebrow/header `v2/style-guide.html`, lengkapi tautan ke `v2/a2ui-overview.html` di `docs/USER_GUIDE.md`, dan verifikasi nol luapan di 320 px + E2E. Wajib non-breaking.
