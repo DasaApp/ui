@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="lavender" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contoh Halaman Login — Dasa Design System v2</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container" style="min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding-block: var(--space-6);">
+    <article class="card" style="width: 100%; max-width: 26rem;">
+      <div class="card__body stack" style="gap: var(--space-4);">
+        <div class="stack" style="gap: var(--space-1);">
+          <span class="eyebrow">Portal Dasa</span>
+          <h1 class="text--h2">Masuk ke Akun</h1>
+          <p class="text--caption">Contoh halaman autentikasi responsif memakai Dasa UI v2.</p>
+        </div>
+
+        <form class="stack" style="gap: var(--space-4);" onsubmit="event.preventDefault(); document.getElementById('login-status').hidden = false;">
+          <div class="field">
+            <label class="field__label" for="login-email">Email Kerja</label>
+            <input id="login-email" type="email" class="field__input" placeholder="nama@perusahaan.id" required />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="login-pass">Kata Sandi</label>
+            <input id="login-pass" type="password" class="field__input" placeholder="••••••••" required />
+          </div>
+
+          <div class="cluster justify-between items-center" style="flex-wrap: wrap; gap: var(--space-2);">
+            <label class="field__checkbox">
+              <input type="checkbox" checked />
+              <span>Ingat perangkat ini</span>
+            </label>
+            <a href="./form-about.html" class="text--caption">Butuh bantuan?</a>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width: 100%;">Masuk</button>
+        </form>
+
+        <div id="login-status" class="alert alert--success" role="status" hidden>
+          <span class="alert__dot" aria-hidden="true"></span>
+          <div>
+            <div class="alert__title">Simulasi Berhasil</div>
+            <p>Form login tervalidasi. <a href="./dashboard.html">Lanjut ke Dashboard &rarr;</a></p>
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <a href="../../index.html" class="btn btn--ghost" style="width: 100%;">&larr; Kembali ke Portal Dasa UI</a>
+      </div>
+    </article>
+  </main>
+  <script src="../dasa-ui.js"></script>
+</body>
+</html>

@@ -341,3 +341,33 @@ Sumber temuan: [docs/a2ui-vs-dasa-ui.html](docs/a2ui-vs-dasa-ui.html) (bagian 3,
     - **When:** pengguna mencari akses menuju dokumentasi, demo, dan galeri A2UI
     - **Then:** `index.html` menampilkan kartu A2UI (tautan ke `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`) dan `v2/style-guide.html` menyertakan tautan A2UI tanpa luapan di 320 px; tes lulus
   - **Cakupan:** Tambahkan kartu/tautan **A2UI v1.0** di `index.html` (menuju `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`), tambahkan tautan **A2UI** di eyebrow/header `v2/style-guide.html`, lengkapi tautan ke `v2/a2ui-overview.html` di `docs/USER_GUIDE.md`, dan verifikasi nol luapan di 320 px + E2E. Wajib non-breaking.
+
+- [x] T33 [A2UI] — Placeholder `Image` & `Video` di galeri A2UI mengikuti warna palet aktif (`data-palette`)
+  - **Kategori:** Implementasi A2UI
+  - **Story Points:** 1
+  - **Allowed Paths:** v2/a2ui/, tests/
+  - **Given-When-Then (GWT):**
+    - **Given:** fixture `Image.json`, `Video.json`, dan `v2/a2ui/fixtures-bundle.json` memakai SVG `#f5d0dc` hardcoded sehingga tidak berubah saat palet diubah ke `mint` atau `sky`
+    - **When:** placeholder SVG dibuat transparan dan `figure.media` di `gallery.html` memakai `var(--color-brand-primary)` & `var(--color-surface-muted)`
+    - **Then:** mengganti palet (`sakura` -> `mint` -> `sky`) langsung mengubah warna latar `Image` dan `Video` di `v2/a2ui/gallery.html`; tes lulus
+  - **Cakupan:** Ubah SVG placeholder di `tests/a2ui/fixtures/Image.json`, `tests/a2ui/fixtures/Video.json`, dan `v2/a2ui/fixtures-bundle.json` menjadi netral/transparan, tambahkan latar `color-mix` berbasis `--color-brand-primary` pada `.a2ui-gallery-card figure.media` di `v2/a2ui/gallery.html`, serta tambahkan asersi di `tests/e2e/test_a2ui_gallery_w038.py`. Wajib non-breaking.
+
+- [x] T34 [A2UI] — Portal `index.html` (panduan pasang cepat, sumber kode GitHub, lisensi) & 4 contoh halaman (`Landing`, `Login`, `Dashboard`, `Form About`)
+  - **Kategori:** Implementasi A2UI
+  - **Story Points:** 3
+  - **Allowed Paths:** index.html, v2/examples/, tests/
+  - **Given-When-Then (GWT):**
+    - **Given:** `index.html` belum menampilkan cara penggunaan, tautan sumber kode open-source, dan contoh halaman nyata
+    - **When:** `index.html` diperbarui dan 4 halaman contoh di `v2/examples/` (`landing.html`, `login.html`, `dashboard.html`, `form-about.html`) dibuka di Playwright (`320` px & `1280` px)
+    - **Then:** seluruh halaman contoh tampil responsif dengan nol luapan horizontal (`scrollWidth <= innerWidth`), tautan dari `index.html` aktif, dan `check_overflow.py` lulus
+  - **Cakupan:** Buat `v2/examples/landing.html`, `v2/examples/login.html`, `v2/examples/dashboard.html`, dan `v2/examples/form-about.html` memakai `../styles.css` + `../dasa-ui.js`. Perbarui `index.html` dengan bagian **Cara Penggunaan Cepat**, kartu **Contoh Halaman Siap Pakai**, serta info **Lisensi MIT & Sumber Kode** (`https://github.com/DasaApp/ui`). Tambahkan uji E2E di `tests/e2e/test_examples_w049.py`. Wajib non-breaking.
+
+- [x] T35 [A2UI] — Bagian Instalasi, Penggunaan, & Studi Kasus A2UI di `v2/a2ui-overview.html` serta berkas `LICENSE` (MIT) & info open-source di `README.md`
+  - **Kategori:** Implementasi A2UI
+  - **Story Points:** 2
+  - **Allowed Paths:** v2/a2ui-overview.html, LICENSE, README.md, tests/
+  - **Given-When-Then (GWT):**
+    - **Given:** pengguna membutuhkan panduan instalasi & penggunaan A2UI, studi kasus nyata, serta kejelasan lisensi open-source repository publik
+    - **When:** berkas `LICENSE` (MIT) ditambahkan, `README.md` diperbarui, dan `v2/a2ui-overview.html` menampilkan seksi instalasi + 3 studi kasus A2UI
+    - **Then:** `v2/a2ui-overview.html` memuat seksi instalasi & studi kasus tanpa luapan di 320 px, `LICENSE` MIT tersedia di root repo, dan seluruh uji E2E lulus
+  - **Cakupan:** Tambahkan file `LICENSE` (MIT, PT Dasa Aprilindo Sentosa / DasaApp), perbarui `README.md` dengan info lisensi MIT & contoh halaman, serta tambahkan seksi **Instalasi & Cara Penggunaan** dan **Studi Kasus Penggunaan A2UI** (Onboarding Dinamis, Dashboard Berbasis Prompt, Wizard Persetujuan) di `v2/a2ui-overview.html`. Verifikasi dengan `tests/e2e/test_a2ui_overview_w044.py`. Wajib non-breaking.

@@ -35,6 +35,59 @@
   </div>
 
   <p><small>Pakai di proyek: ganti path stylesheet menjadi <code>v1/styles.css</code> atau <code>v2/styles.css</code>.</small></p>
+
+  <section class="stack" style="margin-top: var(--space-8); gap: var(--space-4);">
+    <h2 class="text--h2">Cara Penggunaan Cepat (Dasa UI v2)</h2>
+    <p>Cukup salin folder <code>v2/</code> atau clone repositori publik, lalu tautkan stylesheet dan skrip inti tanpa bundler:</p>
+<pre style="padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-muted); border: 1px solid var(--color-border); overflow-x: auto; max-width: 100%; font-size: var(--text-xs);"><code>&lt;html lang="id" data-palette="sakura" data-theme="light"&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="v2/styles.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button class="btn btn--primary"&gt;Simpan&lt;/button&gt;
+  &lt;script src="v2/dasa-ui.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+
+  <section class="stack" style="margin-top: var(--space-8); gap: var(--space-4);">
+    <h2 class="text--h2">Contoh Halaman Siap Pakai</h2>
+    <p>Lihat implementasi nyata komponen Dasa UI v2 pada berbagai skenario aplikasi:</p>
+    <div class="grid grid--2">
+      <article class="card">
+        <h3>Landing Page <span class="badge">Marketing</span></h3>
+        <p>Navbar responsif, hero CTA, grid fitur 3 kolom, dan alert informasi lisensi.</p>
+        <a class="btn btn--secondary" href="v2/examples/landing.html">Buka Landing Page</a>
+      </article>
+      <article class="card">
+        <h3>Halaman Login <span class="badge">Autentikasi</span></h3>
+        <p>Kartu login terpusat dengan validasi email/password, checkbox, dan alert sukses.</p>
+        <a class="btn btn--secondary" href="v2/examples/login.html">Buka Login</a>
+      </article>
+      <article class="card">
+        <h3>Dashboard Admin <span class="badge">AppShell</span></h3>
+        <p>Sidebar lipat mobile, 3 kartu Stat KPI, tabel responsif, dan paginasi.</p>
+        <a class="btn btn--secondary" href="v2/examples/dashboard.html">Buka Dashboard</a>
+      </article>
+      <article class="card">
+        <h3>About &amp; Form Input <span class="badge">Formulir</span></h3>
+        <p>Breadcrumb, halaman profil singkat, Fieldset, ChoicePicker chips, DateTimeInput, dan Switch.</p>
+        <a class="btn btn--secondary" href="v2/examples/form-about.html">Buka About &amp; Form</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top: var(--space-8);">
+    <div class="card__body stack" style="gap: var(--space-3);">
+      <span class="badge badge--success" style="align-self: flex-start;">Open Source &bull; Lisensi MIT</span>
+      <h2 class="text--h3">Sumber Kode &amp; Kontribusi</h2>
+      <p>Seluruh kode sumber Dasa Design System (v1, v2, contoh halaman, dan runtime A2UI v1.0) bersifat terbuka di GitHub dengan lisensi MIT.</p>
+      <div class="cluster" style="gap: var(--space-3); flex-wrap: wrap;">
+        <a class="btn btn--primary" href="https://github.com/DasaApp/ui" target="_blank" rel="noopener noreferrer">Buka Repository GitHub</a>
+        <a class="btn btn--ghost" href="LICENSE">Baca Lisensi MIT</a>
+      </div>
+    </div>
+  </section>
 </main>
 </body>
 </html>

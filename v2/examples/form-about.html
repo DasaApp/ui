@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="sakura" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contoh Halaman About &amp; Form Input — Dasa Design System v2</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="navbar" style="padding-inline: 0;">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3);">
+      <span class="navbar__brand">Dasa UI v2</span>
+      <nav class="navbar__links" aria-label="Navigasi halaman about">
+        <a href="./landing.html">Landing</a>
+        <a href="./dashboard.html">Dashboard</a>
+        <a href="./login.html">Login</a>
+        <a href="../../index.html">Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container stack" style="padding-block: var(--space-6); gap: var(--space-5); max-width: 52rem;">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="../../index.html">Beranda</a></li>
+        <li><a href="./landing.html">Contoh</a></li>
+        <li aria-current="page">About &amp; Form Input</li>
+      </ol>
+    </nav>
+
+    <section class="card">
+      <div class="card__body stack">
+        <h1 class="text--h2">Tentang Dasa Design System &amp; Formulir Masukan</h1>
+        <p class="text--body">
+          Halaman ini menggabungkan informasi singkat proyek (<em>About</em>) dengan contoh formulir input lengkap: <code>Fieldset</code>, <code>TextField</code>, <code>ChoicePicker</code>, <code>DateTimeInput</code>, dan <code>Switch</code>.
+        </p>
+      </div>
+    </section>
+
+    <form class="card" onsubmit="event.preventDefault(); document.getElementById('form-ok').hidden = false;">
+      <div class="card__body stack" style="gap: var(--space-4);">
+        <fieldset class="fieldset fieldset--muted">
+          <legend>Identitas Pengirim</legend>
+          <p class="fieldset__hint">Seluruh kolom di bawah otomatis menyesuaikan lebar 320 px hingga desktop.</p>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="fb-nama">Nama Lengkap</label>
+              <input id="fb-nama" type="text" class="field__input" placeholder="Radian Dasa" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="fb-email">Email</label>
+              <input id="fb-email" type="email" class="field__input" placeholder="tim@dasa.id" required />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field__label">Topik Masukan</legend>
+          <div class="choice-chips">
+            <label><input type="radio" name="topik" value="komponen" checked /><span>Komponen UI</span></label>
+            <label><input type="radio" name="topik" value="a2ui" /><span>Integrasi A2UI</span></label>
+            <label><input type="radio" name="topik" value="bug" /><span>Laporan Bug</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="fb-tgl">Target Tanggal Tindak Lanjut</label>
+          <input id="fb-tgl" type="date" class="field__input" value="2026-11-20" />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fb-pesan">Pesan / Catatan</label>
+          <textarea id="fb-pesan" class="field__textarea" rows="3" placeholder="Tuliskan masukan Anda..."></textarea>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" role="switch" checked />
+          <span>Kirim salinan ke email saya</span>
+        </label>
+
+        <div class="cluster justify-end" style="gap: var(--space-3); flex-wrap: wrap;">
+          <a href="../../index.html" class="btn btn--ghost">Batal</a>
+          <button type="submit" class="btn btn--primary">Kirim Masukan</button>
+        </div>
+
+        <div id="form-ok" class="alert alert--success" role="status" hidden>
+          <span class="alert__dot" aria-hidden="true"></span>
+          <div>
+            <div class="alert__title">Masukan Diterima</div>
+            <p>Terima kasih! Formulir contoh berhasil disimulasikan.</p>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+  <script src="../dasa-ui.js"></script>
+</body>
+</html>

@@ -69,12 +69,18 @@ def test_a2ui_gallery_component_layout_and_interactions(base_url, make_page):
     page.locator('[data-fixture="Dropdown"] details.dropdown > summary').click()
     assert dd_details.get_attribute("open") is None
 
-    # Uji perubahan palet & tema mengubah warna computed komponen (Button primary & body)
+    # Uji perubahan palet & tema mengubah warna computed komponen (Button primary, Image/Video media & Card)
     sakura_btn_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Button\"] .btn--primary')).backgroundColor")
+    sakura_img_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Image\"] figure.media')).backgroundColor")
+    sakura_vid_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Video\"] figure.media')).backgroundColor")
     page.select_option("#ctrl-palette", "mint")
     page.wait_for_timeout(220)
     mint_btn_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Button\"] .btn--primary')).backgroundColor")
+    mint_img_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Image\"] figure.media')).backgroundColor")
+    mint_vid_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Video\"] figure.media')).backgroundColor")
     assert mint_btn_bg != sakura_btn_bg
+    assert mint_img_bg != sakura_img_bg
+    assert mint_vid_bg != sakura_vid_bg
 
     light_card_bg = page.evaluate("() => getComputedStyle(document.querySelector('[data-fixture=\"Card\"] .card')).backgroundColor")
     page.select_option("#ctrl-theme", "dark")

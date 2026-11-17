@@ -12,11 +12,13 @@ def test_a2ui_overview_renders_sections_tabs_without_overflow(base_url, make_pag
     page.on("pageerror", lambda err: errors.append(str(err)))
 
     page.goto(f"{base_url}/v2/a2ui-overview.html", wait_until="networkidle")
+    assert page.locator("#instalasi").is_visible()
     assert page.locator("#asal-usul").is_visible()
     assert page.locator("#perbedaan").is_visible()
     assert page.locator("#pro-kontra").is_visible()
     assert page.locator("#implementasi").is_visible()
     assert page.locator("#contoh-komponen").is_visible()
+    assert page.locator("#studi-kasus").is_visible()
     assert page.locator("#perangkat").is_visible()
 
     # Uji klik tab framework React

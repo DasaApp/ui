@@ -156,3 +156,14 @@ language per surface and keep it consistent.
 Source: extracted from computed styles of [daas.co.id](https://daas.co.id/),
 refined against PT Dasa Aprilindo Sentosa's brand color/type/spacing spec
 (August 2026).
+
+## Example Pages & A2UI v1.0
+
+- Portal: `index.html`
+- Example pages: `v2/examples/landing.html`, `v2/examples/login.html`, `v2/examples/dashboard.html`, `v2/examples/form-about.html`
+- A2UI v1.0 overview, demo & gallery: `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`
+
+## Open Source License
+
+This repository is open source under the **MIT License** (see [LICENSE](LICENSE)).
+Source code: https://github.com/DasaApp/ui

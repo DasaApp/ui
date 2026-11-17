@@ -73,6 +73,39 @@
       </div>
     </section>
 
+    <section id="instalasi" class="card ov-card">
+      <div class="card__body stack">
+        <h2 class="text--h3">Instalasi &amp; Cara Penggunaan A2UI di Proyek Anda</h2>
+        <p class="text--body">
+          Dasa A2UI v1.0 dirancang <strong>tanpa bundler/build</strong> sehingga dapat langsung disalin dari repositori publik <code>https://github.com/DasaApp/ui</code> ke proyek HTML statis maupun aplikasi Django:
+        </p>
+        <div class="ov-grid-2">
+          <div class="stack">
+            <strong class="text--caption">1. Ambil Kode Sumber &amp; Muat Skrip</strong>
+<pre class="ov-code"><code>git clone https://github.com/DasaApp/ui.git dasa-ui
+# Salin folder v2/ ke static/dasa/v2/ di proyek Anda</code></pre>
+<pre class="ov-code"><code>&lt;link rel="stylesheet" href="/static/dasa/v2/styles.css" /&gt;
+&lt;dasa-a2ui-surface id="ai-panel" palette="sakura"
+  mapping-url="/static/dasa/v2/a2ui/mapping.json"&gt;&lt;/dasa-a2ui-surface&gt;
+
+&lt;script src="/static/dasa/v2/dasa-ui.js"&gt;&lt;/script&gt;
+&lt;script src="/static/dasa/v2/a2ui/runtime.js"&gt;&lt;/script&gt;
+&lt;script src="/static/dasa/v2/a2ui/functions.js"&gt;&lt;/script&gt;
+&lt;script src="/static/dasa/v2/a2ui/renderer.js"&gt;&lt;/script&gt;
+&lt;script src="/static/dasa/v2/a2ui/surface-element.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <div class="stack">
+            <strong class="text--caption">2. Hubungkan ke Output Agen LLM</strong>
+            <ul class="list list--divided">
+              <li class="list__item"><strong>Kontrak Agen:</strong> Berikan <code>v2/a2ui/catalog.json</code> + <code>v2/a2ui/dasa-extensions.json</code> sebagai referensi skema output terstruktur LLM.</li>
+              <li class="list__item"><strong>Render:</strong> Panggil <code>document.getElementById('ai-panel').processMessages(jsonMessages)</code>.</li>
+              <li class="list__item"><strong>Aksi Balik:</strong> Tangkap event <code>a2ui:action</code> untuk mengirim konteks formulir ke backend Django/API Anda.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="asal-usul" class="ov-grid-2">
       <article class="card ov-card">
         <div class="card__body stack">
@@ -309,6 +342,35 @@ import "@a2ui/lit/ui";
   ]
 }</code></pre>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studi-kasus" class="card ov-card">
+      <div class="card__body stack">
+        <h2 class="text--h3">Studi Kasus Penggunaan A2UI</h2>
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="card__body stack">
+              <span class="badge badge--primary" style="align-self:flex-start;">Kasus 1</span>
+              <h3 class="text--h4">Onboarding Formulir Dinamis</h3>
+              <p class="text--body">Agen AI menampilkan field pengajuan sesuai jenis usaha pengguna (<code>TextField</code>, <code>ChoicePicker</code>, <code>DateTimeInput</code>) lengkap dengan validasi <code>checks</code> real-time.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body stack">
+              <span class="badge badge--secondary" style="align-self:flex-start;">Kasus 2</span>
+              <h3 class="text--h4">Dashboard Berbasis Prompt</h3>
+              <p class="text--body">Pengguna menanyakan metrik penjualan; agen merespons dengan <code>Stat</code>, <code>Alert</code>, <code>Table</code>, dan <code>Pagination</code> tanpa perlu menulis template HTML baru.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body stack">
+              <span class="badge badge--success" style="align-self:flex-start;">Kasus 3</span>
+              <h3 class="text--h4">Wizard Persetujuan Aman</h3>
+              <p class="text--body">Kombinasi <code>Tabs</code>, <code>Accordion</code>, dan <code>Modal</code> konfirmasi memastikan pengguna meninjau rincian sebelum event <code>a2ui:action</code> dikirim ke Django.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

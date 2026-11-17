@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id" data-palette="sky" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contoh Landing Page — Dasa Design System v2</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="navbar" style="padding-inline: 0;">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3);">
+      <span class="navbar__brand">Dasa Cloud</span>
+      <nav class="navbar__links" aria-label="Navigasi landing">
+        <a href="#fitur">Fitur</a>
+        <a href="#harga">Paket</a>
+        <a href="./login.html">Masuk</a>
+        <a href="../../index.html">Portal Dasa UI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container stack" style="gap: var(--space-5);">
+        <span class="badge badge--primary" style="align-self: flex-start;">Contoh Landing Page &bull; Dasa UI v2</span>
+        <h1 class="text--h1">Bangun Antarmuka Bisnis Lebih Cepat &amp; Konsisten</h1>
+        <p class="text--body" style="max-width: 40rem;">
+          Sistem desain ringan tanpa bundler dengan 8 palet pastel, mode gelap otomatis, dan dukungan penuh A2UI v1.0 untuk aplikasi web modern.
+        </p>
+        <div class="cluster" style="gap: var(--space-3); flex-wrap: wrap;">
+          <a href="./dashboard.html" class="btn btn--primary">Lihat Demo Dashboard</a>
+          <a href="./form-about.html" class="btn btn--secondary">Hubungi Tim</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" class="section" style="background: var(--color-surface-muted);">
+      <div class="container stack" style="gap: var(--space-5);">
+        <h2 class="text--h2">Keunggulan Utama</h2>
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="card__body stack">
+              <span class="badge badge--secondary" style="align-self:flex-start;">Responsif</span>
+              <h3 class="text--h4">320 px hingga TV</h3>
+              <p class="text--body">Tata letak mobile-first yang otomatis menyesuaikan ukuran layar tanpa luapan horizontal.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body stack">
+              <span class="badge badge--success" style="align-self:flex-start;">Tanpa Build</span>
+              <h3 class="text--h4">Siap Django &amp; HTML</h3>
+              <p class="text--body">Cukup tautkan <code>styles.css</code> dan <code>dasa-ui.js</code> tanpa konfigurasi Webpack atau Vite.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body stack">
+              <span class="badge badge--primary" style="align-self:flex-start;">A2UI v1.0</span>
+              <h3 class="text--h4">Siap Agen AI</h3>
+              <p class="text--body">Dilengkapi katalog JSON A2UI terstandar untuk merender UI dinamis dari respon LLM.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="harga" class="section">
+      <div class="container">
+        <div class="alert alert--info" role="status">
+          <span class="alert__dot" aria-hidden="true"></span>
+          <div>
+            <div class="alert__title">Lisensi Terbuka (MIT)</div>
+            <p>Seluruh komponen dan contoh halaman di Dasa Design System v2 bebas digunakan untuk proyek komersial maupun internal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../dasa-ui.js"></script>
+</body>
+</html>
