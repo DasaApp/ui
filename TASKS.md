@@ -371,3 +371,13 @@ Sumber temuan: [docs/a2ui-vs-dasa-ui.html](docs/a2ui-vs-dasa-ui.html) (bagian 3,
     - **When:** berkas `LICENSE` (MIT) ditambahkan, `README.md` diperbarui, dan `v2/a2ui-overview.html` menampilkan seksi instalasi + 3 studi kasus A2UI
     - **Then:** `v2/a2ui-overview.html` memuat seksi instalasi & studi kasus tanpa luapan di 320 px, `LICENSE` MIT tersedia di root repo, dan seluruh uji E2E lulus
   - **Cakupan:** Tambahkan file `LICENSE` (MIT, PT Dasa Aprilindo Sentosa / DasaApp), perbarui `README.md` dengan info lisensi MIT & contoh halaman, serta tambahkan seksi **Instalasi & Cara Penggunaan** dan **Studi Kasus Penggunaan A2UI** (Onboarding Dinamis, Dashboard Berbasis Prompt, Wizard Persetujuan) di `v2/a2ui-overview.html`. Verifikasi dengan `tests/e2e/test_a2ui_overview_w044.py`. Wajib non-breaking.
+
+- [x] T36 [A2UI] — Favicon SVG Dasa UI (`v2/favicon.svg` & `favicon.svg`) di seluruh halaman + tombol toggle tema (`Light`/`Dark`) di `index.html`
+  - **Kategori:** Implementasi A2UI
+  - **Story Points:** 1
+  - **Allowed Paths:** favicon.svg, index.html, v2/, tests/
+  - **Given-When-Then (GWT):**
+    - **Given:** halaman HTML Dasa Design System (`index.html`, `v2/style-guide.html`, halaman A2UI, dan `v2/examples/`) belum memiliki `<link rel="icon">` dan `index.html` belum memiliki tombol pengalih tema
+    - **When:** `v2/favicon.svg` dibuat serta ditautkan di seluruh halaman HTML dan tombol toggle tema di `index.html` diklik
+    - **Then:** seluruh halaman memuat `<link rel="icon" type="image/svg+xml">` dengan HTTP 200 dan 1x klik toggle tema di `index.html` langsung beralih `light`/`dark` tanpa luapan di 320 px; tes lulus
+  - **Cakupan:** Buat ikon vektor `v2/favicon.svg` (dan `favicon.svg` di root) sesuai warna merek Dasa (`#0b1e3b`, `#0068e8`, `#ff5500`), lalu tambahkan `<link rel="icon" type="image/svg+xml" href="...">` di `index.html`, `v2/style-guide.html`, `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`, serta `v2/examples/*.html`. Tambahkan juga tombol pengalih tema (`Light`/`Dark`, sinkron dengan `prefers-color-scheme`) di `index.html`. Tambahkan uji E2E di `tests/e2e/test_favicon_w051.py`. Wajib non-breaking.

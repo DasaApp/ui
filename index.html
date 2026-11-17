@@ -4,12 +4,19 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dasa Design System - Pilih Versi</title>
+<link rel="icon" type="image/svg+xml" href="v2/favicon.svg" />
 <link rel="stylesheet" href="v2/styles.css" />
 </head>
 <body>
 <main class="container section">
-  <span class="eyebrow">Dasa Design System</span>
-  <h1>Pilih versi</h1>
+  <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-4); flex-wrap:wrap; margin-bottom: var(--space-3);">
+    <div>
+      <span class="eyebrow">Dasa Design System</span>
+      <h1>Pilih versi</h1>
+    </div>
+    <button id="index-theme-toggle" type="button" class="btn btn--secondary" onclick="(function(btn){var r=document.documentElement;var c=r.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);btn.textContent=n==='dark'?'☾ Dark mode':'☀ Light mode';})(this);">☀ Light mode</button>
+    <script>(function(){var b=document.getElementById('index-theme-toggle');if(!b)return;var c=document.documentElement.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');b.textContent=c==='dark'?'☾ Dark mode':'☀ Light mode';})();</script>
+  </div>
   <p>Kedua versi dapat dipakai berdampingan. Pilih sesuai kebutuhan proyek Anda.</p>
 
   <div class="grid grid--3">
