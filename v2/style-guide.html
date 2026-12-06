@@ -52,7 +52,7 @@
 <header class="section" style="padding-block: var(--space-8) var(--space-6); background: var(--color-surface-muted); border-bottom: 1px solid var(--color-border);">
   <div class="container" style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px; flex-wrap:wrap;">
     <div>
-      <span class="eyebrow">Design System &middot; v2 (responsif) &middot; <a href="../v1/style-guide.html">Beralih ke v1</a> &middot; <a href="../index.html">Pilih versi</a> &middot; <a href="./a2ui-overview.html">Mengenal A2UI</a> &middot; <a href="./a2ui-guide.html">Demo A2UI</a> &middot; <a href="./a2ui/gallery.html">Galeri A2UI</a></span>
+      <span class="eyebrow">Design System &middot; v2 (responsif) &middot; <a href="../v1/style-guide.html">Beralih ke v1</a> &middot; <a href="../index.html">Pilih versi</a> &middot; <a href="./update.html">Panduan Update</a> &middot; <a href="./a2ui-overview.html">Mengenal A2UI</a> &middot; <a href="./a2ui-guide.html">Demo A2UI</a> &middot; <a href="./a2ui/gallery.html">Galeri A2UI</a></span>
       <h1 class="doc-title">Dasa Design System</h1>
       <p style="color:var(--color-text-secondary); max-width:640px;">PT Dasa Aprilindo Sentosa — system integration &amp; data technology. Diturunkan dari identitas visual <strong>daas.co.id</strong>: navy korporat, aksen biru &amp; oranye, tipografi Montserrat/DM&nbsp;Sans/Roboto. Token yang sama mendukung tema terang dan gelap.</p>
     </div>
@@ -132,6 +132,7 @@
 
   <section class="doc-section">
     <h2>Kartu &amp; Badge</h2>
+    <p style="color: var(--color-text-secondary);">Kartu statis tidak memakai efek hover (tanpa bayangan membesar, border mengembang, atau scale) agar tampilan tetap tenang; efek hover hanya untuk tombol, tab, dan link.</p>
     <div class="grid grid--3" style="margin-bottom: var(--space-6);">
       <div class="card">
         <div class="card__icon">B</div>
@@ -241,6 +242,35 @@
         <div class="form__actions"><button type="submit" class="btn btn--primary">Simpan</button><button type="button" class="btn btn--outline">Batal</button></div>
       </form>
     </div>
+
+    <h4 style="margin-top: var(--space-6);">Form sekunder horizontal 1 baris (<code>.form--inline</code>)</h4>
+    <p style="color: var(--color-text-secondary);">Form sekunder (filter, pencarian, atau aksi cepat) ditampilkan 1 baris horizontal di desktop agar tetap ringkas dan tidak mengalihkan fokus dari pekerjaan utama.</p>
+    <form class="form form--inline" onsubmit="return false;" aria-label="Filter sekunder">
+      <div class="field">
+        <label for="fi-query">Kata kunci</label>
+        <input id="fi-query" type="search" placeholder="Cari proyek atau modul…" />
+      </div>
+      <div class="field field--sm">
+        <label for="fi-status">Status</label>
+        <select id="fi-status">
+          <option value="">Semua</option>
+          <option>Berjalan</option>
+          <option>Review</option>
+          <option>Selesai</option>
+        </select>
+      </div>
+      <div class="field field--sm">
+        <label for="fi-period">Periode</label>
+        <select id="fi-period">
+          <option>30 hari</option>
+          <option>90 hari</option>
+          <option>Tahun ini</option>
+        </select>
+      </div>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--secondary">Terapkan</button>
+      </div>
+    </form>
 
     <h4 style="margin-top: var(--space-6);">Status galat (<code>field--invalid</code>)</h4>
     <p style="color: var(--color-text-secondary);">Tambahkan <code>field--invalid</code> pada <code>.field</code> agar label, border, dan cincin fokus menjadi merah; letakkan pesan galat di <code>&lt;small&gt;</code>.</p>
@@ -373,21 +403,53 @@
       <button class="tabs__link">Portofolio</button>
       <button class="tabs__link">Kontak</button>
     </div>
-    <h3 style="margin-top: var(--space-6);">Tab Interaktif ARIA (<code>.tabs-group</code>)</h3>
+    <h3 style="margin-top: var(--space-6);">Tab Operasional dengan Jumlah Item (<code>.tabs-group</code> + <code>.tabs__count</code>)</h3>
+    <p style="color: var(--color-text-secondary);">Informasi operasional yang saling berkaitan digabung ke dalam satu panel Tab beserta angka jumlah item di tiap tab agar user tidak perlu menggulir beberapa tabel panjang ke bawah.</p>
     <div class="tabs-group" id="demo-tabs-group">
-      <div class="tabs" role="tablist" aria-label="Contoh tab interaktif">
-        <button type="button" class="tabs__link tabs__link--active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Ringkasan</button>
-        <button type="button" class="tabs__link" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">Spesifikasi</button>
-        <button type="button" class="tabs__link" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">Riwayat</button>
+      <div class="tabs" role="tablist" aria-label="Contoh tab operasional">
+        <button type="button" class="tabs__link tabs__link--active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Proyek Aktif <span class="tabs__count">3</span></button>
+        <button type="button" class="tabs__link" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false">Menunggu Review <span class="tabs__count">2</span></button>
+        <button type="button" class="tabs__link" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false">Arsip Selesai <span class="tabs__count">2</span></button>
       </div>
       <div class="tabs__panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
-        <p style="margin:0;">Panel Ringkasan: ikhtisar modul dan kesiapan produksi.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel proyek aktif">
+          <table class="table">
+            <thead>
+              <tr><th>Proyek</th><th>Klien</th><th>Layanan</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Migrasi Data Nasional</td><td>Sinarmas Finance</td><td>Data Integration</td><td><span class="badge badge--primary">Berjalan</span></td></tr>
+              <tr><td>Platform DevOps</td><td>Indosat</td><td>DevOps</td><td><span class="badge badge--primary">Berjalan</span></td></tr>
+              <tr><td>Database Modernization</td><td>Prodia Widyahusada</td><td>Database Platform</td><td><span class="badge">Perencanaan</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="tabs__panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
-        <p style="margin:0;">Panel Spesifikasi: skema komponen, properti, dan batasan ARIA.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel menunggu review">
+          <table class="table">
+            <thead>
+              <tr><th>Proyek</th><th>Peninjau</th><th>Target</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Integrasi SSO Korporat</td><td>Tim Keamanan</td><td>QA &amp; UAT</td><td><span class="badge badge--secondary">Review</span></td></tr>
+              <tr><td>Katalog API Mitra</td><td>Arsitek Solusi</td><td>G2 Gate</td><td><span class="badge badge--secondary">Review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="tabs__panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
-        <p style="margin:0;">Panel Riwayat: catatan revisi versi terbaru.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel arsip selesai">
+          <table class="table">
+            <thead>
+              <tr><th>Proyek</th><th>Klien</th><th>Selesai</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Data Warehouse Core</td><td>Bank Nusantara</td><td>Q3 2026</td><td><span class="badge badge--secondary">Selesai</span></td></tr>
+              <tr><td>Observability Stack</td><td>Telkom Sigma</td><td>Q2 2026</td><td><span class="badge badge--secondary">Selesai</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -697,14 +759,26 @@ DasaUI.toast.position = "top-right";</code></pre>
   </section>
 
   <section class="doc-section">
-    <h2>Aksesibilitas &amp; Penamaan</h2>
-    <ul>
-      <li><strong>Fokus keyboard:</strong> semua elemen interaktif mendapat cincin fokus biru (<code>:focus-visible</code>); animasi dimatikan untuk pengguna <code>prefers-reduced-motion</code>.</li>
-      <li><strong>Kontras:</strong> oranye <code>#FF5F00</code> hanya ±3:1 di atas putih. Untuk <em>teks</em> oranye kecil di latar terang pakai <code>var(--color-brand-secondary-text)</code> (#C24100, ±5.2:1); eyebrow dan <code>.badge--secondary</code> sudah memakainya. Tombol oranye (teks putih tebal) pakai ukuran <code>btn--lg</code> atau 18px+ bila perlu AA penuh.</li>
-      <li><strong>Penamaan tombol:</strong> <code>.btn--cta</code> = oranye (alias <code>.btn--primary</code>), <code>.btn--brand</code> = biru (alias <code>.btn--secondary</code>). Nama lama tetap berfungsi.</li>
-      <li><strong>Lebar kartu:</strong> <code>.card--narrow</code> (40rem, alias <code>.card--form</code>) dan <code>.card--wide</code> (56rem).</li>
-      <li><strong>Profil perangkat (opsional):</strong> tambahkan atribut <code>data-device</code> bernilai <code>compact</code>, <code>regular</code>, <code>large</code>, atau <code>tv</code> pada <code>&lt;html&gt;</code> atau <code>.surface</code> untuk menyesuaikan skala teks, kepadatan, margin aman overscan, dan cincin fokus D-pad TV.</li>
-    </ul>
+    <h2>Aksesibilitas &amp; Penamaan (Grid 2&times;2)</h2>
+    <p style="color: var(--color-text-secondary);">Blok deskripsi multi-bagian disusun menggunakan <code>.desc-grid</code> (Grid 2&times;2 di desktop) agar poin penting terbaca dalam satu pandangan tanpa menumpuk vertikal.</p>
+    <div class="desc-grid">
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">Fokus Keyboard</span>
+        <p class="desc-grid__value">Semua elemen interaktif mendapat cincin fokus biru (<code>:focus-visible</code>); animasi dimatikan untuk pengguna <code>prefers-reduced-motion</code>.</p>
+      </div>
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">Kontras Oranye</span>
+        <p class="desc-grid__value">Untuk teks oranye kecil di latar terang pakai <code>var(--color-brand-secondary-text)</code> (#C24100, &plusmn;5.2:1). Tombol oranye pakai <code>btn--lg</code> atau 18px+ bila perlu AA penuh.</p>
+      </div>
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">Penamaan &amp; Lebar</span>
+        <p class="desc-grid__value"><code>.btn--cta</code> = oranye (<code>.btn--primary</code>), <code>.btn--brand</code> = biru (<code>.btn--secondary</code>). Lebar kartu: <code>.card--narrow</code> (40rem) dan <code>.card--wide</code> (56rem).</p>
+      </div>
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">Profil Perangkat</span>
+        <p class="desc-grid__value">Tambahkan <code>data-device</code> bernilai <code>compact</code>, <code>regular</code>, <code>large</code>, atau <code>tv</code> pada <code>&lt;html&gt;</code> atau <code>.surface</code> untuk menyesuaikan skala &amp; kepadatan.</p>
+      </div>
+    </div>
   </section>
 
   <section class="doc-section" id="a2ui-text-divider">

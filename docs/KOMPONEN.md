@@ -187,3 +187,10 @@ Seluruh komponen di bawah bersifat aditif (tidak mengubah perilaku komponen dasa
 - **Runtime Protokol (`v2/a2ui/runtime.js`) (`W-040`):** Menangani pesan `createSurface`, `updateComponents`, `updateDataModel`, dan `deleteSurface`, resolusi `@path` dua arah, serta event `a2ui:action`.
 - **Evaluator Fungsi & Validasi (`v2/a2ui/functions.js`) (`W-041`):** Mengimplementasikan 14 fungsi standar A2UI v1.0 secara aman (tanpa `eval`) dan validasi `checks` menggunakan `.field--error` + `.field__error`.
 - **Custom Element (`v2/a2ui/surface-element.js`) (`W-042`):** Menyediakan tag `<dasa-a2ui-surface>` (light DOM, siap pakai di HTML statis maupun Django/HTMX tanpa build).
+
+## Pola UX Ringkas & Tenang (`W-052`)
+
+- **Kartu Statis Tanpa Hover (`.card`):** Efek hover (`box-shadow` membesar dan `transform: translateY`) pada `.card` dimatikan agar permukaan statis tetap tenang; efek hover hanya berlaku pada tombol, tab, link, dan kontrol pilihan interaktif.
+- **Blok Deskripsi Grid 2×2 (`.desc-grid`):** Gunakan `.desc-grid` berisi `.desc-grid__item` (`.desc-grid__label` + `.desc-grid__value`) untuk menampilkan blok deskripsi multi-bagian dalam 2 kolom ringkas pada layar `>= 600px` dan 1 kolom di mobile.
+- **Tab Operasional dengan Jumlah Item (`.tabs__count`):** Tambahkan `<span class="tabs__count">N</span>` di dalam `.tabs__link` untuk menampilkan jumlah baris/item per tab, dan kelompokkan tabel operasional yang berkaitan ke dalam satu `.tabs-group`.
+- **Form Sekunder Horizontal 1 Baris (`.form--inline`):** Tambahkan `.form--inline` pada `<form class="form form--inline">` untuk form filter/pencarian/aksi sekunder agar seluruh field dan tombol sejajar 1 baris di desktop (`>= 768px`) dan menumpuk rapi di mobile.

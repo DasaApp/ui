@@ -381,3 +381,13 @@ Sumber temuan: [docs/a2ui-vs-dasa-ui.html](docs/a2ui-vs-dasa-ui.html) (bagian 3,
     - **When:** `v2/favicon.svg` dibuat serta ditautkan di seluruh halaman HTML dan tombol toggle tema di `index.html` diklik
     - **Then:** seluruh halaman memuat `<link rel="icon" type="image/svg+xml">` dengan HTTP 200 dan 1x klik toggle tema di `index.html` langsung beralih `light`/`dark` tanpa luapan di 320 px; tes lulus
   - **Cakupan:** Buat ikon vektor `v2/favicon.svg` (dan `favicon.svg` di root) sesuai warna merek Dasa (`#0b1e3b`, `#0068e8`, `#ff5500`), lalu tambahkan `<link rel="icon" type="image/svg+xml" href="...">` di `index.html`, `v2/style-guide.html`, `v2/a2ui-overview.html`, `v2/a2ui-guide.html`, `v2/a2ui/gallery.html`, serta `v2/examples/*.html`. Tambahkan juga tombol pengalih tema (`Light`/`Dark`, sinkron dengan `prefers-color-scheme`) di `index.html`. Tambahkan uji E2E di `tests/e2e/test_favicon_w051.py`. Wajib non-breaking.
+
+- [x] T37 [UX v2] — Pembaruan UX Dasa UI v2 & `v2/style-guide.html` (matikan hover card statis, Grid 2x2 deskripsi, Tab operasional + badge jumlah, Form sekunder 1 baris desktop)
+  - **Kategori:** Peningkatan UX v2
+  - **Story Points:** 3
+  - **Allowed Paths:** v2/, docs/, tests/
+  - **Given-When-Then (GWT):**
+    - **Given:** `.card` memiliki efek hover `shadow-lg` + `translateY(-2px)`, belum ada pola baku Grid 2x2 deskripsi ringkas, tab operasional dengan penghitung jumlah item, maupun form sekunder horizontal 1 baris di desktop, dan `v2/style-guide.html` belum menerapkan aturan UX tersebut
+    - **When:** `.card:hover` dimatikan di `v2/components.css`, kelas pola baru (`.desc-grid`, `.tabs__count`, `.form--inline`) ditambahkan secara aditif, dan `v2/style-guide.html` diperbarui menampilkan pola tersebut
+    - **Then:** kursor di atas `.card` tidak memicu shadow/transform/border hover, blok deskripsi tampil Grid 2x2 di desktop, panel Tab menampilkan tabel operasional beserta angka jumlah item di tiap tab, form sekunder tampil 1 baris di desktop tanpa luapan di 320 px, serta seluruh uji `check_overflow.py` dan `pytest tests/e2e` lulus
+  - **Cakupan:** Matikan `.card:hover` di `v2/components.css` (efek hover hanya untuk tombol, tab, link, dan kontrol pilihan interaktif), tambahkan komponen/utilitas `.desc-grid` (Grid 2x2 ringkas), `.tabs__count` (angka jumlah item pada tab), dan `.form--inline` (form sekunder horizontal 1 baris di desktop, menumpuk rapi di mobile), perbarui `v2/style-guide.html` dengan contoh komponen dan tata letak sesuai aturan UX baru, perbarui dokumentasi `docs/`, serta tambahkan uji E2E di `tests/e2e/`.

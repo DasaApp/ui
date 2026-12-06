@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Panduan Update Dasa UI v2</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./dasa-ui.js" defer></script>
+  <style>
+    .cmd-box {
+      position: relative;
+      margin: var(--space-3) 0 0;
+      padding: var(--space-7) var(--space-4) var(--space-4);
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-muted);
+      font-size: var(--text-sm);
+      max-width: 100%;
+    }
+    .cmd-box code {
+      background: none;
+      padding: 0;
+      font-size: inherit;
+      white-space: pre;
+    }
+    .cmd-box .copy-btn {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+    }
+    .update-section {
+      margin-bottom: var(--space-8);
+    }
+    .update-section > h2 {
+      border-bottom: 2px solid var(--color-brand-secondary);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+  </style>
+</head>
+<body>
+
+<header class="section" style="padding-block: var(--space-8) var(--space-6); background: var(--color-surface-muted); border-bottom: 1px solid var(--color-border);">
+  <div class="container" style="display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-5); flex-wrap:wrap;">
+    <div>
+      <span class="eyebrow">Dasa Design System &middot; v2 &middot; <a href="../index.html">Pilih versi</a> &middot; <a href="./style-guide.html">Style Guide</a> &middot; <a href="./a2ui-overview.html">A2UI</a></span>
+      <h1 style="margin-bottom: var(--space-2);">Panduan Update Proyek Dasa UI v2</h1>
+      <p style="color:var(--color-text-secondary); max-width:640px; margin:0;">Unduh skrip updater resmi untuk PowerShell atau Bash, lalu sinkronkan aset <code>v2/</code> dan pola UX terbaru ke proyek Anda tanpa langkah build.</p>
+    </div>
+    <button id="theme-toggle-btn" type="button" class="btn btn--outline btn--sm" onclick="(function(btn){var root=document.documentElement;var cur=root.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var next=cur==='dark'?'light':'dark';root.setAttribute('data-theme',next);btn.textContent=next==='dark'?'☾ Dark mode':'☀ Light mode';})(this);">☀ Light mode</button>
+    <script>(function(){var btn=document.getElementById('theme-toggle-btn');if(!btn)return;var cur=document.documentElement.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');btn.textContent=cur==='dark'?'☾ Dark mode':'☀ Light mode';})();</script>
+  </div>
+</header>
+
+<main class="container section">
+
+  <section class="update-section">
+    <h2>Ringkasan Alur Update (Grid 2&times;2)</h2>
+    <div class="desc-grid">
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">1. Unduh Skrip</span>
+        <p class="desc-grid__value">Ambil <code>update-dasa-ui.ps1</code> (Windows) atau <code>update-dasa-ui.sh</code> (Linux/macOS) langsung dari tombol atau perintah satu baris di bawah.</p>
+      </div>
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">2. Sinkronkan Aset v2</span>
+        <p class="desc-grid__value">Jalankan skrip ke folder static proyek Anda (mis. <code>./static/dasa/v2</code>); skrip mengunduh 7 berkas inti secara aman via file sementara.</p>
+      </div>
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">3. Cache &amp; Override CSS</span>
+        <p class="desc-grid__value">Jalankan <code>collectstatic</code> (jika Django), naikkan query versi <code>?v=...</code>, dan hapus override <code>.card:hover</code> lama di CSS aplikasi.</p>
+      </div>
+      <div class="desc-grid__item">
+        <span class="desc-grid__label">4. Adopsi Pola UX Baru</span>
+        <p class="desc-grid__value">Pakai <code>.desc-grid</code> (2&times;2), <code>.tabs-group</code> + <code>.tabs__count</code> untuk tabel operasional, serta <code>.form--inline</code> untuk form filter 1 baris.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="update-section">
+    <h2>Generator Perintah Cepat</h2>
+    <p style="color:var(--color-text-secondary);">Sesuaikan folder static proyek Anda untuk menghasilkan perintah unduh &amp; update siap salin.</p>
+    <form id="cmd-gen-form" class="form form--inline" onsubmit="return false;" aria-label="Generator perintah update">
+      <div class="field">
+        <label for="target-path">Folder static tujuan</label>
+        <input id="target-path" type="text" value="./static/dasa/v2" placeholder="./static/dasa/v2" />
+      </div>
+      <div class="field field--sm">
+        <label for="target-os">Platform</label>
+        <select id="target-os">
+          <option value="ps1">Windows (PowerShell)</option>
+          <option value="sh">Linux / macOS (Bash)</option>
+        </select>
+      </div>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary">Buat Perintah</button>
+      </div>
+    </form>
+    <pre class="cmd-box"><button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy="generated-cmd">Salin</button><code id="generated-cmd">irm https://ui.dasa.my.id/scripts/update-dasa-ui.ps1 -OutFile update-dasa-ui.ps1
+.\update-dasa-ui.ps1 -Target ./static/dasa/v2</code></pre>
+  </section>
+
+  <section class="update-section">
+    <h2>Unduh Skrip &amp; Daftar Berkas</h2>
+    <div class="tabs-group" id="update-tabs">
+      <div class="tabs" role="tablist" aria-label="Panduan per platform">
+        <button type="button" class="tabs__link tabs__link--active" role="tab" id="tab-ps1" aria-controls="panel-ps1" aria-selected="true">PowerShell <span class="tabs__count">1</span></button>
+        <button type="button" class="tabs__link" role="tab" id="tab-sh" aria-controls="panel-sh" aria-selected="false">Bash <span class="tabs__count">1</span></button>
+        <button type="button" class="tabs__link" role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false">Berkas Diunduh <span class="tabs__count">7</span></button>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-ps1" aria-labelledby="tab-ps1">
+        <div class="cluster" style="gap: var(--space-3); margin-bottom: var(--space-3);">
+          <a class="btn btn--primary btn--sm" href="../scripts/update-dasa-ui.ps1" download="update-dasa-ui.ps1">Unduh update-dasa-ui.ps1</a>
+          <span style="color: var(--color-text-secondary); font-size: var(--text-sm);">Atau jalankan langsung dari terminal Windows PowerShell:</span>
+        </div>
+        <pre class="cmd-box"><button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy="ps1-cmd">Salin</button><code id="ps1-cmd">irm https://ui.dasa.my.id/scripts/update-dasa-ui.ps1 -OutFile update-dasa-ui.ps1
+.\update-dasa-ui.ps1 -Target .\static\dasa\v2 -DryRun
+.\update-dasa-ui.ps1 -Target .\static\dasa\v2</code></pre>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-sh" aria-labelledby="tab-sh" hidden>
+        <div class="cluster" style="gap: var(--space-3); margin-bottom: var(--space-3);">
+          <a class="btn btn--primary btn--sm" href="../scripts/update-dasa-ui.sh" download="update-dasa-ui.sh">Unduh update-dasa-ui.sh</a>
+          <span style="color: var(--color-text-secondary); font-size: var(--text-sm);">Atau jalankan langsung dari terminal Linux / macOS:</span>
+        </div>
+        <pre class="cmd-box"><button type="button" class="btn btn--ghost btn--sm copy-btn" data-copy="sh-cmd">Salin</button><code id="sh-cmd">curl -fsSL https://ui.dasa.my.id/scripts/update-dasa-ui.sh -o update-dasa-ui.sh
+chmod +x update-dasa-ui.sh
+./update-dasa-ui.sh --target ./static/dasa/v2 --dry-run
+./update-dasa-ui.sh --target ./static/dasa/v2</code></pre>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Daftar berkas Dasa UI v2">
+          <table class="table">
+            <thead>
+              <tr><th>Berkas</th><th>Peran</th><th>Keterangan Update</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>styles.css</code></td><td>Entry point CSS</td><td>Mengimpor tokens, components, dan palettes secara berurutan.</td></tr>
+              <tr><td><code>tokens.css</code></td><td>Design tokens</td><td>Warna brand, tema terang/gelap, tipografi, spasi fluid.</td></tr>
+              <tr><td><code>components.css</code></td><td>Komponen UI</td><td>Kartu tanpa hover, <code>.desc-grid</code>, <code>.tabs__count</code>, <code>.form--inline</code>.</td></tr>
+              <tr><td><code>palettes.css</code></td><td>8 palet pastel</td><td>Palet <code>mint</code>, <code>sky</code>, <code>peach</code>, <code>lavender</code>, <code>sakura</code>, <code>butter</code>, <code>aqua</code>, <code>lilac</code>.</td></tr>
+              <tr><td><code>dasa-ui.js</code></td><td>Skrip opsional</td><td>Tab ARIA, modal focus trap, alert, toast, dropdown.</td></tr>
+              <tr><td><code>icons.svg</code></td><td>Sprite ikon SVG</td><td>Ikon antarmuka siap pakai via <code>&lt;use&gt;</code>.</td></tr>
+              <tr><td><code>favicon.svg</code></td><td>Favicon merek</td><td>Monogram Dasa SVG ringan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById("cmd-gen-form");
+  var pathInput = document.getElementById("target-path");
+  var osSelect = document.getElementById("target-os");
+  var out = document.getElementById("generated-cmd");
+
+  function renderCmd() {
+    var target = (pathInput.value || "./static/dasa/v2").trim();
+    if (osSelect.value === "sh") {
+      out.textContent =
+        "curl -fsSL https://ui.dasa.my.id/scripts/update-dasa-ui.sh -o update-dasa-ui.sh\n" +
+        "chmod +x update-dasa-ui.sh\n" +
+        "./update-dasa-ui.sh --target " + target;
+    } else {
+      out.textContent =
+        "irm https://ui.dasa.my.id/scripts/update-dasa-ui.ps1 -OutFile update-dasa-ui.ps1\n" +
+        ".\\update-dasa-ui.ps1 -Target " + target;
+    }
+  }
+
+  if (form) {
+    form.addEventListener("submit", renderCmd);
+    osSelect.addEventListener("change", renderCmd);
+  }
+
+  document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetEl = document.getElementById(btn.getAttribute("data-copy"));
+      if (!targetEl || !navigator.clipboard) return;
+      navigator.clipboard.writeText(targetEl.textContent).then(function () {
+        var prev = btn.textContent;
+        btn.textContent = "Tersalin";
+        setTimeout(function () { btn.textContent = prev; }, 1500);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
