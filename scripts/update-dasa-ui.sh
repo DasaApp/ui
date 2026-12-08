@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Mengunduh dan memperbarui aset Dasa UI v2 ke folder static proyek Anda.
+# Mengunduh dan memperbarui aset Dasa UI (default: v3) ke folder static proyek Anda.
 # Penggunaan:
-#   ./scripts/update-dasa-ui.sh [--target ./static/dasa/v2] [--base-url https://ui.dasa.my.id/v2] [--dry-run]
+#   ./scripts/update-dasa-ui.sh [--version v3|v2] [--target ./static/dasa/v3] [--base-url https://ui.dasa.my.id/v3] [--dry-run]
 
 set -euo pipefail
 
-TARGET="./static/dasa/v2"
-BASE_URL="https://ui.dasa.my.id/v2"
+VERSION="v3"
+TARGET=""
+BASE_URL=""
 DRY_RUN=0
 
 usage() {
@@ -14,8 +15,9 @@ usage() {
 Penggunaan: update-dasa-ui.sh [opsi]
 
 Opsi:
-  -t, --target <dir>     Direktori tujuan aset v2 (default: ./static/dasa/v2)
-  -u, --base-url <url>   URL dasar sumber Dasa UI v2 (default: https://ui.dasa.my.id/v2)
+  -v, --version <v3|v2>  Versi Dasa UI yang diunduh (default: v3)
+  -t, --target <dir>     Direktori tujuan aset (default: ./static/dasa/<version>)
+  -u, --base-url <url>   URL dasar sumber (default: https://ui.dasa.my.id/<version>)
   -n, --dry-run          Tampilkan rencana unduhan tanpa menulis berkas
   -h, --help             Tampilkan bantuan ini
 EOF
@@ -23,6 +25,10 @@ EOF
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    -v|--version)
+      VERSION="${2:?Nilai --version wajib diisi}"
+      shift 2
+      ;;
     -t|--target)
       TARGET="${2:?Nilai --target wajib diisi}"
       shift 2
@@ -47,18 +53,43 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-BASE_URL="${BASE_URL%/}"
-FILES=(
-  "styles.css"
-  "tokens.css"
-  "components.css"
-  "palettes.css"
-  "dasa-ui.js"
-  "icons.svg"
-  "favicon.svg"
-)
+case "$VERSION" in
+  v3)
+    FILES=(
+      "styles.css"
+      "dasa-ui.js"
+      "a2ui-v2-schema.json"
+      "css/tokens.css"
+      "css/a2ui.css"
+      "css/components.css"
+    )
+    ;;
+  v2)
+    FILES=(
+      "styles.css"
+      "tokens.css"
+      "components.css"
+      "palettes.css"
+      "dasa-ui.js"
+      "icons.svg"
+      "favicon.svg"
+    )
+    ;;
+  *)
+    echo "Versi tidak didukung: $VERSION (gunakan v3 atau v2)" >&2
+    exit 1
+    ;;
+esac
 
-echo "=== Dasa UI v2 Updater (Bash) ==="
+if [[ -z "$TARGET" ]]; then
+  TARGET="./static/dasa/$VERSION"
+fi
+if [[ -z "$BASE_URL" ]]; then
+  BASE_URL="https://ui.dasa.my.id/$VERSION"
+fi
+BASE_URL="${BASE_URL%/}"
+
+echo "=== Dasa UI $VERSION Updater (Bash) ==="
 echo "Sumber : $BASE_URL"
 echo "Tujuan : $TARGET"
 if [[ "$DRY_RUN" -eq 1 ]]; then
@@ -102,6 +133,7 @@ for file in "${FILES[@]}"; do
   fi
 
   tmp_file="$TMP_DIR/$file"
+  mkdir -p "$(dirname "$tmp_file")" "$(dirname "$dest")"
   printf "Mengunduh %s ... " "$file"
   download_file "$url" "$tmp_file"
 
@@ -114,25 +146,30 @@ for file in "${FILES[@]}"; do
   echo "OK"
 done
 
-cat <<'EOF'
+if [[ "$VERSION" == "v3" ]]; then
+  cat <<'EOF'
 
-=== Selesai! Langkah Pasca-Update di Proyek Anda ===
+=== Selesai! Langkah Pasca-Update Dasa UI v3 ===
+1. Cache-busting & Static Files:
+   - Jika memakai Django: jalankan 'uv run python manage.py collectstatic'
+   - Perbarui query versi di template, mis. styles.css?v=20261208
+
+2. Aktifkan Token v3 di tag <html>:
+   - <html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
+   - Pilihan data-palette: dasa | mint | sky | peach | lavender | sakura | aqua
+
+3. Verifikasi:
+   - Cek tampilan di desktop (>= 1024px) dan mobile (320px-375px) tanpa scroll horizontal.
+EOF
+else
+  cat <<'EOF'
+
+=== Selesai! Langkah Pasca-Update Dasa UI v2 ===
 1. Cache-busting & Static Files:
    - Jika memakai Django: jalankan 'uv run python manage.py collectstatic'
    - Perbarui query versi di template, mis. styles.css?v=20261206
 
-2. Bersihkan CSS Kustom Lama:
-   - Efek hover .card sudah dimatikan di components.css.
-   - Hapus override .card:hover / .section:hover di CSS aplikasi jika masih ada.
-
-3. Terapkan Pola UX Terbaru di Template HTML / Django-Cotton:
-   - Blok deskripsi 2x2  : <div class="desc-grid"><div class="desc-grid__item">
-                           <span class="desc-grid__label">...</span>
-                           <p class="desc-grid__value">...</p></div></div>
-   - Tab + jumlah item   : <div class="tabs-group"> + <span class="tabs__count">N</span>
-                           di dalam .tabs__link, berisi <div class="table-wrap"> per panel.
-   - Form sekunder 1 brs : <form class="form form--inline"> (sejajar 1 baris di desktop).
-
-4. Verifikasi:
+2. Verifikasi:
    - Cek tampilan di desktop (>= 1024px) dan mobile (320px-375px) tanpa scroll horizontal.
 EOF
+fi

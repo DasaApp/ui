@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dasa UI v3 — A2UI v2 Agentic Component Extensions",
+  "version": "2.0.0",
+  "components": {
+    "ProgressState": {
+      "description": "Menampilkan status progres AI spesifik (menggantikan spinner generik).",
+      "properties": {
+        "type": {
+          "const": "ProgressState"
+        },
+        "label": {
+          "type": "string",
+          "examples": [
+            "Memeriksa checksum artifact & rencana rollback..."
+          ]
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "totalSteps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "type",
+        "label"
+      ]
+    },
+    "ConfirmationCard": {
+      "description": "Kartu persetujuan Human-in-the-Loop sebelum aksi irreversible.",
+      "properties": {
+        "type": {
+          "const": "ConfirmationCard"
+        },
+        "title": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ]
+          }
+        },
+        "confirmLabel": {
+          "type": "string"
+        },
+        "cancelLabel": {
+          "type": "string",
+          "default": "Batalkan"
+        },
+        "actionId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "parameters",
+        "confirmLabel",
+        "actionId"
+      ]
+    },
+    "LivingLayout": {
+      "description": "Blok editorial dinamis tanpa kotak chat statis, dilengkapi sitasi.",
+      "properties": {
+        "type": {
+          "const": "LivingLayout"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "label"
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "headline"
+      ]
+    },
+    "ResultActionBar": {
+      "description": "Kontrol pasca-hasil AI: Refine, Retry, Undo, dan Manual Fallback.",
+      "properties": {
+        "type": {
+          "const": "ResultActionBar"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "refine",
+              "retry",
+              "undo",
+              "manual_fallback"
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "actions"
+      ]
+    }
+  }
+}

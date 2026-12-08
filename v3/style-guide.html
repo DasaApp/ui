@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dasa Design System v3 — Style Guide</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./dasa-ui.js" defer></script>
+  <style>
+    .sg-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--sp-5);
+      padding: var(--sp-5) var(--sp-4);
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .sg-layout { grid-template-columns: 1fr; }
+    }
+    .sg-toc {
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @media (max-width: 960px) {
+      .sg-toc {
+        position: static;
+        max-height: none;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+    .sg-toc a.is-active {
+      background: var(--color-primary-container);
+      color: var(--color-on-primary-container);
+    }
+    .sg-toc a {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted);
+      text-decoration: none;
+      transition: background var(--dur-fast), color var(--dur-fast);
+    }
+    .sg-toc a:hover {
+      background: var(--color-surface-low);
+      color: var(--color-heading);
+      text-decoration: none;
+    }
+    .sg-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-6);
+    }
+    .sg-section {
+      scroll-margin-top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+    .sg-section__head {
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--sp-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: var(--sp-3);
+    }
+    .swatch-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .swatch-color {
+      height: 68px;
+      width: 100%;
+    }
+    .swatch-meta {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swatch-meta strong { font-size: 12.5px; color: var(--color-heading); }
+    .swatch-meta code { font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); }
+    .code-box {
+      position: relative;
+      background: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .radius-chip {
+      height: 56px;
+      background: var(--color-primary-container);
+      border: 1.5px solid var(--color-primary);
+      color: var(--color-on-primary-container);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 14px;
+    }
+    .palette-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-heading);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--dur-fast), transform var(--dur-fast) var(--spring-fast);
+    }
+    .palette-btn:hover { border-color: var(--color-primary); }
+    .palette-btn.is-active {
+      border-color: var(--color-primary);
+      background: var(--color-primary-container);
+      color: var(--color-on-primary-container);
+    }
+    .palette-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="showcase-bar">
+    <div class="showcase-bar__inner">
+      <a href="../index.html" class="brand-mark" style="text-decoration:none;">
+        <span class="brand-mark__logo">D</span>
+        <span>Dasa UI</span>
+        <span class="version-pill">v3 Style Guide</span>
+      </a>
+
+      <nav class="template-nav" aria-label="Navigasi Dasa UI v3">
+        <a href="../index.html" class="template-nav__btn">Pilih Versi</a>
+        <a href="./style-guide.html" class="template-nav__btn" aria-current="page">Style Guide</a>
+        <a href="./showcase.html" class="template-nav__btn">Showcase App</a>
+        <a href="./update.html" class="template-nav__btn">Panduan Update</a>
+        <a href="../v2/style-guide.html" class="template-nav__btn">v2</a>
+      </nav>
+
+      <div class="theme-controls">
+        <select id="paletteSelect" class="select-chip" aria-label="Pilih Palet OKLCH">
+          <option value="dasa">Palet: Dasa</option>
+          <option value="mint">Palet: Mint</option>
+          <option value="sky">Palet: Sky</option>
+          <option value="peach">Palet: Peach</option>
+          <option value="lavender">Palet: Lavender</option>
+          <option value="sakura">Palet: Sakura</option>
+          <option value="aqua">Palet: Aqua</option>
+        </select>
+        <button type="button" class="icon-btn" id="densityToggle" title="Ubah kepadatan (8dp scale)" aria-label="Ubah kepadatan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" title="Mode Terang / Gelap" aria-label="Mode Terang atau Gelap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sg-layout">
+    <nav class="sg-toc" aria-label="Daftar isi Style Guide">
+      <a href="#pengenalan">Pengenalan v3</a>
+      <a href="#warna">Warna &amp; OKLCH</a>
+      <a href="#tipografi">Tipografi</a>
+      <a href="#spasi-bentuk">Spasi 8dp &amp; Bentuk</a>
+      <a href="#tombol">Tombol &amp; Split Button</a>
+      <a href="#kartu-grid">Kartu &amp; Bento Grid</a>
+      <a href="#badge">Badge &amp; Status</a>
+      <a href="#formulir">Formulir, Switch &amp; OTP</a>
+      <a href="#navigasi">Sub-Tabs &amp; Stepper</a>
+      <a href="#tabel-kpi">KPI &amp; Tabel</a>
+      <a href="#overlay">Modal &amp; Toast</a>
+      <a href="#a2ui-v2">Komponen A2UI v2</a>
+      <a href="#cara-pakai">Cara Pakai Cepat</a>
+    </nav>
+
+    <main class="sg-main">
+      <!-- Intro -->
+      <section id="pengenalan" class="sg-section">
+        <div class="hero" style="margin-bottom:0;">
+          <div>
+            <span class="badge badge--primary">M3 Expressive · OKLCH · 8dp Grid · A2UI v2</span>
+            <h1 class="hero__title">Dasa Design System <span>v3 Style Guide</span></h1>
+            <p class="hero__desc">Panduan token dan komponen inti Dasa UI v3 yang bersifat <em>zero-build</em>. Coba ubah palet OKLCH, mode terang/gelap, dan kepadatan 8dp dari bilah kontrol di atas.</p>
+            <div class="hero__actions">
+              <a href="./showcase.html" class="btn btn--primary">Buka Showcase Lengkap</a>
+              <a href="./update.html" class="btn btn--outline">Panduan Update ke v3</a>
+            </div>
+          </div>
+          <div class="card card--tonal stack-sm">
+            <div class="row-between">
+              <strong style="font-size:14px;">Status Token Aktif</strong>
+              <span class="badge badge--success">Siap Produksi</span>
+            </div>
+            <div class="stack-sm" style="font-size:13px;">
+              <div class="row-between"><span class="muted">Tema</span><code id="statTheme" class="mono">light</code></div>
+              <div class="row-between"><span class="muted">Palet OKLCH</span><code id="statPalette" class="mono">dasa</code></div>
+              <div class="row-between"><span class="muted">Kepadatan 8dp</span><code id="statDensity" class="mono">comfortable</code></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warna & OKLCH -->
+      <section id="warna" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Warna &amp; Dynamic OKLCH Palettes</h2>
+          <span class="muted" style="font-size:13px;">7 palet berbasis seed hue &amp; dark mode navy adaptif</span>
+        </div>
+        <div class="demo-row" id="paletteButtons">
+          <button type="button" class="palette-btn is-active" data-set-palette="dasa"><span class="palette-dot" style="background:oklch(54% 0.19 256);"></span>Dasa</button>
+          <button type="button" class="palette-btn" data-set-palette="mint"><span class="palette-dot" style="background:oklch(54% 0.15 162);"></span>Mint</button>
+          <button type="button" class="palette-btn" data-set-palette="sky"><span class="palette-dot" style="background:oklch(54% 0.17 225);"></span>Sky</button>
+          <button type="button" class="palette-btn" data-set-palette="peach"><span class="palette-dot" style="background:oklch(62% 0.18 32);"></span>Peach</button>
+          <button type="button" class="palette-btn" data-set-palette="lavender"><span class="palette-dot" style="background:oklch(54% 0.17 288);"></span>Lavender</button>
+          <button type="button" class="palette-btn" data-set-palette="sakura"><span class="palette-dot" style="background:oklch(58% 0.17 350);"></span>Sakura</button>
+          <button type="button" class="palette-btn" data-set-palette="aqua"><span class="palette-dot" style="background:oklch(54% 0.16 196);"></span>Aqua</button>
+        </div>
+
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-primary);"></div>
+            <div class="swatch-meta"><strong>Primary</strong><code>--color-primary</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-primary-container);"></div>
+            <div class="swatch-meta"><strong>Primary Container</strong><code>--color-primary-container</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-secondary);"></div>
+            <div class="swatch-meta"><strong>Secondary / CTA</strong><code>--color-secondary</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-bg); border-bottom:1px solid var(--color-border);"></div>
+            <div class="swatch-meta"><strong>Background</strong><code>--color-bg</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-surface); border-bottom:1px solid var(--color-border);"></div>
+            <div class="swatch-meta"><strong>Surface</strong><code>--color-surface</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-surface-low); border-bottom:1px solid var(--color-border);"></div>
+            <div class="swatch-meta"><strong>Surface Low</strong><code>--color-surface-low</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-success);"></div>
+            <div class="swatch-meta"><strong>Success</strong><code>--color-success</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-warning);"></div>
+            <div class="swatch-meta"><strong>Warning</strong><code>--color-warning</code></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background:var(--color-danger);"></div>
+            <div class="swatch-meta"><strong>Danger</strong><code>--color-danger</code></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tipografi -->
+      <section id="tipografi" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Tipografi</h2>
+          <span class="muted" style="font-size:13px;">Plus Jakarta Sans (Display) · Inter (Body) · JetBrains Mono (Code)</span>
+        </div>
+        <div class="card stack-md">
+          <div style="border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+            <span class="muted" style="font-size:12px;">Display / H1 — <code class="mono">--font-display</code></span>
+            <h1 style="font-size:clamp(28px, 3.5vw, 40px); font-weight:800;">Ekspresif, Presisi, dan Adaptif</h1>
+          </div>
+          <div style="border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+            <span class="muted" style="font-size:12px;">Heading / H2</span>
+            <h2 style="font-size:26px; font-weight:700;">Sistem Desain Siap Agen AI</h2>
+          </div>
+          <div style="border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+            <span class="muted" style="font-size:12px;">Subheading / H3</span>
+            <h3 style="font-size:19px; font-weight:700;">Komponen Zero-Build tanpa Bundler</h3>
+          </div>
+          <div style="border-bottom:1px solid var(--color-border); padding-bottom:12px;">
+            <span class="muted" style="font-size:12px;">Body — <code class="mono">--font-body</code> (15px / 1.55)</span>
+            <p>Dasa UI v3 memakai warna perseptual OKLCH dan fisika gerak spring sehingga transisi terasa ringan dan konsisten di seluruh viewport.</p>
+          </div>
+          <div>
+            <span class="muted" style="font-size:12px;">Monospace — <code class="mono">--font-mono</code></span>
+            <p class="mono" style="font-size:13.5px;">&lt;html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable"&gt;</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spasi & Bentuk -->
+      <section id="spasi-bentuk" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Spasi 8dp &amp; Skala Bentuk M3 Expressive</h2>
+          <button type="button" class="btn btn--tonal btn--sm" id="btnToggleDensityInline">Toggle Compact / Comfortable</button>
+        </div>
+        <div class="card stack-md">
+          <p class="muted" style="font-size:13.5px;">Semua token spasi (<code class="mono">--sp-1</code> hingga <code class="mono">--sp-7</code>) dikalikan dengan <code class="mono">--density-factor</code> (1 di mode comfortable, 0.78 di mode compact).</p>
+          <div class="demo-row">
+            <div class="radius-chip" style="border-radius:var(--radius-xs);">--radius-xs (6px)</div>
+            <div class="radius-chip" style="border-radius:var(--radius-sm);">--radius-sm (10px)</div>
+            <div class="radius-chip" style="border-radius:var(--radius-md);">--radius-md (16px)</div>
+            <div class="radius-chip" style="border-radius:var(--radius-lg);">--radius-lg (24px)</div>
+            <div class="radius-chip" style="border-radius:var(--radius-xl);">--radius-xl (32px)</div>
+            <div class="radius-chip" style="border-radius:var(--radius-pill);">--radius-pill</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tombol & Split Button -->
+      <section id="tombol" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Tombol &amp; Split Button</h2>
+          <span class="muted" style="font-size:13px;">Shape morphing aktif saat ditekan (<code class="mono">:active</code>)</span>
+        </div>
+        <div class="card stack-md">
+          <div class="demo-row">
+            <button type="button" class="btn btn--primary">Primary</button>
+            <button type="button" class="btn btn--cta">CTA Secondary</button>
+            <button type="button" class="btn btn--tonal">Tonal</button>
+            <button type="button" class="btn btn--outline">Outline</button>
+            <button type="button" class="btn btn--ghost">Ghost</button>
+            <button type="button" class="btn btn--danger">Danger</button>
+          </div>
+          <div class="demo-row">
+            <button type="button" class="btn btn--primary btn--sm">Small (.btn--sm)</button>
+            <button type="button" class="btn btn--primary">Default</button>
+            <button type="button" class="btn btn--primary btn--lg">Large (.btn--lg)</button>
+
+            <div class="split-btn">
+              <button type="button" class="btn btn--tonal split-btn__main" onclick="DasaUI.toast('Aksi utama Split Button dijalankan!')">Simpan Draft</button>
+              <button type="button" class="btn btn--tonal split-btn__toggle" aria-label="Opsi lainnya">▾</button>
+              <div class="split-btn__menu">
+                <button type="button" class="menu-item" onclick="DasaUI.toast('Dipublikasikan sekarang')">Publikasikan</button>
+                <button type="button" class="menu-item" onclick="DasaUI.toast('Dijadwalkan untuk besok')">Jadwalkan Rilis</button>
+                <button type="button" class="menu-item" onclick="DasaUI.toast('Diekspor ke JSON')">Ekspor JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kartu & Bento Grid -->
+      <section id="kartu-grid" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Kartu &amp; Bento Grid</h2>
+          <span class="muted" style="font-size:13px;">Permukaan tenang tanpa animasi hover berlebih</span>
+        </div>
+        <div class="grid-3">
+          <article class="card stack-sm">
+            <span class="badge badge--neutral" style="width:fit-content;">.card</span>
+            <h3>Kartu Standar</h3>
+            <p class="muted" style="font-size:13.5px;">Permukaan putih/navy dengan border halus dan radius besar (<code class="mono">--radius-lg</code>).</p>
+          </article>
+          <article class="card card--tonal stack-sm">
+            <span class="badge badge--primary" style="width:fit-content;">.card--tonal</span>
+            <h3>Kartu Tonal</h3>
+            <p class="muted" style="font-size:13.5px;">Menggunakan <code class="mono">--color-surface-low</code> tanpa border untuk hirarki sekunder.</p>
+          </article>
+          <article class="card card--accent stack-sm">
+            <span class="badge badge--warning" style="width:fit-content;">.card--accent</span>
+            <h3>Kartu Aksen</h3>
+            <p class="muted" style="font-size:13.5px;">Gradien lembut dari <code class="mono">--color-primary-container</code> untuk sorotan penting.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Badge -->
+      <section id="badge" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Badge &amp; Status</h2>
+        </div>
+        <div class="card demo-row">
+          <span class="badge badge--primary">Primary</span>
+          <span class="badge badge--success">Success</span>
+          <span class="badge badge--warning">Warning</span>
+          <span class="badge badge--danger">Danger</span>
+          <span class="badge badge--neutral">Neutral</span>
+        </div>
+      </section>
+
+      <!-- Formulir -->
+      <section id="formulir" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Formulir, Switch, Choice Card &amp; OTP</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card stack-md">
+            <div class="field">
+              <label class="field__label" for="sgName">Nama Proyek</label>
+              <input id="sgName" class="input" type="text" placeholder="Contoh: Portal Pelanggan Dasa" />
+              <span class="field__hint">Gunakan nama yang mudah dikenali tim.</span>
+            </div>
+            <div class="field is-invalid">
+              <label class="field__label" for="sgEmail">Email (Contoh State Error)</label>
+              <input id="sgEmail" class="input" type="email" value="format-salah@" />
+              <span class="field__error">Alamat email tidak valid.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="sgRole">Peran</label>
+              <select id="sgRole" class="select">
+                <option>Frontend Engineer</option>
+                <option>UI/UX Designer</option>
+                <option>AI Agent Architect</option>
+              </select>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="switch__track"><span class="switch__thumb"></span></span>
+              <span style="font-size:13.5px; font-weight:600;">Aktifkan Mode A2UI v2</span>
+            </label>
+          </div>
+
+          <div class="card stack-md">
+            <div>
+              <span class="field__label">OTP 6-Digit (<code class="mono">.otp-row</code>)</span>
+              <div class="otp-row" aria-label="Input kode OTP">
+                <input class="otp-input" type="text" maxlength="1" value="4" aria-label="Digit 1" />
+                <input class="otp-input" type="text" maxlength="1" value="2" aria-label="Digit 2" />
+                <input class="otp-input" type="text" maxlength="1" value="8" aria-label="Digit 3" />
+                <input class="otp-input" type="text" maxlength="1" placeholder="·" aria-label="Digit 4" />
+                <input class="otp-input" type="text" maxlength="1" placeholder="·" aria-label="Digit 5" />
+                <input class="otp-input" type="text" maxlength="1" placeholder="·" aria-label="Digit 6" />
+              </div>
+            </div>
+            <div class="stack-sm">
+              <span class="field__label">Choice Card (<code class="mono">.choice-card</code>)</span>
+              <div class="grid-2" id="choiceDemo">
+                <button type="button" class="choice-card is-selected" data-choice>
+                  <strong>Zero-Build</strong>
+                  <p class="muted" style="font-size:12px;">Link langsung styles.css</p>
+                </button>
+                <button type="button" class="choice-card" data-choice>
+                  <strong>Modular CSS</strong>
+                  <p class="muted" style="font-size:12px;">Impor css/tokens.css</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigasi & Stepper -->
+      <section id="navigasi" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Sub-Tabs &amp; Stepper</h2>
+        </div>
+        <div class="card stack-md">
+          <div class="sub-tabs" style="margin-bottom:0;" id="sgSubTabs">
+            <button type="button" class="sub-tab is-active">Ringkasan</button>
+            <button type="button" class="sub-tab">Analitik</button>
+            <button type="button" class="sub-tab">Pengaturan</button>
+          </div>
+          <div class="stepper" style="margin-bottom:0;">
+            <div class="step-pill is-done">
+              <span class="step-pill__num">✓</span>
+              <div><strong style="font-size:13px;">1. Token</strong><div class="muted" style="font-size:11.5px;">Selesai</div></div>
+            </div>
+            <div class="step-pill is-active">
+              <span class="step-pill__num">2</span>
+              <div><strong style="font-size:13px;">2. Komponen</strong><div class="muted" style="font-size:11.5px;">Aktif</div></div>
+            </div>
+            <div class="step-pill">
+              <span class="step-pill__num">3</span>
+              <div><strong style="font-size:13px;">3. A2UI v2</strong><div class="muted" style="font-size:11.5px;">Menunggu</div></div>
+            </div>
+            <div class="step-pill">
+              <span class="step-pill__num">4</span>
+              <div><strong style="font-size:13px;">4. Rilis</strong><div class="muted" style="font-size:11.5px;">Menunggu</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabel & KPI -->
+      <section id="tabel-kpi" class="sg-section">
+        <div class="sg-section__head">
+          <h2>KPI Card &amp; Tabel Data</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card kpi-card">
+            <span class="muted" style="font-size:13px;">Pengguna Aktif</span>
+            <div class="kpi-card__value">14.280</div>
+            <span class="badge badge--success" style="width:fit-content;">+18,4% bulan ini</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="muted" style="font-size:13px;">Latensi A2UI</span>
+            <div class="kpi-card__value">42 ms</div>
+            <span class="badge badge--primary" style="width:fit-content;">Optimal</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="muted" style="font-size:13px;">Ukuran CSS v3</span>
+            <div class="kpi-card__value">24 KB</div>
+            <span class="badge badge--neutral" style="width:fit-content;">Zero-Build</span>
+          </div>
+        </div>
+        <div class="card table-wrap" style="padding:0;">
+          <table class="dasa-table">
+            <thead>
+              <tr>
+                <th>Paket / Berkas</th>
+                <th>Peran</th>
+                <th>Status</th>
+                <th>Ukuran</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="mono">v3/styles.css</code></td>
+                <td>Stylesheet lengkap zero-build</td>
+                <td><span class="badge badge--success">Siap</span></td>
+                <td>~24 KB</td>
+              </tr>
+              <tr>
+                <td><code class="mono">v3/dasa-ui.js</code></td>
+                <td>Runtime Tema, Palet, Density, Toast, Split Button, OTP</td>
+                <td><span class="badge badge--success">Siap</span></td>
+                <td>~3 KB</td>
+              </tr>
+              <tr>
+                <td><code class="mono">v3/a2ui-v2-schema.json</code></td>
+                <td>Skema deklaratif 4 komponen baru A2UI v2</td>
+                <td><span class="badge badge--primary">A2UI v2</span></td>
+                <td>~3 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Overlay -->
+      <section id="overlay" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Modal &amp; Toast</h2>
+        </div>
+        <div class="card demo-row">
+          <button type="button" class="btn btn--primary" id="openModalBtn">Buka Modal Contoh</button>
+          <button type="button" class="btn btn--tonal" onclick="DasaUI.toast('Notifikasi Toast v3 berhasil ditampilkan!')">Tampilkan Toast</button>
+        </div>
+      </section>
+
+      <!-- A2UI v2 -->
+      <section id="a2ui-v2" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Komponen A2UI v2</h2>
+          <a href="./a2ui-v2-schema.json" class="btn btn--ghost btn--sm">Lihat JSON Schema</a>
+        </div>
+        <div class="grid-2">
+          <div class="card stack-md">
+            <div class="ai-progress">
+              <span class="ai-dot" aria-hidden="true"></span>
+              <span>Agen sedang memverifikasi token OKLCH...</span>
+            </div>
+            <div class="living-layout">
+              <strong>Ringkasan Living Layout</strong>
+              <p class="muted" style="font-size:13.5px;">Jawaban agen disertai sumber rujukan yang dapat diklik langsung oleh pengguna.</p>
+              <div class="citation-row">
+                <button type="button" class="citation-chip" onclick="DasaUI.toast('Sumber: tokens.css')">[1] tokens.css</button>
+                <button type="button" class="citation-chip" onclick="DasaUI.toast('Sumber: a2ui-v2-schema.json')">[2] a2ui-v2-schema.json</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="a2ui-confirm">
+            <div class="row-between">
+              <strong>Konfirmasi Aksi Agen (Human-in-the-Loop)</strong>
+              <span class="badge badge--warning">Perlu Persetujuan</span>
+            </div>
+            <div class="a2ui-params">
+              <div><div class="a2ui-param__k">Target</div><div class="a2ui-param__v">./static/dasa/v3</div></div>
+              <div><div class="a2ui-param__k">Versi</div><div class="a2ui-param__v">v3.0 Flagship</div></div>
+            </div>
+            <div class="ai-actions">
+              <button type="button" class="btn btn--primary btn--sm" onclick="DasaUI.toast('Aksi disetujui!')">Setujui</button>
+              <button type="button" class="btn btn--outline btn--sm" onclick="DasaUI.toast('Aksi dibatalkan')">Batal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cara Pakai -->
+      <section id="cara-pakai" class="sg-section">
+        <div class="sg-section__head">
+          <h2>Cara Pakai Cepat (Zero-Build)</h2>
+        </div>
+        <pre class="code-box"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable"&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="v3/styles.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button class="btn btn--primary"&gt;Mulai Sekarang&lt;/button&gt;
+  &lt;script src="v3/dasa-ui.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Contoh -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-box stack-md">
+      <div class="row-between">
+        <h3 id="demoModalTitle">Modal Dasa UI v3</h3>
+        <button type="button" class="btn btn--ghost btn--sm" id="closeModalBtn" aria-label="Tutup modal">✕</button>
+      </div>
+      <p class="muted" style="font-size:14px;">Overlay modal menggunakan <code class="mono">.modal-backdrop</code> dan <code class="mono">.modal-box</code> dengan animasi spring tanpa <code class="mono">alert()</code> bawaan browser.</p>
+      <div class="demo-row" style="justify-content:flex-end;">
+        <button type="button" class="btn btn--outline" id="cancelModalBtn">Tutup</button>
+        <button type="button" class="btn btn--primary" onclick="document.getElementById('demoModal').classList.remove('is-open'); DasaUI.toast('Modal dikonfirmasi!');">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = document.documentElement;
+      const paletteSelect = document.getElementById('paletteSelect');
+      const densityBtn = document.getElementById('densityToggle');
+      const densityInline = document.getElementById('btnToggleDensityInline');
+      const themeBtn = document.getElementById('themeToggle');
+      const statTheme = document.getElementById('statTheme');
+      const statPalette = document.getElementById('statPalette');
+      const statDensity = document.getElementById('statDensity');
+
+      function syncUI() {
+        const t = root.getAttribute('data-theme') || 'light';
+        const p = root.getAttribute('data-palette') || 'dasa';
+        const d = root.getAttribute('data-density') || 'comfortable';
+        if (statTheme) statTheme.textContent = t;
+        if (statPalette) statPalette.textContent = p;
+        if (statDensity) statDensity.textContent = d;
+        if (paletteSelect) paletteSelect.value = p;
+        document.querySelectorAll('[data-set-palette]').forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-set-palette') === p);
+        });
+      }
+
+      if (paletteSelect) {
+        paletteSelect.addEventListener('change', (e) => {
+          DasaUI.setPalette(e.target.value);
+          syncUI();
+        });
+      }
+
+      document.querySelectorAll('[data-set-palette]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          DasaUI.setPalette(btn.getAttribute('data-set-palette'));
+          syncUI();
+        });
+      });
+
+      function toggleDensity() {
+        const cur = root.getAttribute('data-density') || 'comfortable';
+        const next = cur === 'comfortable' ? 'compact' : 'comfortable';
+        DasaUI.setDensity(next);
+        syncUI();
+        DasaUI.toast('Kepadatan diubah ke ' + next);
+      }
+
+      if (densityBtn) densityBtn.addEventListener('click', toggleDensity);
+      if (densityInline) densityInline.addEventListener('click', toggleDensity);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          DasaUI.toggleTheme();
+          syncUI();
+        });
+      }
+
+      document.querySelectorAll('#choiceDemo [data-choice]').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('#choiceDemo [data-choice]').forEach((c) => c.classList.remove('is-selected'));
+          card.classList.add('is-selected');
+        });
+      });
+
+      document.querySelectorAll('#sgSubTabs .sub-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#sgSubTabs .sub-tab').forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+        });
+      });
+
+      const modal = document.getElementById('demoModal');
+      const openBtn = document.getElementById('openModalBtn');
+      const closeBtn = document.getElementById('closeModalBtn');
+      const cancelBtn = document.getElementById('cancelModalBtn');
+      if (openBtn && modal) openBtn.addEventListener('click', () => modal.classList.add('is-open'));
+      if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+      if (cancelBtn && modal) cancelBtn.addEventListener('click', () => modal.classList.remove('is-open'));
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('is-open');
+        });
+      }
+
+      syncUI();
+
+      // Highlight active TOC link while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.sg-toc a[href^="#"]'));
+      const sections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+      if (sections.length && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = '#' + entry.target.id;
+              tocLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+            });
+          },
+          { rootMargin: '-90px 0px -65% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => obs.observe(sec));
+      }
+    });
+  </script>
+</body>
+</html>

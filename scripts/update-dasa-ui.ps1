@@ -1,43 +1,64 @@
 <#
 .SYNOPSIS
-    Mengunduh dan memperbarui aset Dasa UI v2 ke folder static proyek Anda.
+    Mengunduh dan memperbarui aset Dasa UI (default: v3) ke folder static proyek Anda.
 .DESCRIPTION
-    Mengunduh berkas inti Dasa UI v2 (styles.css, tokens.css, components.css,
-    palettes.css, dasa-ui.js, icons.svg, favicon.svg) secara aman melalui file
-    sementara lalu menampilkan panduan pasca-update.
+    Mengunduh berkas inti Dasa UI v3 (styles.css, dasa-ui.js, a2ui-v2-schema.json,
+    css/tokens.css, css/a2ui.css, css/components.css) atau v2 secara aman melalui
+    file sementara lalu menampilkan panduan pasca-update.
+.PARAMETER Version
+    Versi Dasa UI yang diunduh: v3 atau v2 (default: v3).
 .PARAMETER Target
-    Direktori tujuan aset v2 di proyek Anda (default: ./static/dasa/v2).
+    Direktori tujuan aset di proyek Anda (default: ./static/dasa/<Version>).
 .PARAMETER BaseUrl
-    URL dasar sumber Dasa UI v2 (default: https://ui.dasa.my.id/v2).
+    URL dasar sumber Dasa UI (default: https://ui.dasa.my.id/<Version>).
 .PARAMETER DryRun
     Hanya tampilkan rencana unduhan tanpa menulis berkas ke disk.
 .EXAMPLE
-    .\scripts\update-dasa-ui.ps1 -Target .\static\dasa\v2
+    .\scripts\update-dasa-ui.ps1 -Target .\static\dasa\v3
 .EXAMPLE
-    .\scripts\update-dasa-ui.ps1 -Target .\app\static\ui\v2 -DryRun
+    .\scripts\update-dasa-ui.ps1 -Version v2 -Target .\static\dasa\v2 -DryRun
 #>
 [CmdletBinding()]
 param(
-    [string]$Target = "./static/dasa/v2",
-    [string]$BaseUrl = "https://ui.dasa.my.id/v2",
+    [ValidateSet("v3", "v2")]
+    [string]$Version = "v3",
+    [string]$Target = "",
+    [string]$BaseUrl = "",
     [switch]$DryRun
 )
 
 $ErrorActionPreference = "Stop"
 
-$Files = @(
-    "styles.css",
-    "tokens.css",
-    "components.css",
-    "palettes.css",
-    "dasa-ui.js",
-    "icons.svg",
-    "favicon.svg"
-)
+if ($Version -eq "v3") {
+    $Files = @(
+        "styles.css",
+        "dasa-ui.js",
+        "a2ui-v2-schema.json",
+        "css/tokens.css",
+        "css/a2ui.css",
+        "css/components.css"
+    )
+} else {
+    $Files = @(
+        "styles.css",
+        "tokens.css",
+        "components.css",
+        "palettes.css",
+        "dasa-ui.js",
+        "icons.svg",
+        "favicon.svg"
+    )
+}
 
+if ([string]::IsNullOrWhiteSpace($Target)) {
+    $Target = "./static/dasa/$Version"
+}
+if ([string]::IsNullOrWhiteSpace($BaseUrl)) {
+    $BaseUrl = "https://ui.dasa.my.id/$Version"
+}
 $BaseUrl = $BaseUrl.TrimEnd("/")
 
-Write-Host "=== Dasa UI v2 Updater (PowerShell) ===" -ForegroundColor Cyan
+Write-Host "=== Dasa UI $Version Updater (PowerShell) ===" -ForegroundColor Cyan
 Write-Host "Sumber : $BaseUrl"
 Write-Host "Tujuan : $Target"
 if ($DryRun) {
@@ -49,7 +70,7 @@ if (-not $DryRun) {
     New-Item -ItemType Directory -Path $Target -Force | Out-Null
 }
 
-$TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("dasa-ui-v2-" + [System.Guid]::NewGuid().ToString("N"))
+$TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("dasa-ui-$Version-" + [System.Guid]::NewGuid().ToString("N"))
 if (-not $DryRun) {
     New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
 }
@@ -65,6 +86,9 @@ try {
         }
 
         $TempFile = Join-Path $TempDir $File
+        New-Item -ItemType Directory -Path (Split-Path -Parent $TempFile) -Force | Out-Null
+        New-Item -ItemType Directory -Path (Split-Path -Parent $DestPath) -Force | Out-Null
+
         Write-Host "Mengunduh $File ... " -NoNewline
         Invoke-WebRequest -Uri $Url -OutFile $TempFile -UseBasicParsing
 
@@ -83,24 +107,27 @@ finally {
 }
 
 Write-Host ""
-Write-Host "=== Selesai! Langkah Pasca-Update di Proyek Anda ===" -ForegroundColor Cyan
-Write-Host @"
+Write-Host "=== Selesai! Langkah Pasca-Update Dasa UI $Version ===" -ForegroundColor Cyan
+if ($Version -eq "v3") {
+    Write-Host @"
+1. Cache-busting & Static Files:
+   - Jika memakai Django: jalankan 'uv run python manage.py collectstatic'
+   - Perbarui query versi di template, mis. styles.css?v=20261208
+
+2. Aktifkan Token v3 di tag <html>:
+   - <html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
+   - Pilihan data-palette: dasa | mint | sky | peach | lavender | sakura | aqua
+
+3. Verifikasi:
+   - Cek tampilan di desktop (>= 1024px) dan mobile (320px-375px) tanpa scroll horizontal.
+"@
+} else {
+    Write-Host @"
 1. Cache-busting & Static Files:
    - Jika memakai Django: jalankan 'uv run python manage.py collectstatic'
    - Perbarui query versi di template, mis. styles.css?v=20261206
 
-2. Bersihkan CSS Kustom Lama:
-   - Efek hover .card sudah dimatikan di components.css.
-   - Hapus override .card:hover / .section:hover di CSS aplikasi jika masih ada.
-
-3. Terapkan Pola UX Terbaru di Template HTML / Django-Cotton:
-   - Blok deskripsi 2x2  : <div class="desc-grid"><div class="desc-grid__item">
-                           <span class="desc-grid__label">...</span>
-                           <p class="desc-grid__value">...</p></div></div>
-   - Tab + jumlah item   : <div class="tabs-group"> + <span class="tabs__count">N</span>
-                           di dalam .tabs__link, berisi <div class="table-wrap"> per panel.
-   - Form sekunder 1 brs : <form class="form form--inline"> (sejajar 1 baris di desktop).
-
-4. Verifikasi:
+2. Verifikasi:
    - Cek tampilan di desktop (>= 1024px) dan mobile (320px-375px) tanpa scroll horizontal.
 "@
+}

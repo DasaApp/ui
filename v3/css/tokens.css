@@ -1,0 +1,169 @@
+/* ==========================================================================
+       DASA UI v3 — CORE DESIGN TOKENS (OKLCH Dynamic Color + M3 Expressive + 8dp)
+       ========================================================================== */
+    :root {
+      /* Brand Seed (Dasa Blue #086AD8, Dasa Orange #FF5F00, Navy Ink #00092C) */
+      --seed-hue: 256;
+      --seed-chroma: 0.19;
+      --accent-hue: 38;
+
+      /* Dynamic OKLCH Semantic Palette — Light */
+      --color-primary: oklch(54% var(--seed-chroma) var(--seed-hue));
+      --color-primary-hover: oklch(48% calc(var(--seed-chroma) + 0.02) var(--seed-hue));
+      --color-primary-container: oklch(94% 0.045 var(--seed-hue));
+      --color-on-primary: oklch(99% 0.005 var(--seed-hue));
+      --color-on-primary-container: oklch(26% 0.11 var(--seed-hue));
+
+      --color-secondary: oklch(64% 0.21 var(--accent-hue));
+      --color-secondary-hover: oklch(56% 0.20 var(--accent-hue));
+      --color-secondary-text: oklch(49% 0.17 var(--accent-hue));
+      --color-secondary-container: oklch(95% 0.05 var(--accent-hue));
+
+      --color-bg: oklch(98.5% 0.006 var(--seed-hue));
+      --color-surface: oklch(100% 0 0);
+      --color-surface-low: oklch(96.5% 0.012 var(--seed-hue));
+      --color-surface-high: oklch(93.5% 0.02 var(--seed-hue));
+      --color-border: oklch(88% 0.018 var(--seed-hue));
+      --color-border-strong: oklch(78% 0.028 var(--seed-hue));
+
+      --color-ink: oklch(18% 0.04 264);
+      --color-heading: oklch(25% 0.065 258);
+      --color-muted: oklch(48% 0.025 258);
+
+      --color-success: oklch(56% 0.16 152);
+      --color-success-bg: oklch(94% 0.045 152);
+      --color-warning: oklch(66% 0.17 75);
+      --color-warning-bg: oklch(95% 0.05 75);
+      --color-danger: oklch(55% 0.21 25);
+      --color-danger-bg: oklch(94% 0.045 25);
+
+      /* Typography (Variable Font First) */
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Adaptive 8dp Spacing System */
+      --density-factor: 1;
+      --sp-1: calc(4px * var(--density-factor));
+      --sp-2: calc(8px * var(--density-factor));
+      --sp-3: calc(12px * var(--density-factor));
+      --sp-4: calc(16px * var(--density-factor));
+      --sp-5: calc(24px * var(--density-factor));
+      --sp-6: calc(32px * var(--density-factor));
+      --sp-7: calc(48px * var(--density-factor));
+
+      /* M3 Expressive Shape Scale */
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-pill: 9999px;
+
+      /* M3 Expressive Spring Motion Physics (CSS linear() Approximation) */
+      --spring-fast: linear(0, 0.35 15%, 0.88 38%, 1.04 62%, 0.99 82%, 1);
+      --spring-expressive: linear(0, 0.28 12%, 0.85 32%, 1.08 55%, 0.98 76%, 1.01 90%, 1);
+      --dur-fast: 220ms;
+      --dur-med: 380ms;
+      --dur-slow: 520ms;
+
+      /* Subtle Calm Elevation */
+      --shadow-xs: 0 1px 2px oklch(20% 0.04 260 / 0.06);
+      --shadow-sm: 0 4px 14px oklch(20% 0.04 260 / 0.07), 0 1px 3px oklch(20% 0.04 260 / 0.05);
+      --shadow-md: 0 12px 32px oklch(20% 0.04 260 / 0.11), 0 2px 6px oklch(20% 0.04 260 / 0.06);
+      --shadow-float: 0 18px 44px oklch(20% 0.05 260 / 0.16);
+    }
+
+    /* Adaptive Density Modes */
+    html[data-density="compact"] {
+      --density-factor: 0.78;
+    }
+
+    /* Dynamic Multi-Palette (Seed Hue Shift — M3 Dynamic Color Style) */
+    html[data-palette="dasa"]     { --seed-hue: 256; --seed-chroma: 0.19; --accent-hue: 38; }
+    html[data-palette="mint"]     { --seed-hue: 162; --seed-chroma: 0.15; --accent-hue: 256; }
+    html[data-palette="sky"]      { --seed-hue: 225; --seed-chroma: 0.17; --accent-hue: 38; }
+    html[data-palette="peach"]    { --seed-hue: 32;  --seed-chroma: 0.18; --accent-hue: 256; }
+    html[data-palette="lavender"] { --seed-hue: 288; --seed-chroma: 0.17; --accent-hue: 162; }
+    html[data-palette="sakura"]   { --seed-hue: 350; --seed-chroma: 0.17; --accent-hue: 256; }
+    html[data-palette="aqua"]     { --seed-hue: 196; --seed-chroma: 0.16; --accent-hue: 38; }
+
+    /* Dark Mode (Derived from Dasa Deep Navy #05081C -> #1E3159 + Seed Hue) */
+    html[data-theme="dark"] {
+      --color-primary: oklch(72% calc(var(--seed-chroma) - 0.02) var(--seed-hue));
+      --color-primary-hover: oklch(78% calc(var(--seed-chroma) - 0.02) var(--seed-hue));
+      --color-primary-container: oklch(28% 0.08 var(--seed-hue));
+      --color-on-primary: oklch(14% 0.03 var(--seed-hue));
+      --color-on-primary-container: oklch(92% 0.04 var(--seed-hue));
+
+      --color-secondary: oklch(72% 0.18 var(--accent-hue));
+      --color-secondary-hover: oklch(78% 0.18 var(--accent-hue));
+      --color-secondary-text: oklch(76% 0.16 var(--accent-hue));
+      --color-secondary-container: oklch(28% 0.07 var(--accent-hue));
+
+      --color-bg: oklch(13% 0.03 262);
+      --color-surface: oklch(17.5% 0.038 260);
+      --color-surface-low: oklch(21% 0.042 260);
+      --color-surface-high: oklch(25% 0.05 260);
+      --color-border: oklch(30% 0.048 258);
+      --color-border-strong: oklch(40% 0.055 258);
+
+      --color-ink: oklch(93% 0.012 258);
+      --color-heading: oklch(98% 0.008 258);
+      --color-muted: oklch(72% 0.025 258);
+
+      --color-success: oklch(74% 0.15 152);
+      --color-success-bg: oklch(24% 0.06 152);
+      --color-warning: oklch(78% 0.15 75);
+      --color-warning-bg: oklch(26% 0.06 75);
+      --color-danger: oklch(72% 0.18 25);
+      --color-danger-bg: oklch(26% 0.07 25);
+
+      --shadow-sm: 0 4px 16px oklch(5% 0.02 260 / 0.45);
+      --shadow-md: 0 12px 32px oklch(4% 0.02 260 / 0.55);
+      --shadow-float: 0 18px 44px oklch(3% 0.02 260 / 0.65);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --color-primary: oklch(72% calc(var(--seed-chroma) - 0.02) var(--seed-hue));
+        --color-primary-hover: oklch(78% calc(var(--seed-chroma) - 0.02) var(--seed-hue));
+        --color-primary-container: oklch(28% 0.08 var(--seed-hue));
+        --color-on-primary: oklch(14% 0.03 var(--seed-hue));
+        --color-on-primary-container: oklch(92% 0.04 var(--seed-hue));
+
+        --color-secondary: oklch(72% 0.18 var(--accent-hue));
+        --color-secondary-hover: oklch(78% 0.18 var(--accent-hue));
+        --color-secondary-text: oklch(76% 0.16 var(--accent-hue));
+        --color-secondary-container: oklch(28% 0.07 var(--accent-hue));
+
+        --color-bg: oklch(13% 0.03 262);
+        --color-surface: oklch(17.5% 0.038 260);
+        --color-surface-low: oklch(21% 0.042 260);
+        --color-surface-high: oklch(25% 0.05 260);
+        --color-border: oklch(30% 0.048 258);
+        --color-border-strong: oklch(40% 0.055 258);
+
+        --color-ink: oklch(93% 0.012 258);
+        --color-heading: oklch(98% 0.008 258);
+        --color-muted: oklch(72% 0.025 258);
+
+        --color-success: oklch(74% 0.15 152);
+        --color-success-bg: oklch(24% 0.06 152);
+        --color-warning: oklch(78% 0.15 75);
+        --color-warning-bg: oklch(26% 0.06 75);
+        --color-danger: oklch(72% 0.18 25);
+        --color-danger-bg: oklch(26% 0.07 25);
+
+        --shadow-sm: 0 4px 16px oklch(5% 0.02 260 / 0.45);
+        --shadow-md: 0 12px 32px oklch(4% 0.02 260 / 0.55);
+        --shadow-float: 0 18px 44px oklch(3% 0.02 260 / 0.65);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }

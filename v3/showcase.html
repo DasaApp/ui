@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasa UI v3 — Full Application Showcase (M3 Expressive + A2UI v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- GLOBAL DASA UI v3 SHOWCASE NAVIGATION & LIVE TOKEN CONTROLS -->
+  <header class="showcase-bar">
+    <div class="showcase-bar__inner">
+      <a href="../index.html" class="brand-mark" id="brandHomeBtn" style="text-decoration:none;" title="Kembali ke Landing Page">
+        <span class="brand-mark__logo">D</span>
+        <span>Dasa UI</span>
+        <span class="version-pill">v3 Flagship</span>
+      </a>
+
+      <nav class="template-nav" aria-label="Template Showcase">
+        <button type="button" class="template-nav__btn" data-route="landing" aria-current="page">Landing</button>
+        <button type="button" class="template-nav__btn" data-route="auth">Auth</button>
+        <button type="button" class="template-nav__btn" data-route="dashboard">Dashboard</button>
+        <button type="button" class="template-nav__btn" data-route="chat">AI Chat (A2UI v2)</button>
+        <button type="button" class="template-nav__btn" data-route="form">Wizard Form</button>
+        <button type="button" class="template-nav__btn" data-route="extras">Templates Lain</button>
+      </nav>
+
+      <div class="theme-controls">
+        <select id="paletteSelect" class="select-chip" aria-label="Pilih Palet OKLCH">
+          <option value="dasa">Palet: Dasa</option>
+          <option value="mint">Palet: Mint</option>
+          <option value="sky">Palet: Sky</option>
+          <option value="peach">Palet: Peach</option>
+          <option value="lavender">Palet: Lavender</option>
+          <option value="sakura">Palet: Sakura</option>
+          <option value="aqua">Palet: Aqua</option>
+        </select>
+        <button type="button" class="icon-btn" id="densityToggle" title="Ubah kepadatan (8dp scale)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" title="Mode Terang / Gelap">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================================
+         VIEW 1: LANDING + ABOUT + TERMS + PRIVACY + CONTACT
+         ======================================================================== -->
+    <section id="view-landing" class="view-section is-active">
+      <div class="sub-tabs" id="landingSubTabs">
+        <button type="button" class="sub-tab is-active" data-landing-page="home">Beranda</button>
+        <button type="button" class="sub-tab" data-landing-page="about">About</button>
+        <button type="button" class="sub-tab" data-landing-page="terms">Terms of Service</button>
+        <button type="button" class="sub-tab" data-landing-page="privacy">Privacy Policy</button>
+        <button type="button" class="sub-tab" data-landing-page="contact">Contact</button>
+      </div>
+
+      <!-- Subpage: Home -->
+      <div id="landing-home" class="landing-subpage">
+        <div class="hero">
+          <div>
+            <span class="badge badge--primary">M3 Expressive · OKLCH · A2UI v2 · Zero-Build</span>
+            <h1 class="hero__title">Antarmuka Web 2027 yang <span>Ekspresif & Siap Agen AI</span></h1>
+            <p class="hero__desc">Dasa UI v3 menggabungkan fisika gerak <em>spring</em>, warna dinamis OKLCH, skala spasi adaptif 8dp, dan pola deklaratif A2UI v2—tetap murni Vanilla CSS &amp; JS tanpa <em>bundler</em>.</p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn--primary btn--lg" data-jump="chat">Coba Simulasi A2UI v2</button>
+              <button type="button" class="btn btn--cta btn--lg" data-jump="dashboard">Buka Dashboard</button>
+              <a href="./style-guide.html" class="btn btn--tonal btn--lg">Style Guide v3</a>
+              <a href="./update.html" class="btn btn--outline btn--lg">Panduan Update</a>
+            </div>
+          </div>
+          <!-- Theme-Aware Animated SVG Illustration -->
+          <div style="display:grid;place-items:center;">
+            <svg viewBox="0 0 360 260" width="100%" style="max-width:360px;height:auto;" aria-hidden="true">
+              <defs>
+                <linearGradient id="dasaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--color-primary)" />
+                  <stop offset="100%" stop-color="var(--color-secondary)" />
+                </linearGradient>
+              </defs>
+              <rect x="14" y="18" width="332" height="224" rx="26" fill="var(--color-surface-low)" stroke="var(--color-border)" stroke-width="2" />
+              <path d="M50 185 Q 130 95 205 140 T 315 72" fill="none" stroke="url(#dasaGrad)" stroke-width="3.5" class="svg-dash" />
+              <g class="svg-float">
+                <rect x="38" y="42" width="144" height="74" rx="18" fill="var(--color-surface)" stroke="var(--color-border)" stroke-width="1.5" />
+                <circle cx="62" cy="68" r="10" fill="var(--color-primary)" />
+                <rect x="82" y="60" width="76" height="8" rx="4" fill="var(--color-heading)" opacity="0.8" />
+                <rect x="82" y="76" width="54" height="6" rx="3" fill="var(--color-muted)" opacity="0.5" />
+                <rect x="52" y="94" width="112" height="10" rx="5" fill="var(--color-primary-container)" />
+              </g>
+              <g class="svg-float" style="animation-delay: -1.6s;">
+                <rect x="172" y="132" width="154" height="84" rx="20" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="1.8" />
+                <rect x="188" y="150" width="64" height="14" rx="7" fill="var(--color-secondary-container)" />
+                <rect x="188" y="172" width="118" height="8" rx="4" fill="var(--color-heading)" opacity="0.75" />
+                <rect x="188" y="188" width="48" height="16" rx="8" fill="var(--color-primary)" />
+                <rect x="242" y="188" width="56" height="16" rx="8" fill="var(--color-surface-high)" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card bento-span-7">
+            <span class="badge badge--primary">Engine CSS 2027</span>
+            <h3 style="margin:12px 0 8px;font-size:20px;">1 Seed Hue → 7 Palet Dinamis + Dark Mode Navy</h3>
+            <p class="muted">Ubah dropdown palet atau tombol gelap/terang di bilah atas untuk melihat seluruh token OKLCH, kontras teks, dan elevasi berubah seketika tanpa menulis ulang satu pun file CSS.</p>
+          </div>
+          <div class="card card--accent bento-span-5">
+            <span class="badge badge--warning">M3 Expressive</span>
+            <h3 style="margin:12px 0 8px;font-size:20px;">Spring Motion &amp; Shape Morph</h3>
+            <p class="muted">Tekan tombol apa saja di halaman ini: sudut <em>pill</em> berubah halus ke <em>rounded-square</em> memakai kurva fisika <code>linear()</code>.</p>
+          </div>
+          <div class="card bento-span-4">
+            <span class="badge badge--success">A2UI v2</span>
+            <h3 style="margin:12px 0 8px;">Human-in-the-Loop</h3>
+            <p class="muted">Kartu konfirmasi aksi agen dengan parameter eksplisit, kontrol Refine/Undo/Retry, dan Living Layouts.</p>
+          </div>
+          <div class="card bento-span-8">
+            <div class="row-between">
+              <div>
+                <span class="badge badge--neutral">Template Lengkap</span>
+                <h3 style="margin:10px 0 6px;">Siap Dipakai di Django, HTMX, atau HTML Statis</h3>
+                <p class="muted">Semua pola kompleks—dari autentikasi OTP, tabel aksi massal, wizard 4 langkah, hingga Kanban—dirancang agar mudah dipecah jadi partial HTML.</p>
+              </div>
+              <button type="button" class="btn btn--tonal" data-jump="extras">Jelajahi Template Lain</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subpage: About -->
+      <div id="landing-about" class="landing-subpage" style="display:none;">
+        <div class="card stack-md">
+          <span class="badge badge--primary" style="width:fit-content;">Tentang Dasa UI</span>
+          <h2 style="font-size:28px;">Dibangun untuk Kecepatan Tim Kecil, Dirancang dengan Standar Global</h2>
+          <p class="muted" style="max-width:740px;">Dasa UI lahir dari kebutuhan nyata membangun aplikasi web produksi yang cepat, konsisten, dan tahan lama tanpa terjebak kompleksitas <em>toolchain</em> JavaScript yang cepat usang. Pada versi 3, Dasa UI mengadopsi prinsip Material 3 Expressive dan protokol agen A2UI v2 secara penuh.</p>
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="card card--tonal">
+              <h3 style="font-size:26px;color:var(--color-primary);">0 ms</h3>
+              <p style="font-weight:600;margin:4px 0;">Waktu Build</p>
+              <p class="muted" style="font-size:13.5px;">Langsung tautkan <code>v3/styles.css</code> dan <code>v3/dasa-ui.js</code> di HTML atau template server-side.</p>
+            </div>
+            <div class="card card--tonal">
+              <h3 style="font-size:26px;color:var(--color-secondary);">5:1+</h3>
+              <p style="font-weight:600;margin:4px 0;">Rasio Kontras Terjaga</p>
+              <p class="muted" style="font-size:13.5px;">Setiap pasangan warna OKLCH di 7 palet dan dark mode dirancang mudah dibaca.</p>
+            </div>
+            <div class="card card--tonal">
+              <h3 style="font-size:26px;color:var(--color-success);">40+</h3>
+              <p style="font-weight:600;margin:4px 0;">Komponen UI &amp; A2UI</p>
+              <p class="muted" style="font-size:13.5px;">Mencakup komponen inti BEM hingga pola antarmuka agen AI generasi 2027.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subpage: Terms -->
+      <div id="landing-terms" class="landing-subpage" style="display:none;">
+        <div class="card legal-prose">
+          <div class="row-between">
+            <h2>Terms of Service</h2>
+            <span class="badge badge--neutral">Pembaruan: Desember 2026</span>
+          </div>
+          <p>Halaman ini adalah contoh template dokumen legal Dasa UI v3 dengan keterbacaan optimal (lebar baris terkontrol, kontras tenang, dan hierarki tipografi yang jelas).</p>
+          <h3>1. Lisensi &amp; Penggunaan</h3>
+          <p>Pengguna berhak menggunakan komponen Dasa UI v3 untuk proyek pribadi maupun komersial sesuai lisensi repositori <code>DasaApp/ui</code>, dengan tetap menyertakan atribusi lisensi pada salinan pustaka inti.</p>
+          <h3>2. Batasan Tanggung Jawab Agen AI</h3>
+          <p>Antarmuka A2UI v2 menyediakan pola konfirmasi manusia (*Human-in-the-Loop*) untuk aksi sensitif. Pengembang aplikasi bertanggung jawab penuh memvalidasi otorisasi sisi server sebelum mengeksekusi perintah yang bersifat *irreversible*.</p>
+          <h3>3. Perubahan Ketentuan</h3>
+          <p>Pembaruan minor pada spesifikasi token CSS akan menjaga kompatibilitas mundur dalam satu siklus versi mayor.</p>
+        </div>
+      </div>
+
+      <!-- Subpage: Privacy -->
+      <div id="landing-privacy" class="landing-subpage" style="display:none;">
+        <div class="card legal-prose">
+          <div class="row-between">
+            <h2>Privacy Policy</h2>
+            <span class="badge badge--success">Zero-Tracking UI</span>
+          </div>
+          <p>Dasa UI v3 bekerja sepenuhnya di sisi klien tanpa telemetri, pelacak pihak ketiga, atau pengiriman data ke server eksternal.</p>
+          <h3>Data yang Disimpan Lokal</h3>
+          <ul>
+            <li>Preferensi tema (<code>light</code> / <code>dark</code>) dan palet warna pilihan pengguna.</li>
+            <li>Pengaturan kepadatan tampilan (<code>comfortable</code> / <code>compact</code>) untuk aksesibilitas.</li>
+          </ul>
+          <h3>Transparansi Antarmuka AI</h3>
+          <p>Komponen chat A2UI v2 mewajibkan label sumber (*citation chips*) dan opsi *fallback* manual agar pengguna selalu mengetahui data mana yang diproses oleh model AI.</p>
+        </div>
+      </div>
+
+      <!-- Subpage: Contact -->
+      <div id="landing-contact" class="landing-subpage" style="display:none;">
+        <div class="grid-2">
+          <div class="card stack-md">
+            <span class="badge badge--primary" style="width:fit-content;">Hubungi Tim</span>
+            <h2>Ada Pertanyaan soal Migrasi v3?</h2>
+            <p class="muted">Kirim pesan melalui formulir di samping. Contoh ini mendemonstrasikan validasi langsung, *toast notification*, dan status pengiriman tanpa me-reload halaman.</p>
+            <div class="card card--tonal stack-sm">
+              <div><strong>Repositori:</strong> <span class="mono">github.com/DasaApp/ui</span></div>
+              <div><strong>Dokumentasi:</strong> <span class="mono">ui.dasa.my.id</span></div>
+              <div><strong>Waktu Respons:</strong> 1×24 jam hari kerja (WIB)</div>
+            </div>
+          </div>
+          <form class="card stack-md" id="contactForm" novalidate>
+            <div class="field" id="cfNameWrap">
+              <label class="field__label" for="cfName">Nama Lengkap</label>
+              <input class="input" id="cfName" type="text" placeholder="Contoh: Raka Pratama" required />
+              <span class="field__error">Nama wajib diisi minimal 3 karakter.</span>
+            </div>
+            <div class="field" id="cfEmailWrap">
+              <label class="field__label" for="cfEmail">Email Kerja</label>
+              <input class="input" id="cfEmail" type="email" placeholder="raka@perusahaan.id" required />
+              <span class="field__error">Masukkan alamat email yang valid.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="cfTopic">Topik</label>
+              <select class="select" id="cfTopic">
+                <option value="migrasi">Migrasi Dasa UI v2 ke v3</option>
+                <option value="a2ui">Integrasi Protokol A2UI v2</option>
+                <option value="custom">Permintaan Komponen Baru</option>
+              </select>
+            </div>
+            <div class="field" id="cfMsgWrap">
+              <label class="field__label" for="cfMsg">Pesan</label>
+              <textarea class="textarea" id="cfMsg" rows="3" placeholder="Ceritakan kebutuhan atau kendala proyek Anda..." required></textarea>
+              <span class="field__error">Pesan tidak boleh kosong.</span>
+            </div>
+            <button type="submit" class="btn btn--primary">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>© 2026 Dasa UI v3 Showcase · Kiblat M3 Expressive &amp; A2UI v2</span>
+        <div class="footer-links">
+          <button type="button" data-footer-landing="about">About</button>
+          <button type="button" data-footer-landing="terms">Terms</button>
+          <button type="button" data-footer-landing="privacy">Privacy</button>
+          <button type="button" data-footer-landing="contact">Contact</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 2: AUTH SUITE (Login, Register, Forgot Password, OTP Verify)
+         ======================================================================== -->
+    <section id="view-auth" class="view-section">
+      <div class="sub-tabs" id="authSubTabs">
+        <button type="button" class="sub-tab is-active" data-auth-mode="login">Login</button>
+        <button type="button" class="sub-tab" data-auth-mode="register">Register</button>
+        <button type="button" class="sub-tab" data-auth-mode="forgot">Forgot Password</button>
+        <button type="button" class="sub-tab" data-auth-mode="otp">Verifikasi OTP (2FA)</button>
+      </div>
+
+      <div class="auth-shell">
+        <div class="auth-showcase">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.14);color:#fff;">Dasa Auth Pattern v3</span>
+            <h2 style="margin-top:16px;">Keamanan Tanpa Gesekan, Siap Passkey &amp; 2FA</h2>
+            <p style="margin-top:10px;">Pola autentikasi Dasa UI v3 mengutamakan kejelasan status validasi, indikator kekuatan sandi langsung, dan dukungan input OTP 6 digit dengan perpindahan fokus otomatis.</p>
+          </div>
+          <div class="stack-sm">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#e2e8f0;">
+              <span style="color:#38bdf8;">●</span> Validasi real-time tanpa popup browser
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#e2e8f0;">
+              <span style="color:#fb923c;">●</span> Mendukung alur Passkey / Sign in with Google
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:#e2e8f0;">
+              <span style="color:#4ade80;">●</span> Aksesibilitas keyboard &amp; <code>:focus-visible</code> penuh
+            </div>
+          </div>
+        </div>
+
+        <!-- Auth Card Container -->
+        <div class="card">
+          <!-- Login -->
+          <form id="auth-login" class="auth-panel stack-md">
+            <div>
+              <h2>Masuk ke Workspace</h2>
+              <p class="muted" style="margin-top:4px;">Gunakan email terdaftar atau Passkey perangkat Anda.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="loginEmail">Email</label>
+              <input class="input" id="loginEmail" type="email" value="admin@dasa.my.id" required />
+            </div>
+            <div class="field">
+              <div class="row-between">
+                <label class="field__label" for="loginPass">Kata Sandi</label>
+                <button type="button" class="btn btn--ghost btn--sm" data-switch-auth="forgot">Lupa sandi?</button>
+              </div>
+              <input class="input" id="loginPass" type="password" value="DasaV3!2027" required />
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rememberMe" checked />
+              <span class="switch__track"><span class="switch__thumb"></span></span>
+              <span style="font-size:13.5px;">Ingat sesi di perangkat ini (30 hari)</span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--lg">Masuk Sekarang</button>
+            <div class="grid-2">
+              <button type="button" class="btn btn--outline" id="googleSignBtn">Google SSO</button>
+              <button type="button" class="btn btn--tonal" id="passkeyBtn">Passkey Biometrik</button>
+            </div>
+            <p class="muted" style="font-size:13px;text-align:center;">
+              Belum punya akun? <button type="button" class="btn btn--ghost btn--sm" data-switch-auth="register">Daftar di sini</button>
+            </p>
+          </form>
+
+          <!-- Register -->
+          <form id="auth-register" class="auth-panel stack-md" style="display:none;">
+            <div>
+              <h2>Buat Akun Baru</h2>
+              <p class="muted" style="margin-top:4px;">Coba ketik kata sandi untuk melihat meteran kekuatan langsung.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="regName">Nama Lengkap</label>
+              <input class="input" id="regName" type="text" placeholder="Nadia Kusuma" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="regEmail">Email</label>
+              <input class="input" id="regEmail" type="email" placeholder="nadia@dasa.my.id" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="regPass">Kata Sandi</label>
+              <input class="input" id="regPass" type="password" placeholder="Min. 8 karakter + simbol" required />
+              <div class="strength-bar"><div class="strength-bar__fill" id="passStrengthFill"></div></div>
+              <span class="field__hint" id="passStrengthLabel">Kekuatan sandi: belum diisi</span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Daftar &amp; Kirim OTP</button>
+          </form>
+
+          <!-- Forgot Password -->
+          <form id="auth-forgot" class="auth-panel stack-md" style="display:none;">
+            <div>
+              <h2>Reset Kata Sandi</h2>
+              <p class="muted" style="margin-top:4px;">Kami akan mengirim tautan reset dan kode OTP 6 digit ke email Anda.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="forgotEmail">Email Terdaftar</label>
+              <input class="input" id="forgotEmail" type="email" placeholder="admin@dasa.my.id" required />
+            </div>
+            <button type="submit" class="btn btn--cta btn--lg">Kirim Kode Pemulihan</button>
+            <button type="button" class="btn btn--ghost" data-switch-auth="login">Kembali ke Login</button>
+          </form>
+
+          <!-- OTP Verify -->
+          <form id="auth-otp" class="auth-panel stack-md" style="display:none;">
+            <div>
+              <h2>Verifikasi 6 Digit OTP</h2>
+              <p class="muted" style="margin-top:4px;">Masukkan kode yang dikirim ke <strong>admin@dasa.my.id</strong> (ketik angka apa saja untuk simulasi).</p>
+            </div>
+            <div class="otp-row" id="otpRow">
+              <input class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 1" />
+              <input class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 2" />
+              <input class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 3" />
+              <input class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 4" />
+              <input class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 5" />
+              <input class="otp-input" maxlength="1" inputmode="numeric" aria-label="Digit 6" />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Verifikasi &amp; Lanjutkan</button>
+            <div class="row-between">
+              <span class="muted" style="font-size:13px;">Tidak menerima kode?</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="resendOtpBtn">Kirim ulang kode</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 3: DASHBOARD (KPIs, Chart.js, Split Button, Sortable Table, Bulk Bar)
+         ======================================================================== -->
+    <section id="view-dashboard" class="view-section">
+      <div class="dash-header">
+        <div>
+          <span class="badge badge--success">● Semua Layanan Normal</span>
+          <h2 style="font-size:26px;margin-top:6px;">Dasa Operations &amp; AI Telemetry</h2>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <div class="template-nav" style="border-radius:14px;">
+            <button type="button" class="template-nav__btn" data-range="7d" aria-current="page">7 Hari</button>
+            <button type="button" class="template-nav__btn" data-range="30d">30 Hari</button>
+            <button type="button" class="template-nav__btn" data-range="90d">90 Hari</button>
+          </div>
+          <!-- M3 Expressive Split Button -->
+          <div class="split-btn">
+            <button type="button" class="btn btn--primary split-btn__main" id="dashPrimaryDeploy">+ Deploy Layanan</button>
+            <button type="button" class="btn btn--primary split-btn__toggle" id="dashSplitToggle" aria-label="Menu aksi tambahan">▾</button>
+            <div class="split-btn__menu" id="dashSplitMenu">
+              <button type="button" class="menu-item" data-split-action="Ekspor Laporan CSV">Ekspor Laporan CSV</button>
+              <button type="button" class="menu-item" data-split-action="Sinkronkan Node Ollama">Sinkronkan Node Ollama</button>
+              <button type="button" class="menu-item" data-split-action="Jalankan Audit Aksesibilitas">Audit Aksesibilitas v3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="grid-4" style="margin-bottom:var(--sp-5);">
+        <div class="card kpi-card">
+          <div class="row-between"><span class="muted" style="font-size:13px;font-weight:600;">Total Request API</span><span class="badge badge--success">+14.2%</span></div>
+          <div class="kpi-card__value" id="kpiRequests">1.48M</div>
+          <span class="muted" style="font-size:12.5px;">Puncak 420 req/detik</span>
+        </div>
+        <div class="card kpi-card">
+          <div class="row-between"><span class="muted" style="font-size:13px;font-weight:600;">Latensi P95</span><span class="badge badge--primary">-18 ms</span></div>
+          <div class="kpi-card__value" id="kpiLatency">142 ms</div>
+          <span class="muted" style="font-size:12.5px;">Target SLA &lt; 200 ms</span>
+        </div>
+        <div class="card kpi-card">
+          <div class="row-between"><span class="muted" style="font-size:13px;font-weight:600;">Aksi Agen Disetujui</span><span class="badge badge--success">98.4%</span></div>
+          <div class="kpi-card__value" id="kpiAgent">312</div>
+          <span class="muted" style="font-size:12.5px;">Via A2UI Confirmation Card</span>
+        </div>
+        <div class="card kpi-card">
+          <div class="row-between"><span class="muted" style="font-size:13px;font-weight:600;">Estimasi Biaya Token</span><span class="badge badge--warning">72% kuota</span></div>
+          <div class="kpi-card__value" id="kpiCost">Rp 4,2 jt</div>
+          <span class="muted" style="font-size:12.5px;">Hemat 41% via local model</span>
+        </div>
+      </div>
+
+      <!-- Chart + Activity -->
+      <div class="bento-grid">
+        <div class="card bento-span-8">
+          <div class="row-between" style="margin-bottom:14px;">
+            <div>
+              <h3>Trafik Request &amp; Latensi</h3>
+              <p class="muted" style="font-size:13px;">Klik tombol 7 Hari / 30 Hari / 90 Hari di atas untuk memperbarui grafik.</p>
+            </div>
+            <span class="badge badge--primary">Live Chart.js</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="dashChart"></canvas>
+          </div>
+        </div>
+        <div class="card bento-span-4 stack-sm">
+          <h3>Status Cluster Node</h3>
+          <div class="card card--tonal" style="padding:12px;">
+            <div class="row-between"><strong>jkt-edge-01</strong><span class="badge badge--success">Online</span></div>
+            <p class="muted" style="font-size:12.5px;margin-top:4px;">CPU 34% · RAM 6.2/16 GB</p>
+          </div>
+          <div class="card card--tonal" style="padding:12px;">
+            <div class="row-between"><strong>ollama-rtx-local</strong><span class="badge badge--primary">Active</span></div>
+            <p class="muted" style="font-size:12.5px;margin-top:4px;">VRAM 6.4/8 GB · Qwen2.5-7B</p>
+          </div>
+          <div class="card card--tonal" style="padding:12px;">
+            <div class="row-between"><strong>litellm-gateway</strong><span class="badge badge--warning">High Load</span></div>
+            <p class="muted" style="font-size:12.5px;margin-top:4px;">Queue 14 · Fallback Ready</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Data Table -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:14px;">
+          <div>
+            <h3>Daftar Deployment &amp; Layanan</h3>
+            <p class="muted" style="font-size:13px;">Centang baris untuk memunculkan <strong>M3 Expressive Floating Toolbar</strong> di bawah layar.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="input" id="tableSearch" type="search" placeholder="Cari layanan..." style="width:200px;" />
+            <select class="select" id="tableStatusFilter" style="width:150px;">
+              <option value="all">Semua Status</option>
+              <option value="Running">Running</option>
+              <option value="Degraded">Degraded</option>
+              <option value="Paused">Paused</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="dasa-table">
+            <thead>
+              <tr>
+                <th style="width:36px;"><input type="checkbox" id="selectAllRows" aria-label="Pilih semua" /></th>
+                <th data-sort="name">Layanan ↕</th>
+                <th data-sort="env">Region ↕</th>
+                <th data-sort="status">Status ↕</th>
+                <th data-sort="latency">Latensi ↕</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Floating Bulk Action Toolbar -->
+      <div class="floating-toolbar" id="bulkToolbar">
+        <span id="bulkCount" style="font-weight:700;font-size:13.5px;">0 dipilih</span>
+        <button type="button" class="btn btn--tonal btn--sm" id="bulkRestartBtn">Restart</button>
+        <button type="button" class="btn btn--danger btn--sm" id="bulkPauseBtn">Jeda</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="bulkClearBtn" style="color:inherit;">Batal</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 4: AI CHAT — SIMULASI A2UI v2 & POLA GEMINI 2027
+         ======================================================================== -->
+    <section id="view-chat" class="view-section">
+      <div class="chat-layout">
+        <aside class="chat-sidebar">
+          <button type="button" class="btn btn--primary" id="newChatBtn">+ Percakapan Baru</button>
+          <div class="card card--tonal stack-sm" style="padding:14px;">
+            <span class="field__label">Skenario A2UI v2 (Klik untuk Uji)</span>
+            <button type="button" class="chat-prompt-chip" data-scenario="deploy">
+              <strong style="font-size:13.5px;display:block;">1. Confirmation Card (Deploy)</strong>
+              <span class="muted" style="font-size:12px;">Aksi irreversible dengan persetujuan parameter eksplisit.</span>
+            </button>
+            <button type="button" class="chat-prompt-chip" data-scenario="compare">
+              <strong style="font-size:13.5px;display:block;">2. Living Layout (Analisis LLM)</strong>
+              <span class="muted" style="font-size:12px;">Layout editorial dinamis + Citation Chips + Refine/Undo.</span>
+            </button>
+            <button type="button" class="chat-prompt-chip" data-scenario="form">
+              <strong style="font-size:13.5px;display:block;">3. Declarative A2UI Form</strong>
+              <span class="muted" style="font-size:12px;">Agen merender form interaktif langsung di dalam chat.</span>
+            </button>
+            <button type="button" class="chat-prompt-chip" data-scenario="anomaly">
+              <strong style="font-size:13.5px;display:block;">4. Alert &amp; Diagnosa Anomali</strong>
+              <span class="muted" style="font-size:12px;">Metrik anomali + tindakan cepat yang bisa dibatalkan.</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="card chat-main">
+          <div class="row-between" style="padding:14px 20px;border-bottom:1px solid var(--color-border);">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="brand-mark__logo" style="width:28px;height:28px;font-size:13px;">AI</span>
+              <div>
+                <strong style="font-size:14.5px;">Dasa Agent · A2UI v2 Runtime</strong>
+                <div class="muted" style="font-size:12px;">Mendukung Progress State, Confirmation Card, Living Layouts &amp; Refine Bar</div>
+              </div>
+            </div>
+            <span class="badge badge--primary">A2UI v2.0</span>
+          </div>
+
+          <div class="chat-stream" id="chatStream"></div>
+
+          <form class="chat-composer" id="chatForm">
+            <input class="input" id="chatInput" type="text" placeholder="Ketik perintah atau klik skenario A2UI di sebelah kiri..." autocomplete="off" />
+            <button type="submit" class="btn btn--primary">Kirim</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 5: COMPLEX MULTI-STEP WIZARD FORM
+         ======================================================================== -->
+    <section id="view-form" class="view-section">
+      <div style="max-width:880px;margin:0 auto;">
+        <div style="margin-bottom:var(--sp-4);">
+          <span class="badge badge--primary">Wizard 4 Langkah · Live State</span>
+          <h2 style="font-size:26px;margin-top:6px;">Onboarding Workspace &amp; Konfigurasi Infrastruktur</h2>
+        </div>
+
+        <div class="stepper" id="wizardStepper">
+          <button type="button" class="step-pill is-active" data-step="1">
+            <span class="step-pill__num">1</span>
+            <span><strong style="display:block;font-size:13px;">Identitas</strong><small class="muted">Nama &amp; domain</small></span>
+          </button>
+          <button type="button" class="step-pill" data-step="2">
+            <span class="step-pill__num">2</span>
+            <span><strong style="display:block;font-size:13px;">Arsitektur</strong><small class="muted">Tier &amp; kuota</small></span>
+          </button>
+          <button type="button" class="step-pill" data-step="3">
+            <span class="step-pill__num">3</span>
+            <span><strong style="display:block;font-size:13px;">Tim &amp; Peran</strong><small class="muted">Undang anggota</small></span>
+          </button>
+          <button type="button" class="step-pill" data-step="4">
+            <span class="step-pill__num">4</span>
+            <span><strong style="display:block;font-size:13px;">Konfirmasi</strong><small class="muted">Tinjau &amp; terapkan</small></span>
+          </button>
+        </div>
+
+        <div class="card">
+          <!-- Step 1 -->
+          <div class="wizard-pane stack-md" id="wiz-step-1">
+            <h3>Langkah 1: Identitas Proyek</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field__label" for="wProjName">Nama Proyek</label>
+                <input class="input" id="wProjName" value="Nakhoda AI Hub" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="wDomain">Subdomain Produksi</label>
+                <input class="input mono" id="wDomain" value="hub.dasa.my.id" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="wRegion">Region Server Utama</label>
+              <select class="select" id="wRegion">
+                <option value="Jakarta (ap-southeast-3)">Jakarta (ap-southeast-3)</option>
+                <option value="Singapura (ap-southeast-1)">Singapura (ap-southeast-1)</option>
+                <option value="VPS Self-Hosted (Docker)">VPS Self-Hosted (Docker)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wizard-pane stack-md" id="wiz-step-2" style="display:none;">
+            <h3>Langkah 2: Pilih Profil Arsitektur &amp; Kuota</h3>
+            <div class="grid-3" id="archChoices">
+              <button type="button" class="choice-card is-selected" data-arch="Starter Edge">
+                <strong>Starter Edge</strong>
+                <p class="muted" style="font-size:12.5px;margin-top:4px;">2 vCPU · 4 GB RAM · Cocok untuk staging &amp; MVP.</p>
+              </button>
+              <button type="button" class="choice-card" data-arch="Production HA">
+                <strong>Production HA</strong>
+                <p class="muted" style="font-size:12.5px;margin-top:4px;">8 vCPU · 16 GB RAM · Auto-failover + Redis Stack.</p>
+              </button>
+              <button type="button" class="choice-card" data-arch="AI Inference GPU">
+                <strong>AI Inference GPU</strong>
+                <p class="muted" style="font-size:12.5px;margin-top:4px;">Dedicated VRAM · Ollama + LiteLLM Gateway.</p>
+              </button>
+            </div>
+            <div class="field">
+              <div class="row-between">
+                <label class="field__label" for="wQuota">Batas Permintaan Harian (Rate Limit)</label>
+                <strong class="mono" id="wQuotaVal">50.000 req/hari</strong>
+              </div>
+              <input type="range" id="wQuota" min="10000" max="250000" step="10000" value="50000" />
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="wAutoBackup" checked />
+              <span class="switch__track"><span class="switch__thumb"></span></span>
+              <span>Aktifkan snapshot PostgreSQL otomatis tiap 6 jam</span>
+            </label>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wizard-pane stack-md" id="wiz-step-3" style="display:none;">
+            <div class="row-between">
+              <h3>Langkah 3: Anggota Tim &amp; Hak Akses</h3>
+              <button type="button" class="btn btn--tonal btn--sm" id="addMemberBtn">+ Tambah Anggota</button>
+            </div>
+            <div id="memberList" class="stack-sm"></div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wizard-pane stack-md" id="wiz-step-4" style="display:none;">
+            <h3>Langkah 4: Tinjauan Akhir Konfigurasi</h3>
+            <div class="a2ui-params" id="wizardSummary"></div>
+            <label class="switch">
+              <input type="checkbox" id="wAgree" />
+              <span class="switch__track"><span class="switch__thumb"></span></span>
+              <span>Saya sudah memeriksa seluruh parameter dan siap memproses provisioning.</span>
+            </label>
+          </div>
+
+          <div class="row-between" style="margin-top:24px;padding-top:16px;border-top:1px solid var(--color-border);">
+            <button type="button" class="btn btn--outline" id="wizPrevBtn" disabled>← Sebelumnya</button>
+            <button type="button" class="btn btn--primary" id="wizNextBtn">Lanjut →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 6: TEMPLATES LAIN (Pricing, Settings, Kanban, 404/Empty States)
+         ======================================================================== -->
+    <section id="view-extras" class="view-section">
+      <div class="sub-tabs" id="extraSubTabs">
+        <button type="button" class="sub-tab is-active" data-extra-page="pricing">Pricing &amp; Billing</button>
+        <button type="button" class="sub-tab" data-extra-page="settings">Account Settings</button>
+        <button type="button" class="sub-tab" data-extra-page="kanban">Kanban Board</button>
+        <button type="button" class="sub-tab" data-extra-page="states">404 &amp; Empty States</button>
+      </div>
+
+      <!-- Extra 1: Pricing -->
+      <div id="extra-pricing" class="extra-subpage stack-md">
+        <div class="row-between">
+          <div>
+            <h2>Paket Transparan untuk Setiap Skala</h2>
+            <p class="muted">Ubah sakelar untuk membandingkan tagihan bulanan vs tahunan (hemat 20%).</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="billingYearly" />
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+            <strong>Tagihan Tahunan (-20%)</strong>
+          </label>
+        </div>
+        <div class="grid-3">
+          <div class="card stack-md">
+            <div><span class="badge badge--neutral">Community</span><h3 style="margin-top:10px;font-size:28px;">Gratis</h3></div>
+            <p class="muted">Untuk proyek pribadi &amp; open-source berbasis Dasa UI v3.</p>
+            <button type="button" class="btn btn--outline" data-plan="Community">Pilih Community</button>
+          </div>
+          <div class="card card--accent stack-md">
+            <div><span class="badge badge--primary">Paling Populer</span><h3 style="margin-top:10px;font-size:28px;" id="proPrice">Rp 290 rb<small class="muted" style="font-size:14px;">/bln</small></h3></div>
+            <p class="muted">Semua template produksi, A2UI v2 kit, dan dukungan prioritas.</p>
+            <button type="button" class="btn btn--primary" data-plan="Pro">Mulai Paket Pro</button>
+          </div>
+          <div class="card stack-md">
+            <div><span class="badge badge--warning">Enterprise</span><h3 style="margin-top:10px;font-size:28px;" id="entPrice">Rp 1,2 jt<small class="muted" style="font-size:14px;">/bln</small></h3></div>
+            <p class="muted">Custom token brand, audit WCAG AAA, dan SLA tim khusus.</p>
+            <button type="button" class="btn btn--cta" data-plan="Enterprise">Hubungi Sales</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra 2: Settings -->
+      <div id="extra-settings" class="extra-subpage stack-md" style="display:none;max-width:780px;">
+        <div class="card stack-md">
+          <h3>API Key &amp; Keamanan Akun</h3>
+          <div class="row-between card card--tonal" style="padding:12px 16px;">
+            <div>
+              <div style="font-size:12px;" class="muted">Production Secret Key</div>
+              <code class="mono" id="apiKeyVal">dasa_live_9f8a2c71e4b09d12</code>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn--outline btn--sm" id="copyKeyBtn">Salin</button>
+              <button type="button" class="btn btn--tonal btn--sm" id="regenKeyBtn">Putar Kunci</button>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="set2fa" checked />
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+            <span>Wajibkan verifikasi 2FA untuk setiap aksi deploy produksi</span>
+          </label>
+          <div style="padding-top:12px;border-top:1px solid var(--color-border);" class="row-between">
+            <div>
+              <strong style="color:var(--color-danger);">Zona Berbahaya</strong>
+              <p class="muted" style="font-size:13px;">Hapus cache token dan reset konfigurasi workspace.</p>
+            </div>
+            <button type="button" class="btn btn--danger btn--sm" id="dangerResetBtn">Reset Workspace</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra 3: Kanban -->
+      <div id="extra-kanban" class="extra-subpage stack-md" style="display:none;">
+        <div class="row-between">
+          <h3>Sprint Board Migrasi Dasa UI v3</h3>
+          <div style="display:flex;gap:8px;">
+            <input class="input" id="newTaskInput" placeholder="Tambah tugas baru..." style="width:220px;" />
+            <button type="button" class="btn btn--primary btn--sm" id="addTaskBtn">+ Tambah</button>
+          </div>
+        </div>
+        <div class="kanban-grid" id="kanbanBoard"></div>
+      </div>
+
+      <!-- Extra 4: 404 & Empty States -->
+      <div id="extra-states" class="extra-subpage grid-2" style="display:none;">
+        <div class="card stack-md" style="text-align:center;align-items:center;">
+          <svg viewBox="0 0 180 120" width="160" height="106" aria-hidden="true">
+            <rect x="20" y="18" width="140" height="84" rx="18" fill="var(--color-surface-low)" stroke="var(--color-border)" stroke-width="2" />
+            <text x="90" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="38" fill="var(--color-primary)">404</text>
+          </svg>
+          <h3>Halaman Tidak Ditemukan</h3>
+          <p class="muted" style="max-width:300px;">Tautan yang Anda buka mungkin telah dipindahkan atau sudah tidak tersedia di versi v3.</p>
+          <button type="button" class="btn btn--primary" data-jump="landing">Kembali ke Beranda</button>
+        </div>
+        <div class="card stack-md" style="text-align:center;align-items:center;">
+          <div style="width:64px;height:64px;border-radius:20px;background:var(--color-primary-container);color:var(--color-primary);display:grid;place-items:center;font-size:26px;font-weight:800;">∅</div>
+          <h3>Belum Ada Log Tersimpan</h3>
+          <p class="muted" style="max-width:300px;">Filter Anda saat ini tidak cocok dengan catatan apa pun. Atur ulang filter atau buat entri baru.</p>
+          <button type="button" class="btn btn--tonal" id="emptyResetBtn">Muat Data Contoh</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- REUSABLE IN-PAGE MODAL -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box stack-md">
+      <div class="row-between">
+        <h3 id="modalTitle">Konfirmasi</h3>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Tutup">✕</button>
+      </div>
+      <p id="modalBody" class="muted"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn--outline" id="modalCancelBtn">Batal</button>
+        <button type="button" class="btn btn--primary" id="modalConfirmBtn">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- Toast & Modal Helpers ---------------- */
+      function showToast(msg) {
+        const stack = document.getElementById('toastStack');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 250ms'; }, 2800);
+        setTimeout(() => el.remove(), 3100);
+      }
+
+      let modalOnConfirm = null;
+      const modalBackdrop = document.getElementById('appModal');
+      function openModal(title, body, confirmText, onConfirm) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').textContent = body;
+        document.getElementById('modalConfirmBtn').textContent = confirmText || 'Konfirmasi';
+        modalOnConfirm = onConfirm || null;
+        modalBackdrop.classList.add('is-open');
+      }
+      function closeModal() { modalBackdrop.classList.remove('is-open'); modalOnConfirm = null; }
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (modalOnConfirm) modalOnConfirm();
+        closeModal();
+      });
+
+      /* ---------------- Theme, Palette, Density ---------------- */
+      const root = document.documentElement;
+      const paletteSelect = document.getElementById('paletteSelect');
+      const themeToggle = document.getElementById('themeToggle');
+      const densityToggle = document.getElementById('densityToggle');
+
+      paletteSelect.addEventListener('change', (e) => {
+        root.setAttribute('data-palette', e.target.value);
+        showToast('Palet OKLCH diubah ke: ' + e.target.value.toUpperCase());
+        updateChartTheme();
+      });
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        showToast(next === 'dark' ? 'Mode Gelap (Navy) aktif' : 'Mode Terang aktif');
+        updateChartTheme();
+      });
+
+      densityToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-density') === 'compact' ? 'comfortable' : 'compact';
+        root.setAttribute('data-density', next);
+        showToast('Skala spasi 8dp: ' + next);
+      });
+
+      /* ---------------- Top-Level Router ---------------- */
+      const navBtns = document.querySelectorAll('.template-nav__btn[data-route]');
+      const sections = document.querySelectorAll('.view-section');
+
+      function navigateTo(route) {
+        sections.forEach(s => s.classList.toggle('is-active', s.id === 'view-' + route));
+        navBtns.forEach(b => {
+          if (b.dataset.route === route) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+        if (route === 'dashboard') initOrResizeChart();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navBtns.forEach(b => b.addEventListener('click', () => {
+        navigateTo(b.dataset.route);
+        if (b.dataset.route === 'landing') setLandingSubpage('home');
+      }));
+      document.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.jump));
+      });
+
+      /* ---------------- 1. Landing Subpages & Contact Form ---------------- */
+      function setLandingSubpage(name) {
+        document.querySelectorAll('.landing-subpage').forEach(p => {
+          p.style.display = p.id === 'landing-' + name ? 'block' : 'none';
+        });
+        document.querySelectorAll('#landingSubTabs .sub-tab').forEach(t => {
+          t.classList.toggle('is-active', t.dataset.landingPage === name);
+        });
+      }
+      document.querySelectorAll('#landingSubTabs .sub-tab').forEach(t => {
+        t.addEventListener('click', () => setLandingSubpage(t.dataset.landingPage));
+      });
+      document.querySelectorAll('[data-footer-landing]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLandingSubpage(btn.dataset.footerLanding);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cfName').value.trim();
+        const email = document.getElementById('cfEmail').value.trim();
+        const msg = document.getElementById('cfMsg').value.trim();
+        const okName = name.length >= 3;
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const okMsg = msg.length > 0;
+        document.getElementById('cfNameWrap').classList.toggle('is-invalid', !okName);
+        document.getElementById('cfEmailWrap').classList.toggle('is-invalid', !okEmail);
+        document.getElementById('cfMsgWrap').classList.toggle('is-invalid', !okMsg);
+        if (okName && okEmail && okMsg) {
+          e.target.reset();
+          showToast('Pesan terkirim! Tim Dasa UI akan menghubungi Anda.');
+        }
+      });
+
+      /* ---------------- 2. Auth Suite ---------------- */
+      function setAuthMode(mode) {
+        document.querySelectorAll('.auth-panel').forEach(p => {
+          p.style.display = p.id === 'auth-' + mode ? 'flex' : 'none';
+        });
+        document.querySelectorAll('#authSubTabs .sub-tab').forEach(t => {
+          t.classList.toggle('is-active', t.dataset.authMode === mode);
+        });
+      }
+      document.querySelectorAll('#authSubTabs .sub-tab').forEach(t => {
+        t.addEventListener('click', () => setAuthMode(t.dataset.authMode));
+      });
+      document.querySelectorAll('[data-switch-auth]').forEach(b => {
+        b.addEventListener('click', () => setAuthMode(b.dataset.switchAuth));
+      });
+
+      document.getElementById('auth-login').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Login berhasil! Mengalihkan ke Dashboard...');
+        setTimeout(() => navigateTo('dashboard'), 450);
+      });
+      document.getElementById('googleSignBtn').addEventListener('click', () => showToast('Simulasi Google SSO berhasil.'));
+      document.getElementById('passkeyBtn').addEventListener('click', () => showToast('Passkey terverifikasi secara biometrik.'));
+
+      document.getElementById('regPass').addEventListener('input', (e) => {
+        const v = e.target.value;
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v)) score++;
+        if (/[0-9]/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        const fill = document.getElementById('passStrengthFill');
+        const label = document.getElementById('passStrengthLabel');
+        const map = [
+          { w: '0%', c: 'transparent', t: 'Kekuatan sandi: belum diisi' },
+          { w: '25%', c: 'var(--color-danger)', t: 'Lemah — tambahkan huruf besar & angka' },
+          { w: '55%', c: 'var(--color-warning)', t: 'Sedang — tambahkan simbol agar lebih kuat' },
+          { w: '80%', c: 'var(--color-primary)', t: 'Baik — hampir optimal' },
+          { w: '100%', c: 'var(--color-success)', t: 'Sangat Kuat — memenuhi standar 2027' }
+        ];
+        fill.style.width = map[score].w;
+        fill.style.background = map[score].c;
+        label.textContent = map[score].t;
+      });
+      document.getElementById('auth-register').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Akun dibuat! Silakan masukkan 6 digit OTP.');
+        setAuthMode('otp');
+      });
+      document.getElementById('auth-forgot').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Kode pemulihan dikirim ke email Anda.');
+        setAuthMode('otp');
+      });
+
+      const otpInputs = Array.from(document.querySelectorAll('#otpRow .otp-input'));
+      otpInputs.forEach((inp, idx) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
+          if (inp.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+        });
+      });
+      document.getElementById('auth-otp').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = otpInputs.map(i => i.value).join('');
+        if (code.length < 6) { showToast('Lengkapi semua 6 digit OTP.'); return; }
+        showToast('OTP ' + code + ' terverifikasi! Selamat datang.');
+        navigateTo('dashboard');
+      });
+      document.getElementById('resendOtpBtn').addEventListener('click', () => showToast('Kode OTP baru telah dikirim.'));
+
+      /* ---------------- 3. Dashboard: Chart.js + Split Button + Sortable Table ---------------- */
+      const rangeDatasets = {
+        '7d':  { labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'], req: [180, 210, 195, 245, 290, 220, 260], lat: [152, 148, 155, 140, 136, 144, 142], kpi: ['1.48M', '142 ms', '312', 'Rp 4,2 jt'] },
+        '30d': { labels: ['M1', 'M2', 'M3', 'M4'], req: [1120, 1380, 1540, 1690], lat: [165, 154, 146, 139], kpi: ['5.73M', '139 ms', '1.240', 'Rp 15,8 jt'] },
+        '90d': { labels: ['Okt', 'Nov', 'Des'], req: [4200, 5150, 6120], lat: [178, 152, 138], kpi: ['15.4M', '138 ms', '3.890', 'Rp 44,1 jt'] }
+      };
+      let dashChart = null;
+      let currentRange = '7d';
+
+      function getCssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+      function initOrResizeChart() {
+        const ctx = document.getElementById('dashChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        const d = rangeDatasets[currentRange];
+        const primary = getCssVar('--color-primary') || '#086AD8';
+        const secondary = getCssVar('--color-secondary') || '#FF5F00';
+        const muted = getCssVar('--color-muted') || '#64748b';
+        if (dashChart) {
+          dashChart.data.labels = d.labels;
+          dashChart.data.datasets[0].data = d.req;
+          dashChart.data.datasets[1].data = d.lat;
+          dashChart.data.datasets[0].borderColor = primary;
+          dashChart.data.datasets[0].backgroundColor = primary;
+          dashChart.data.datasets[1].borderColor = secondary;
+          dashChart.options.scales.x.ticks.color = muted;
+          dashChart.options.scales.y.ticks.color = muted;
+          dashChart.update();
+          return;
+        }
+        dashChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: d.labels,
+            datasets: [
+              { label: 'Request (rb)', data: d.req, borderColor: primary, backgroundColor: primary, tension: 0.35, borderWidth: 3, pointRadius: 4 },
+              { label: 'Latensi P95 (ms)', data: d.lat, borderColor: secondary, backgroundColor: secondary, tension: 0.35, borderWidth: 2.5, borderDash: [5, 5], pointRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { color: muted, usePointStyle: true } } },
+            scales: {
+              x: { ticks: { color: muted }, grid: { display: false } },
+              y: { ticks: { color: muted }, grid: { color: 'rgba(148,163,184,0.16)' } }
+            }
+          }
+        });
+      }
+      function updateChartTheme() { if (dashChart) initOrResizeChart(); }
+
+      document.querySelectorAll('[data-range]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentRange = btn.dataset.range;
+          document.querySelectorAll('[data-range]').forEach(b => b.removeAttribute('aria-current'));
+          btn.setAttribute('aria-current', 'page');
+          const k = rangeDatasets[currentRange].kpi;
+          document.getElementById('kpiRequests').textContent = k[0];
+          document.getElementById('kpiLatency').textContent = k[1];
+          document.getElementById('kpiAgent').textContent = k[2];
+          document.getElementById('kpiCost').textContent = k[3];
+          initOrResizeChart();
+        });
+      });
+
+      // Split button
+      const splitMenu = document.getElementById('dashSplitMenu');
+      document.getElementById('dashSplitToggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        splitMenu.classList.toggle('is-open');
+      });
+      document.addEventListener('click', () => splitMenu.classList.remove('is-open'));
+      document.getElementById('dashPrimaryDeploy').addEventListener('click', () => {
+        openModal('Deploy Layanan Baru', 'Anda akan membuat deployment baru di cluster jkt-edge-01 dengan rolling update tanpa downtime.', 'Mulai Deploy', () => {
+          showToast('Deployment baru sedang diproses!');
+        });
+      });
+      document.querySelectorAll('[data-split-action]').forEach(item => {
+        item.addEventListener('click', () => showToast('Menjalankan: ' + item.dataset.splitAction));
+      });
+
+      // Services Data Table + Bulk Selection
+      let services = [
+        { id: 'svc-1', name: 'dasa-api-gateway', env: 'Jakarta', status: 'Running', latency: 84 },
+        { id: 'svc-2', name: 'litellm-router', env: 'Jakarta', status: 'Running', latency: 142 },
+        { id: 'svc-3', name: 'ollama-worker-gpu', env: 'Local RTX', status: 'Degraded', latency: 318 },
+        { id: 'svc-4', name: 'nakhoda-orchestrator', env: 'Singapura', status: 'Running', latency: 112 },
+        { id: 'svc-5', name: 'noted-mcp-indexer', env: 'Jakarta', status: 'Paused', latency: 0 }
+      ];
+      let selectedRows = new Set();
+      let sortState = { key: 'name', asc: true };
+
+      function renderTable() {
+        const q = document.getElementById('tableSearch').value.toLowerCase();
+        const st = document.getElementById('tableStatusFilter').value;
+        let rows = services.filter(s =>
+          (st === 'all' || s.status === st) &&
+          (s.name.toLowerCase().includes(q) || s.env.toLowerCase().includes(q))
+        );
+        rows.sort((a, b) => {
+          const av = a[sortState.key], bv = b[sortState.key];
+          if (av < bv) return sortState.asc ? -1 : 1;
+          if (av > bv) return sortState.asc ? 1 : -1;
+          return 0;
+        });
+        const tbody = document.getElementById('servicesTableBody');
+        tbody.innerHTML = rows.map(r => {
+          const badgeClass = r.status === 'Running' ? 'badge--success' : (r.status === 'Degraded' ? 'badge--warning' : 'badge--neutral');
+          return `<tr>
+            <td><input type="checkbox" class="row-check" data-id="${r.id}" ${selectedRows.has(r.id) ? 'checked' : ''} /></td>
+            <td><strong class="mono">${r.name}</strong></td>
+            <td>${r.env}</td>
+            <td><span class="badge ${badgeClass}">${r.status}</span></td>
+            <td class="mono">${r.latency ? r.latency + ' ms' : '—'}</td>
+            <td><button type="button" class="btn btn--ghost btn--sm row-toggle" data-id="${r.id}">${r.status === 'Paused' ? 'Jalankan' : 'Jeda'}</button></td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('.row-check').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) selectedRows.add(cb.dataset.id);
+            else selectedRows.delete(cb.dataset.id);
+            updateBulkBar();
+          });
+        });
+        tbody.querySelectorAll('.row-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = services.find(s => s.id === btn.dataset.id);
+            if (!item) return;
+            item.status = item.status === 'Paused' ? 'Running' : 'Paused';
+            item.latency = item.status === 'Paused' ? 0 : 96;
+            renderTable();
+            showToast(item.name + ' sekarang: ' + item.status);
+          });
+        });
+        updateBulkBar();
+      }
+      function updateBulkBar() {
+        const bar = document.getElementById('bulkToolbar');
+        document.getElementById('bulkCount').textContent = selectedRows.size + ' layanan dipilih';
+        bar.classList.toggle('is-visible', selectedRows.size > 0);
+      }
+      document.getElementById('tableSearch').addEventListener('input', renderTable);
+      document.getElementById('tableStatusFilter').addEventListener('change', renderTable);
+      document.getElementById('selectAllRows').addEventListener('change', (e) => {
+        if (e.target.checked) services.forEach(s => selectedRows.add(s.id));
+        else selectedRows.clear();
+        renderTable();
+      });
+      document.querySelectorAll('.dasa-table th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.dataset.sort;
+          sortState.asc = sortState.key === k ? !sortState.asc : true;
+          sortState.key = k;
+          renderTable();
+        });
+      });
+      document.getElementById('bulkRestartBtn').addEventListener('click', () => {
+        services.forEach(s => { if (selectedRows.has(s.id)) { s.status = 'Running'; s.latency = 92; } });
+        showToast(selectedRows.size + ' layanan berhasil di-restart.');
+        selectedRows.clear();
+        document.getElementById('selectAllRows').checked = false;
+        renderTable();
+      });
+      document.getElementById('bulkPauseBtn').addEventListener('click', () => {
+        services.forEach(s => { if (selectedRows.has(s.id)) { s.status = 'Paused'; s.latency = 0; } });
+        showToast(selectedRows.size + ' layanan dijeda.');
+        selectedRows.clear();
+        document.getElementById('selectAllRows').checked = false;
+        renderTable();
+      });
+      document.getElementById('bulkClearBtn').addEventListener('click', () => {
+        selectedRows.clear();
+        document.getElementById('selectAllRows').checked = false;
+        renderTable();
+      });
+      renderTable();
+
+      /* ---------------- 4. AI Chat — A2UI v2 Simulation ---------------- */
+      const chatStream = document.getElementById('chatStream');
+
+      function appendUserMsg(text) {
+        const d = document.createElement('div');
+        d.className = 'msg-user';
+        d.textContent = text;
+        chatStream.appendChild(d);
+        chatStream.scrollTop = chatStream.scrollHeight;
+      }
+
+      function attachAiActionHandlers(container, originalPrompt) {
+        container.querySelectorAll('[data-ai-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.aiAct;
+            if (act === 'refine') showToast('Mode Refine: memperingkas hasil A2UI...');
+            else if (act === 'undo') { container.remove(); showToast('Blok respons AI dibatalkan (Undo).'); }
+            else if (act === 'retry') { container.remove(); runScenario('custom', originalPrompt); }
+            else if (act === 'manual') showToast('Beralih ke editor manual (Non-AI Fallback).');
+          });
+        });
+        container.querySelectorAll('.citation-chip').forEach(chip => {
+          chip.addEventListener('click', () => showToast('Sumber terverifikasi: ' + chip.textContent));
+        });
+      }
+
+      function runScenario(type, customText) {
+        const prompts = {
+          deploy: 'Deploy rilis Dasa UI v3.2 ke cluster produksi Jakarta.',
+          compare: 'Bandingkan performa model lokal Ollama vs API cloud bulan ini dalam Living Layout.',
+          form: 'Buatkan form A2UI pendaftaran vendor baru langsung di chat.',
+          anomaly: 'Periksa anomali lonjakan latensi pada node hari ini.',
+          custom: customText
+        };
+        const userText = prompts[type] || customText;
+        appendUserMsg(userText);
+
+        // Step 1: Specific Progress Text (2027 AI State Standard)
+        const wrap = document.createElement('div');
+        wrap.className = 'msg-ai';
+        const progress = document.createElement('div');
+        progress.className = 'ai-progress';
+        const stepLabels = {
+          deploy: 'Memeriksa checksum artifact & rencana rollback...',
+          compare: 'Mengumpulkan telemetri 30 hari & menyusun Living Layout...',
+          form: 'Merakit skema deklaratif A2UI v2 (ChoicePicker + Slider)...',
+          anomaly: 'Memindai log P95 dan membandingkan baseline mingguan...',
+          custom: 'Menganalisis konteks permintaan & menyiapkan komponen A2UI...'
+        };
+        progress.innerHTML = `<span class="ai-dot"></span><span>${stepLabels[type] || stepLabels.custom}</span>`;
+        wrap.appendChild(progress);
+        chatStream.appendChild(wrap);
+        chatStream.scrollTop = chatStream.scrollHeight;
+
+        setTimeout(() => {
+          progress.remove();
+          if (type === 'deploy') {
+            wrap.innerHTML = `
+              <div class="a2ui-confirm">
+                <div class="row-between">
+                  <strong>Konfirmasi Aksi Produksi (Irreversible)</strong>
+                  <span class="badge badge--warning">Perlu Persetujuan</span>
+                </div>
+                <p class="muted" style="font-size:13.5px;">Agen siap menjalankan rilis produksi. Periksa parameter berikut sebelum mengeksekusi:</p>
+                <div class="a2ui-params">
+                  <div><div class="a2ui-param__k">Target Cluster</div><div class="a2ui-param__v">prod-jkt-01</div></div>
+                  <div><div class="a2ui-param__k">Versi Rilis</div><div class="a2ui-param__v">v3.2.0-rc1</div></div>
+                  <div><div class="a2ui-param__k">Strategi</div><div class="a2ui-param__v">Zero-Downtime</div></div>
+                  <div><div class="a2ui-param__k">Auto-Rollback</div><div class="a2ui-param__v">Aktif (&gt;2% error)</div></div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;" class="confirm-actions">
+                  <button type="button" class="btn btn--cta btn--sm" data-confirm-deploy="yes">Eksekusi Deploy</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-confirm-deploy="no">Batalkan</button>
+                </div>
+              </div>`;
+            wrap.querySelector('[data-confirm-deploy="yes"]').addEventListener('click', () => {
+              wrap.querySelector('.confirm-actions').innerHTML = '<span class="badge badge--success">✓ Deploy v3.2.0-rc1 selesai dalam 12 detik (0 error)</span>';
+              showToast('Deploy produksi berhasil dieksekusi!');
+            });
+            wrap.querySelector('[data-confirm-deploy="no"]').addEventListener('click', () => {
+              wrap.querySelector('.confirm-actions').innerHTML = '<span class="badge badge--neutral">Aksi dibatalkan oleh pengguna</span>';
+              showToast('Deploy dibatalkan.');
+            });
+          } else if (type === 'compare') {
+            wrap.innerHTML = `
+              <div class="living-layout">
+                <span class="badge badge--primary" style="width:fit-content;">Living Layout · Ringkasan Eksekutif</span>
+                <h3>Routing Hybrid Memangkas Biaya 41% Tanpa Mengorbankan Latensi</h3>
+                <p>Menjalankan tugas klasifikasi &amp; ringkasan ringan di <strong>Ollama (RTX 3050)</strong> dan merutekan penalaran berat ke model frontier via LiteLLM menghasilkan keseimbangan biaya terbaik.</p>
+                <div class="grid-2">
+                  <div class="card card--tonal" style="padding:14px;">
+                    <strong>Local Ollama (Qwen2.5-7B)</strong>
+                    <div style="font-size:22px;font-weight:800;margin:4px 0;color:var(--color-success);">88 ms · Rp 0/token</div>
+                    <p class="muted" style="font-size:12.5px;">Optimal untuk 68% trafik rutin &amp; privasi penuh.</p>
+                  </div>
+                  <div class="card card--tonal" style="padding:14px;">
+                    <strong>Cloud Frontier API</strong>
+                    <div style="font-size:22px;font-weight:800;margin:4px 0;color:var(--color-primary);">410 ms · Akurasi 96%</div>
+                    <p class="muted" style="font-size:12.5px;">Dipakai untuk sintesis dokumen panjang &amp; coding kompleks.</p>
+                  </div>
+                </div>
+                <div class="citation-row">
+                  <button type="button" class="citation-chip">Sumber: Telemetri LiteLLM Des 2026</button>
+                  <button type="button" class="citation-chip">Sumber: Benchmark Internal v3</button>
+                </div>
+              </div>
+              <div class="ai-actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-ai-act="refine">Refine</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-ai-act="retry">Retry</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-ai-act="undo">Undo</button>
+                <button type="button" class="btn btn--outline btn--sm" data-ai-act="manual">Edit Manual</button>
+              </div>`;
+          } else if (type === 'form') {
+            wrap.innerHTML = `
+              <div class="card card--tonal stack-sm">
+                <div class="row-between"><strong>A2UI Declarative Form: Pendaftaran Vendor</strong><span class="badge badge--primary">Interaktif</span></div>
+                <div class="grid-2">
+                  <div class="field"><label class="field__label">Nama Vendor</label><input class="input a2-vname" placeholder="PT Nusantara Cloud" /></div>
+                  <div class="field"><label class="field__label">Kategori</label><select class="select a2-vcat"><option>Infrastruktur</option><option>Keamanan</option><option>AI Model</option></select></div>
+                </div>
+                <div class="field">
+                  <div class="row-between"><label class="field__label">Estimasi Anggaran Bulanan</label><strong class="mono a2-vbud-lbl">Rp 15 jt</strong></div>
+                  <input type="range" class="a2-vbud" min="5" max="100" value="15" />
+                </div>
+                <button type="button" class="btn btn--primary btn--sm a2-vsubmit" style="width:fit-content;">Simpan Vendor via A2UI</button>
+              </div>`;
+            const range = wrap.querySelector('.a2-vbud');
+            const lbl = wrap.querySelector('.a2-vbud-lbl');
+            range.addEventListener('input', () => { lbl.textContent = 'Rp ' + range.value + ' jt'; });
+            wrap.querySelector('.a2-vsubmit').addEventListener('click', () => {
+              const vname = wrap.querySelector('.a2-vname').value.trim() || 'Vendor Baru';
+              showToast('Vendor "' + vname + '" tersimpan (Rp ' + range.value + ' jt/bln).');
+            });
+          } else if (type === 'anomaly') {
+            wrap.innerHTML = `
+              <div class="card card--tonal stack-sm" style="border-left:4px solid var(--color-warning);">
+                <div class="row-between"><strong>Anomali Terdeteksi pada ollama-worker-gpu</strong><span class="badge badge--warning">P95: 318 ms</span></div>
+                <p class="muted" style="font-size:13.5px;">Antrean inferensi meningkat 2.4× pukul 17:45 WIB karena VRAM menyentuh 92%. Rekomendasi: alihkan 30% trafik sementara ke gateway fallback.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn--primary btn--sm a2-mitigate">Terapkan Fallback 30%</button>
+                  <button type="button" class="btn btn--outline btn--sm" data-ai-act="undo">Abaikan</button>
+                </div>
+              </div>`;
+            wrap.querySelector('.a2-mitigate').addEventListener('click', (ev) => {
+              ev.target.textContent = '✓ Fallback Aktif';
+              ev.target.disabled = true;
+              showToast('Trafik 30% dialihkan ke fallback gateway.');
+            });
+          } else {
+            wrap.innerHTML = `
+              <div class="living-layout">
+                <p>Permintaan <strong>"${userText}"</strong> telah diproses dengan pola <strong>A2UI v2</strong>. Anda dapat menyempurnakan hasil ini, membatalkannya, atau beralih ke penyuntingan manual.</p>
+                <div class="citation-row">
+                  <button type="button" class="citation-chip">Konteks: Dasa UI v3 Spec</button>
+                </div>
+              </div>
+              <div class="ai-actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-ai-act="refine">Refine</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-ai-act="retry">Retry</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-ai-act="undo">Undo</button>
+                <button type="button" class="btn btn--outline btn--sm" data-ai-act="manual">Tulis Manual</button>
+              </div>`;
+          }
+          attachAiActionHandlers(wrap, userText);
+          chatStream.scrollTop = chatStream.scrollHeight;
+        }, 700);
+      }
+
+      function initChatWelcome() {
+        chatStream.innerHTML = `
+          <div class="msg-ai">
+            <div class="living-layout">
+              <span class="badge badge--primary" style="width:fit-content;">Selamat Datang di Simulasi A2UI v2</span>
+              <h3>Pilih skenario di panel kiri atau ketik pesan di bawah.</h3>
+              <p class="muted">Simulasi ini memperlihatkan bagaimana Dasa UI v3 menangani status progres spesifik, kartu konfirmasi aksi agen (*Confirmation Card*), tata letak editorial (*Living Layouts*), dan form deklaratif di dalam alur percakapan.</p>
+            </div>
+          </div>`;
+      }
+      initChatWelcome();
+
+      document.querySelectorAll('.chat-prompt-chip').forEach(btn => {
+        btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
+      });
+      document.getElementById('newChatBtn').addEventListener('click', () => {
+        initChatWelcome();
+        showToast('Percakapan baru dimulai.');
+      });
+      document.getElementById('chatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chatInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = '';
+        runScenario('custom', val);
+      });
+
+      /* ---------------- 5. Multi-Step Wizard Form ---------------- */
+      let wizStep = 1;
+      let selectedArch = 'Starter Edge';
+      let members = [
+        { email: 'aris@dasa.my.id', role: 'Admin' },
+        { email: 'sinta@dasa.my.id', role: 'Developer' }
+      ];
+
+      function renderMembers() {
+        const list = document.getElementById('memberList');
+        list.innerHTML = members.map((m, idx) => `
+          <div class="row-between card card--tonal" style="padding:10px 12px;">
+            <input class="input" data-m-email="${idx}" value="${m.email}" style="flex:1;min-width:180px;" />
+            <select class="select" data-m-role="${idx}" style="width:140px;">
+              <option ${m.role === 'Admin' ? 'selected' : ''}>Admin</option>
+              <option ${m.role === 'Developer' ? 'selected' : ''}>Developer</option>
+              <option ${m.role === 'Viewer' ? 'selected' : ''}>Viewer</option>
+            </select>
+            <button type="button" class="btn btn--ghost btn--sm" data-m-del="${idx}">Hapus</button>
+          </div>`).join('');
+        list.querySelectorAll('[data-m-email]').forEach(i => i.addEventListener('input', () => { members[i.dataset.mEmail].email = i.value; }));
+        list.querySelectorAll('[data-m-role]').forEach(s => s.addEventListener('change', () => { members[s.dataset.mRole].role = s.value; }));
+        list.querySelectorAll('[data-m-del]').forEach(b => b.addEventListener('click', () => {
+          members.splice(Number(b.dataset.mDel), 1);
+          renderMembers();
+        }));
+      }
+      renderMembers();
+
+      document.getElementById('addMemberBtn').addEventListener('click', () => {
+        members.push({ email: 'anggota' + (members.length + 1) + '@dasa.my.id', role: 'Developer' });
+        renderMembers();
+      });
+
+      document.querySelectorAll('#archChoices .choice-card').forEach(card => {
+        card.addEventListener('click', () => {
+          selectedArch = card.dataset.arch;
+          document.querySelectorAll('#archChoices .choice-card').forEach(c => c.classList.toggle('is-selected', c === card));
+        });
+      });
+
+      document.getElementById('wQuota').addEventListener('input', (e) => {
+        document.getElementById('wQuotaVal').textContent = Number(e.target.value).toLocaleString('id-ID') + ' req/hari';
+      });
+
+      function updateWizardUI() {
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById('wiz-step-' + i).style.display = i === wizStep ? 'flex' : 'none';
+        }
+        document.querySelectorAll('#wizardStepper .step-pill').forEach(p => {
+          const s = Number(p.dataset.step);
+          p.classList.toggle('is-active', s === wizStep);
+          p.classList.toggle('is-done', s < wizStep);
+        });
+        document.getElementById('wizPrevBtn').disabled = wizStep === 1;
+        document.getElementById('wizNextBtn').textContent = wizStep === 4 ? 'Terapkan Konfigurasi' : 'Lanjut →';
+        if (wizStep === 4) {
+          const sum = document.getElementById('wizardSummary');
+          sum.innerHTML = `
+            <div><div class="a2ui-param__k">Proyek</div><div class="a2ui-param__v">${document.getElementById('wProjName').value}</div></div>
+            <div><div class="a2ui-param__k">Domain</div><div class="a2ui-param__v">${document.getElementById('wDomain').value}</div></div>
+            <div><div class="a2ui-param__k">Region</div><div class="a2ui-param__v">${document.getElementById('wRegion').value}</div></div>
+            <div><div class="a2ui-param__k">Arsitektur</div><div class="a2ui-param__v">${selectedArch}</div></div>
+            <div><div class="a2ui-param__k">Rate Limit</div><div class="a2ui-param__v">${document.getElementById('wQuotaVal').textContent}</div></div>
+            <div><div class="a2ui-param__k">Anggota Tim</div><div class="a2ui-param__v">${members.length} orang</div></div>`;
+        }
+      }
+      document.querySelectorAll('#wizardStepper .step-pill').forEach(p => {
+        p.addEventListener('click', () => { wizStep = Number(p.dataset.step); updateWizardUI(); });
+      });
+      document.getElementById('wizPrevBtn').addEventListener('click', () => { if (wizStep > 1) { wizStep--; updateWizardUI(); } });
+      document.getElementById('wizNextBtn').addEventListener('click', () => {
+        if (wizStep < 4) { wizStep++; updateWizardUI(); return; }
+        if (!document.getElementById('wAgree').checked) {
+          showToast('Centang persetujuan konfirmasi terlebih dahulu.');
+          return;
+        }
+        openModal('Provisioning Berhasil', 'Workspace ' + document.getElementById('wProjName').value + ' dengan profil ' + selectedArch + ' telah dijadwalkan untuk aktif.', 'Buka Dashboard', () => navigateTo('dashboard'));
+      });
+
+      /* ---------------- 6. Extras (Pricing, Settings, Kanban, States) ---------------- */
+      document.querySelectorAll('#extraSubTabs .sub-tab').forEach(t => {
+        t.addEventListener('click', () => {
+          const target = t.dataset.extraPage;
+          document.querySelectorAll('.extra-subpage').forEach(p => {
+            p.style.display = p.id === 'extra-' + target ? (target === 'states' ? 'grid' : 'flex') : 'none';
+          });
+          document.querySelectorAll('#extraSubTabs .sub-tab').forEach(b => b.classList.toggle('is-active', b === t));
+        });
+      });
+
+      document.getElementById('billingYearly').addEventListener('change', (e) => {
+        const y = e.target.checked;
+        document.getElementById('proPrice').innerHTML = (y ? 'Rp 232 rb' : 'Rp 290 rb') + '<small class="muted" style="font-size:14px;">/bln</small>';
+        document.getElementById('entPrice').innerHTML = (y ? 'Rp 960 rb' : 'Rp 1,2 jt') + '<small class="muted" style="font-size:14px;">/bln</small>';
+      });
+      document.querySelectorAll('[data-plan]').forEach(btn => {
+        btn.addEventListener('click', () => showToast('Paket ' + btn.dataset.plan + ' dipilih!'));
+      });
+
+      document.getElementById('copyKeyBtn').addEventListener('click', () => {
+        const txt = document.getElementById('apiKeyVal').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('API Key disalin ke clipboard.')).catch(() => showToast('API Key siap disalin: ' + txt));
+        } else {
+          showToast('API Key: ' + txt);
+        }
+      });
+      document.getElementById('regenKeyBtn').addEventListener('click', () => {
+        const rnd = Math.random().toString(16).slice(2, 14);
+        document.getElementById('apiKeyVal').textContent = 'dasa_live_' + rnd;
+        showToast('API Key baru berhasil dibuat.');
+      });
+      document.getElementById('dangerResetBtn').addEventListener('click', () => {
+        openModal('Reset Workspace?', 'Tindakan ini akan mengatur ulang palet ke Dasa dan membersihkan cache sesi demo.', 'Reset Sekarang', () => {
+          root.setAttribute('data-palette', 'dasa');
+          root.setAttribute('data-theme', 'light');
+          paletteSelect.value = 'dasa';
+          showToast('Workspace telah diatur ulang.');
+        });
+      });
+
+      // Kanban Board
+      let tasks = [
+        { id: 1, title: 'Migrasi token warna ke OKLCH', col: 'todo', tag: 'v3.0' },
+        { id: 2, title: 'Implementasi Spring Motion linear()', col: 'doing', tag: 'v3.1' },
+        { id: 3, title: 'Komponen A2UI Confirmation Card', col: 'doing', tag: 'v3.2' },
+        { id: 4, title: 'Audit kontras WCAG 5:1+ Dark Navy', col: 'done', tag: 'QA' }
+      ];
+      const cols = [
+        { key: 'todo', label: 'Backlog' },
+        { key: 'doing', label: 'Dikerjakan' },
+        { key: 'done', label: 'Selesai' }
+      ];
+      function renderKanban() {
+        const board = document.getElementById('kanbanBoard');
+        board.innerHTML = cols.map(c => {
+          const items = tasks.filter(t => t.col === c.key);
+          return `<div class="kanban-col">
+            <div class="row-between"><strong>${c.label}</strong><span class="badge badge--neutral">${items.length}</span></div>
+            ${items.map(t => `<div class="kanban-task">
+              <div class="row-between"><span class="badge badge--primary">${t.tag}</span></div>
+              <strong style="font-size:13.5px;">${t.title}</strong>
+              <div style="display:flex;gap:6px;">
+                ${c.key !== 'todo' ? `<button type="button" class="btn btn--ghost btn--sm k-move" data-id="${t.id}" data-dir="-1">← Mundur</button>` : ''}
+                ${c.key !== 'done' ? `<button type="button" class="btn btn--tonal btn--sm k-move" data-id="${t.id}" data-dir="1">Maju →</button>` : ''}
+              </div>
+            </div>`).join('')}
+          </div>`;
+        }).join('');
+        board.querySelectorAll('.k-move').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const task = tasks.find(t => t.id === Number(btn.dataset.id));
+            const order = ['todo', 'doing', 'done'];
+            const nextIdx = order.indexOf(task.col) + Number(btn.dataset.dir);
+            if (nextIdx >= 0 && nextIdx < order.length) {
+              task.col = order[nextIdx];
+              renderKanban();
+            }
+          });
+        });
+      }
+      renderKanban();
+      document.getElementById('addTaskBtn').addEventListener('click', () => {
+        const inp = document.getElementById('newTaskInput');
+        const v = inp.value.trim();
+        if (!v) return;
+        tasks.unshift({ id: Date.now(), title: v, col: 'todo', tag: 'v3' });
+        inp.value = '';
+        renderKanban();
+        showToast('Tugas ditambahkan ke Backlog.');
+      });
+      document.getElementById('emptyResetBtn').addEventListener('click', () => showToast('Data contoh berhasil dimuat ulang.'));
+    })();
+  </script>
+</body>
+</html>

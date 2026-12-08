@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Panduan Update Dasa UI v3</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./dasa-ui.js" defer></script>
+  <style>
+    .cmd-box {
+      position: relative;
+      background: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--sp-5) var(--sp-4) var(--sp-4);
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .cmd-box .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    .form-inline-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 720px) {
+      .form-inline-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="showcase-bar">
+    <div class="showcase-bar__inner">
+      <a href="../index.html" class="brand-mark" style="text-decoration:none;">
+        <span class="brand-mark__logo">D</span>
+        <span>Dasa UI</span>
+        <span class="version-pill">v3 Update</span>
+      </a>
+
+      <nav class="template-nav" aria-label="Navigasi Dasa UI v3">
+        <a href="../index.html" class="template-nav__btn">Pilih Versi</a>
+        <a href="./style-guide.html" class="template-nav__btn">Style Guide</a>
+        <a href="./showcase.html" class="template-nav__btn">Showcase App</a>
+        <a href="./update.html" class="template-nav__btn" aria-current="page">Panduan Update</a>
+        <a href="../v2/update.html" class="template-nav__btn">Update v2</a>
+      </nav>
+
+      <div class="theme-controls">
+        <select id="paletteSelect" class="select-chip" aria-label="Pilih Palet OKLCH">
+          <option value="dasa">Palet: Dasa</option>
+          <option value="mint">Palet: Mint</option>
+          <option value="sky">Palet: Sky</option>
+          <option value="peach">Palet: Peach</option>
+          <option value="lavender">Palet: Lavender</option>
+          <option value="sakura">Palet: Sakura</option>
+          <option value="aqua">Palet: Aqua</option>
+        </select>
+        <button type="button" class="icon-btn" id="themeToggle" title="Mode Terang / Gelap" aria-label="Mode Terang atau Gelap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container stack-md" style="gap:var(--sp-6);">
+    <section class="hero" style="margin-bottom:0;">
+      <div>
+        <span class="badge badge--primary">Zero-Build Updater · Dasa UI v3</span>
+        <h1 class="hero__title">Panduan Update <span>Dasa UI v3</span></h1>
+        <p class="hero__desc">Unduh skrip updater resmi untuk PowerShell atau Bash, lalu sinkronkan aset <code class="mono">v3/</code> (M3 Expressive, OKLCH, dan A2UI v2) ke proyek Anda tanpa langkah build.</p>
+        <div class="hero__actions">
+          <a href="../scripts/update-dasa-ui.ps1" download="update-dasa-ui.ps1" class="btn btn--primary">Unduh PowerShell (.ps1)</a>
+          <a href="../scripts/update-dasa-ui.sh" download="update-dasa-ui.sh" class="btn btn--outline">Unduh Bash (.sh)</a>
+        </div>
+      </div>
+      <div class="card card--tonal stack-sm">
+        <strong style="font-size:14px;">Ringkasan Aset v3</strong>
+        <p class="muted" style="font-size:13px;">Skrip mengunduh 6 berkas inti v3 secara atomik melalui folder sementara sebelum memindahkan ke direktori target proyek Anda.</p>
+        <div class="demo-row" style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="badge badge--neutral">styles.css</span>
+          <span class="badge badge--neutral">dasa-ui.js</span>
+          <span class="badge badge--neutral">a2ui-v2-schema.json</span>
+          <span class="badge badge--neutral">css/tokens.css</span>
+          <span class="badge badge--neutral">css/a2ui.css</span>
+          <span class="badge badge--neutral">css/components.css</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack-md">
+      <h2>Ringkasan Alur Update</h2>
+      <div class="grid-2">
+        <article class="card stack-sm">
+          <span class="badge badge--primary" style="width:fit-content;">1. Unduh Skrip</span>
+          <h3>PowerShell atau Bash</h3>
+          <p class="muted" style="font-size:13.5px;">Ambil <code class="mono">update-dasa-ui.ps1</code> (Windows) atau <code class="mono">update-dasa-ui.sh</code> (Linux/macOS) lewat generator perintah di bawah.</p>
+        </article>
+        <article class="card stack-sm">
+          <span class="badge badge--primary" style="width:fit-content;">2. Sinkronkan Aset v3</span>
+          <h3>Folder Static Proyek</h3>
+          <p class="muted" style="font-size:13.5px;">Jalankan ke folder static proyek (mis. <code class="mono">./static/dasa/v3</code>). Gunakan flag <code class="mono">-DryRun</code> / <code class="mono">--dry-run</code> untuk pratinjau.</p>
+        </article>
+        <article class="card stack-sm">
+          <span class="badge badge--primary" style="width:fit-content;">3. Cache &amp; Atribut HTML</span>
+          <h3>Aktivasi Token OKLCH</h3>
+          <p class="muted" style="font-size:13.5px;">Jalankan <code class="mono">collectstatic</code> (jika Django), perbarui query versi <code class="mono">?v=...</code>, dan set <code class="mono">data-theme</code>, <code class="mono">data-palette</code>, serta <code class="mono">data-density</code> di <code class="mono">&lt;html&gt;</code>.</p>
+        </article>
+        <article class="card stack-sm">
+          <span class="badge badge--primary" style="width:fit-content;">4. Kompatibilitas v2</span>
+          <h3>Tetap Non-Breaking</h3>
+          <p class="muted" style="font-size:13.5px;">Proyek yang masih memakai v2 dapat meneruskan argumen <code class="mono">-Version v2</code> atau <code class="mono">--version v2</code> pada skrip updater yang sama.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card stack-md">
+      <div>
+        <h2>Generator Perintah Cepat</h2>
+        <p class="muted" style="font-size:14px;">Sesuaikan folder static tujuan dan platform proyek Anda untuk menghasilkan perintah siap salin.</p>
+      </div>
+      <form id="cmdGenForm" class="form-inline-grid" onsubmit="return false;">
+        <div class="field">
+          <label class="field__label" for="targetPath">Folder static tujuan</label>
+          <input id="targetPath" class="input" type="text" value="./static/dasa/v3" placeholder="./static/dasa/v3" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="targetOs">Platform</label>
+          <select id="targetOs" class="select">
+            <option value="ps1">Windows (PowerShell)</option>
+            <option value="sh">Linux / macOS (Bash)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">Buat Perintah</button>
+      </form>
+      <pre class="cmd-box"><button type="button" class="btn btn--tonal btn--sm copy-btn" id="copyGenBtn">Salin</button><code id="generatedCmd">irm https://ui.dasa.my.id/scripts/update-dasa-ui.ps1 -OutFile update-dasa-ui.ps1
+.\update-dasa-ui.ps1 -Target ./static/dasa/v3</code></pre>
+    </section>
+
+    <section class="card stack-md">
+      <h2>Daftar Berkas v3 yang Diunduh</h2>
+      <div class="table-wrap">
+        <table class="dasa-table">
+          <thead>
+            <tr>
+              <th>Berkas</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="mono">styles.css</code></td><td>Stylesheet utama zero-build (tokens + komponen + A2UI v2)</td></tr>
+            <tr><td><code class="mono">dasa-ui.js</code></td><td>Runtime Vanilla JS (Tema, Palet OKLCH, Density 8dp, Toast, Split Button, OTP)</td></tr>
+            <tr><td><code class="mono">a2ui-v2-schema.json</code></td><td>Skema JSON deklaratif untuk komponen A2UI v2</td></tr>
+            <tr><td><code class="mono">css/tokens.css</code></td><td>Token desain modular OKLCH, 7 palet, Dark Mode Navy, 8dp spacing</td></tr>
+            <tr><td><code class="mono">css/a2ui.css</code></td><td>Gaya modular komponen AI &amp; A2UI v2</td></tr>
+            <tr><td><code class="mono">css/components.css</code></td><td>Entrypoint modular komponen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const paletteSelect = document.getElementById('paletteSelect');
+      const themeToggle = document.getElementById('themeToggle');
+      const form = document.getElementById('cmdGenForm');
+      const targetPath = document.getElementById('targetPath');
+      const targetOs = document.getElementById('targetOs');
+      const generatedCmd = document.getElementById('generatedCmd');
+      const copyGenBtn = document.getElementById('copyGenBtn');
+
+      if (paletteSelect) {
+        paletteSelect.value = document.documentElement.getAttribute('data-palette') || 'dasa';
+        paletteSelect.addEventListener('change', (e) => DasaUI.setPalette(e.target.value));
+      }
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => DasaUI.toggleTheme());
+      }
+
+      function updateCmd() {
+        const path = (targetPath.value || './static/dasa/v3').trim();
+        if (targetOs.value === 'sh') {
+          generatedCmd.textContent =
+            'curl -fsSL https://ui.dasa.my.id/scripts/update-dasa-ui.sh -o update-dasa-ui.sh\n' +
+            'chmod +x update-dasa-ui.sh\n' +
+            './update-dasa-ui.sh --target "' + path + '"';
+        } else {
+          generatedCmd.textContent =
+            'irm https://ui.dasa.my.id/scripts/update-dasa-ui.ps1 -OutFile update-dasa-ui.ps1\n' +
+            '.\\update-dasa-ui.ps1 -Target "' + path + '"';
+        }
+      }
+
+      if (form) form.addEventListener('submit', updateCmd);
+      if (targetOs) targetOs.addEventListener('change', updateCmd);
+      if (targetPath) targetPath.addEventListener('input', updateCmd);
+
+      if (copyGenBtn) {
+        copyGenBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(generatedCmd.textContent);
+            DasaUI.toast('Perintah disalin ke clipboard!');
+          } catch (_) {
+            DasaUI.toast('Salin manual perintah dari kotak kode.');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

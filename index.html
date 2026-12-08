@@ -1,101 +1,287 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-palette="dasa" data-density="comfortable">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dasa Design System - Pilih Versi</title>
-<link rel="icon" type="image/svg+xml" href="v2/favicon.svg" />
-<link rel="stylesheet" href="v2/styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dasa Design System — v3 Flagship</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="v3/styles.css" />
+  <script src="v3/dasa-ui.js" defer></script>
+  <style>
+    .code-snippet {
+      padding: var(--sp-4);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-low);
+      border: 1px solid var(--color-border);
+      overflow-x: auto;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .actions-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .version-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  </style>
 </head>
 <body>
-<main class="container section">
-  <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-4); flex-wrap:wrap; margin-bottom: var(--space-3);">
-    <div>
-      <span class="eyebrow">Dasa Design System</span>
-      <h1>Pilih versi</h1>
-    </div>
-    <button id="index-theme-toggle" type="button" class="btn btn--secondary" onclick="(function(btn){var r=document.documentElement;var c=r.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);btn.textContent=n==='dark'?'☾ Dark mode':'☀ Light mode';})(this);">☀ Light mode</button>
-    <script>(function(){var b=document.getElementById('index-theme-toggle');if(!b)return;var c=document.documentElement.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');b.textContent=c==='dark'?'☾ Dark mode':'☀ Light mode';})();</script>
-  </div>
-  <p>Kedua versi dapat dipakai berdampingan. Pilih sesuai kebutuhan proyek Anda.</p>
 
-  <div class="grid grid--3">
-    <article class="card">
-      <h3>v2 <span class="badge">Direkomendasikan</span></h3>
-      <p>Responsif penuh: mobile, tablet, desktop, dan layar besar. Otomatis menyesuaikan viewport, tanpa perubahan kode di sisi pengguna.</p>
-      <a class="btn btn--primary" href="v2/style-guide.html">Buka v2</a>
-      <a class="btn btn--outline" href="v2/update.html">Panduan Update</a>
-    </article>
-    <article class="card">
-      <h3>v1 <span class="badge">Stabil</span></h3>
-      <p>Versi awal dengan ukuran tetap (fokus desktop). Dipertahankan agar proyek lama tidak berubah.</p>
-      <a class="btn btn--secondary" href="v1/style-guide.html">Buka v1</a>
-    </article>
-    <article class="card">
-      <h3>A2UI v1.0 <span class="badge">Agen AI</span></h3>
-      <p>Protokol UI deklaratif untuk agen AI di atas Dasa UI v2: katalog skema, demo interaktif, dan galeri 36 komponen.</p>
-      <div class="cluster" style="gap: var(--space-2); flex-wrap: wrap;">
-        <a class="btn btn--primary" href="v2/a2ui-overview.html">Mengenal A2UI</a>
-        <a class="btn btn--secondary" href="v2/a2ui-guide.html">Demo &amp; Panduan</a>
-        <a class="btn btn--ghost" href="v2/a2ui/gallery.html">Galeri</a>
+  <header class="showcase-bar">
+    <div class="showcase-bar__inner">
+      <a href="index.html" class="brand-mark" style="text-decoration:none;">
+        <span class="brand-mark__logo">D</span>
+        <span>Dasa Design System</span>
+        <span class="version-pill">v3 Flagship</span>
+      </a>
+
+      <nav class="template-nav" aria-label="Tautan Cepat Dasa UI v3">
+        <a href="v3/style-guide.html" class="template-nav__btn">Style Guide v3</a>
+        <a href="v3/showcase.html" class="template-nav__btn">Showcase v3</a>
+        <a href="v3/update.html" class="template-nav__btn">Panduan Update</a>
+        <a href="v2/style-guide.html" class="template-nav__btn">v2</a>
+        <a href="v1/style-guide.html" class="template-nav__btn">v1</a>
+      </nav>
+
+      <div class="theme-controls">
+        <select id="paletteSelect" class="select-chip" aria-label="Pilih Palet OKLCH">
+          <option value="dasa">Palet: Dasa</option>
+          <option value="mint">Palet: Mint</option>
+          <option value="sky">Palet: Sky</option>
+          <option value="peach">Palet: Peach</option>
+          <option value="lavender">Palet: Lavender</option>
+          <option value="sakura">Palet: Sakura</option>
+          <option value="aqua">Palet: Aqua</option>
+        </select>
+        <button type="button" class="icon-btn" id="densityToggle" title="Ubah kepadatan (8dp scale)" aria-label="Ubah kepadatan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="index-theme-toggle" title="Mode Terang / Gelap" aria-label="Mode Terang atau Gelap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
-    </article>
-  </div>
+    </div>
+  </header>
 
-  <p><small>Pakai di proyek: ganti path stylesheet menjadi <code>v1/styles.css</code> atau <code>v2/styles.css</code>.</small></p>
+  <main class="container stack-md" style="gap: var(--sp-6);">
 
-  <section class="stack" style="margin-top: var(--space-8); gap: var(--space-4);">
-    <h2 class="text--h2">Cara Penggunaan Cepat (Dasa UI v2)</h2>
-    <p>Cukup salin folder <code>v2/</code> atau clone repositori publik, lalu tautkan stylesheet dan skrip inti tanpa bundler:</p>
-<pre style="padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-muted); border: 1px solid var(--color-border); overflow-x: auto; max-width: 100%; font-size: var(--text-xs);"><code>&lt;html lang="id" data-palette="sakura" data-theme="light"&gt;
+    <!-- Hero -->
+    <section class="hero" style="margin-bottom:0;">
+      <div>
+        <span class="badge badge--primary">Versi Terbaru · M3 Expressive · OKLCH · A2UI v2</span>
+        <h1 class="hero__title">Dasa Design System <span>v3 Flagship</span></h1>
+        <p class="hero__desc">Sistem desain zero-build untuk aplikasi web modern dan antarmuka agen AI. Kini hadir dengan warna dinamis OKLCH (7 palet), fisika gerak spring, skala spasi 8dp adaptif, dan protokol deklaratif A2UI v2.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="v3/style-guide.html">Buka Style Guide v3</a>
+          <a class="btn btn--cta btn--lg" href="v3/showcase.html">Buka Showcase App</a>
+          <a class="btn btn--outline btn--lg" href="v3/update.html">Panduan Update v3</a>
+        </div>
+      </div>
+
+      <div style="display:grid; place-items:center;">
+        <svg viewBox="0 0 360 240" width="100%" style="max-width:360px; height:auto;" aria-hidden="true">
+          <defs>
+            <linearGradient id="indexGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--color-primary)" />
+              <stop offset="100%" stop-color="var(--color-secondary)" />
+            </linearGradient>
+          </defs>
+          <rect x="14" y="16" width="332" height="208" rx="26" fill="var(--color-surface-low)" stroke="var(--color-border)" stroke-width="2" />
+          <path d="M48 175 Q 130 92 205 135 T 315 68" fill="none" stroke="url(#indexGrad)" stroke-width="3.5" class="svg-dash" />
+          <g class="svg-float">
+            <rect x="38" y="38" width="150" height="76" rx="18" fill="var(--color-surface)" stroke="var(--color-border)" stroke-width="1.5" />
+            <circle cx="62" cy="64" r="10" fill="var(--color-primary)" />
+            <rect x="82" y="56" width="82" height="8" rx="4" fill="var(--color-heading)" opacity="0.85" />
+            <rect x="82" y="72" width="56" height="6" rx="3" fill="var(--color-muted)" opacity="0.5" />
+            <rect x="52" y="90" width="116" height="10" rx="5" fill="var(--color-primary-container)" />
+          </g>
+          <g class="svg-float" style="animation-delay: -1.5s;">
+            <rect x="172" y="122" width="154" height="82" rx="20" fill="var(--color-surface)" stroke="var(--color-primary)" stroke-width="1.8" />
+            <rect x="188" y="140" width="68" height="14" rx="7" fill="var(--color-secondary-container)" />
+            <rect x="188" y="164" width="116" height="8" rx="4" fill="var(--color-heading)" opacity="0.7" />
+            <rect x="188" y="180" width="84" height="8" rx="4" fill="var(--color-muted)" opacity="0.45" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Pilihan Versi -->
+    <section class="stack-md">
+      <div class="row-between">
+        <div>
+          <h2>Pilih Versi</h2>
+          <p class="muted" style="font-size:14px;">Ketiga versi dapat dipakai berdampingan tanpa saling merusak. Untuk proyek baru, gunakan <strong>Dasa UI v3</strong>.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card card--accent version-card">
+          <div class="row-between">
+            <h3>v3</h3>
+            <span class="badge badge--primary">Direkomendasikan</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Flagship M3 Expressive + warna dinamis OKLCH (7 palet) + kepadatan 8dp + komponen A2UI v2 untuk aplikasi modern &amp; agen AI.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--primary btn--sm" href="v3/style-guide.html">Style Guide v3</a>
+            <a class="btn btn--tonal btn--sm" href="v3/showcase.html">Showcase</a>
+            <a class="btn btn--outline btn--sm" href="v3/update.html">Panduan Update</a>
+          </div>
+        </article>
+
+        <article class="card version-card">
+          <div class="row-between">
+            <h3>v2</h3>
+            <span class="badge badge--neutral">Stabil</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Responsif penuh (mobile hingga layar besar) dengan sistem komponen v2 serta dokumentasi &amp; galeri A2UI v1.0.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--outline btn--sm" href="v2/style-guide.html">Buka v2</a>
+            <a class="btn btn--ghost btn--sm" href="v2/update.html">Update v2</a>
+            <a class="btn btn--ghost btn--sm" href="v2/a2ui-overview.html">A2UI v1.0</a>
+          </div>
+        </article>
+
+        <article class="card version-card">
+          <div class="row-between">
+            <h3>v1</h3>
+            <span class="badge badge--neutral">Legacy</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Versi awal dengan ukuran tetap (fokus desktop). Dipertahankan agar proyek lama tetap berjalan tanpa perubahan.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--outline btn--sm" href="v1/style-guide.html">Buka v1</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cara Penggunaan Cepat -->
+    <section class="card stack-md">
+      <div class="row-between">
+        <div>
+          <h2>Cara Penggunaan Cepat (Dasa UI v3)</h2>
+          <p class="muted" style="font-size:14px;">Salin folder <code class="mono">v3/</code> atau jalankan skrip updater, lalu tautkan stylesheet dan runtime JS tanpa bundler:</p>
+        </div>
+        <a class="btn btn--tonal btn--sm" href="v3/update.html">Lihat Skrip Updater</a>
+      </div>
+      <pre class="code-snippet"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable"&gt;
 &lt;head&gt;
-  &lt;link rel="stylesheet" href="v2/styles.css" /&gt;
+  &lt;link rel="stylesheet" href="v3/styles.css" /&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;button class="btn btn--primary"&gt;Simpan&lt;/button&gt;
-  &lt;script src="v2/dasa-ui.js"&gt;&lt;/script&gt;
+  &lt;button class="btn btn--primary"&gt;Mulai Sekarang&lt;/button&gt;
+  &lt;script src="v3/dasa-ui.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-  </section>
+    </section>
 
-  <section class="stack" style="margin-top: var(--space-8); gap: var(--space-4);">
-    <h2 class="text--h2">Contoh Halaman Siap Pakai</h2>
-    <p>Lihat implementasi nyata komponen Dasa UI v2 pada berbagai skenario aplikasi:</p>
-    <div class="grid grid--2">
-      <article class="card">
-        <h3>Landing Page <span class="badge">Marketing</span></h3>
-        <p>Navbar responsif, hero CTA, grid fitur 3 kolom, dan alert informasi lisensi.</p>
-        <a class="btn btn--secondary" href="v2/examples/landing.html">Buka Landing Page</a>
-      </article>
-      <article class="card">
-        <h3>Halaman Login <span class="badge">Autentikasi</span></h3>
-        <p>Kartu login terpusat dengan validasi email/password, checkbox, dan alert sukses.</p>
-        <a class="btn btn--secondary" href="v2/examples/login.html">Buka Login</a>
-      </article>
-      <article class="card">
-        <h3>Dashboard Admin <span class="badge">AppShell</span></h3>
-        <p>Sidebar lipat mobile, 3 kartu Stat KPI, tabel responsif, dan paginasi.</p>
-        <a class="btn btn--secondary" href="v2/examples/dashboard.html">Buka Dashboard</a>
-      </article>
-      <article class="card">
-        <h3>About &amp; Form Input <span class="badge">Formulir</span></h3>
-        <p>Breadcrumb, halaman profil singkat, Fieldset, ChoicePicker chips, DateTimeInput, dan Switch.</p>
-        <a class="btn btn--secondary" href="v2/examples/form-about.html">Buka About &amp; Form</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="card" style="margin-top: var(--space-8);">
-    <div class="card__body stack" style="gap: var(--space-3);">
-      <span class="badge badge--success" style="align-self: flex-start;">Open Source &bull; Lisensi MIT</span>
-      <h2 class="text--h3">Sumber Kode &amp; Kontribusi</h2>
-      <p>Seluruh kode sumber Dasa Design System (v1, v2, contoh halaman, dan runtime A2UI v1.0) bersifat terbuka di GitHub dengan lisensi MIT.</p>
-      <div class="cluster" style="gap: var(--space-3); flex-wrap: wrap;">
-        <a class="btn btn--primary" href="https://github.com/DasaApp/ui" target="_blank" rel="noopener noreferrer">Buka Repository GitHub</a>
-        <a class="btn btn--ghost" href="LICENSE">Baca Lisensi MIT</a>
+    <!-- Eksplorasi v3 -->
+    <section class="stack-md">
+      <div>
+        <h2>Eksplorasi Dasa UI v3 &amp; Contoh Siap Pakai</h2>
+        <p class="muted" style="font-size:14px;">Lihat implementasi lengkap token, komponen, serta skenario aplikasi nyata pada Dasa UI v3:</p>
       </div>
-    </div>
-  </section>
-</main>
+      <div class="grid-2">
+        <article class="card version-card">
+          <div class="row-between">
+            <h3>Style Guide v3</h3>
+            <span class="badge badge--primary">Referensi</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Katalog lengkap token OKLCH, tipografi, spasi 8dp, tombol, formulir, tabel, modal, toast, dan komponen A2UI v2.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--primary btn--sm" href="v3/style-guide.html">Buka Style Guide v3</a>
+          </div>
+        </article>
+
+        <article class="card version-card">
+          <div class="row-between">
+            <h3>Showcase Aplikasi v3</h3>
+            <span class="badge badge--success">Interaktif</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Aplikasi demo lengkap berisi Landing, Auth &amp; OTP, Dashboard KPI + Chart, AI Chat (A2UI v2), Wizard Form, Kanban, Pricing, dan Settings.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--primary btn--sm" href="v3/showcase.html">Buka Showcase App</a>
+          </div>
+        </article>
+
+        <article class="card version-card">
+          <div class="row-between">
+            <h3>Panduan Update ke v3</h3>
+            <span class="badge badge--neutral">CLI / Script</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Generator perintah PowerShell dan Bash untuk menyinkronkan aset <code class="mono">v3/</code> langsung ke folder static proyek Anda.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--outline btn--sm" href="v3/update.html">Buka Panduan Update</a>
+          </div>
+        </article>
+
+        <article class="card version-card">
+          <div class="row-between">
+            <h3>Skema A2UI v2 &amp; Galeri v1.0</h3>
+            <span class="badge badge--neutral">Agen AI</span>
+          </div>
+          <p class="muted" style="font-size:14px;">Skema JSON deklaratif A2UI v2 di <code class="mono">v3/</code> serta dokumentasi dan galeri 36 komponen A2UI v1.0 di <code class="mono">v2/</code>.</p>
+          <div class="actions-wrap">
+            <a class="btn btn--outline btn--sm" href="v3/a2ui-v2-schema.json">Skema A2UI v2</a>
+            <a class="btn btn--ghost btn--sm" href="v2/a2ui-guide.html">Demo A2UI v1.0</a>
+            <a class="btn btn--ghost btn--sm" href="v2/a2ui/gallery.html">Galeri</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Open Source -->
+    <section class="card card--tonal stack-sm">
+      <span class="badge badge--success" style="width:fit-content;">Open Source &bull; Lisensi MIT</span>
+      <h3>Sumber Kode &amp; Kontribusi</h3>
+      <p class="muted" style="font-size:14px;">Seluruh kode sumber Dasa Design System (v1, v2, v3, contoh halaman, dan skema A2UI) bersifat terbuka di GitHub dengan lisensi MIT.</p>
+      <div class="actions-wrap">
+        <a class="btn btn--primary btn--sm" href="https://github.com/DasaApp/ui" target="_blank" rel="noopener noreferrer">Buka Repository GitHub</a>
+        <a class="btn btn--ghost btn--sm" href="LICENSE">Baca Lisensi MIT</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const paletteSelect = document.getElementById('paletteSelect');
+      const densityToggle = document.getElementById('densityToggle');
+      const themeToggle = document.getElementById('index-theme-toggle');
+
+      if (paletteSelect) {
+        paletteSelect.value = document.documentElement.getAttribute('data-palette') || 'dasa';
+        paletteSelect.addEventListener('change', (e) => DasaUI.setPalette(e.target.value));
+      }
+      if (densityToggle) {
+        densityToggle.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-density') || 'comfortable';
+          const next = cur === 'comfortable' ? 'compact' : 'comfortable';
+          DasaUI.setDensity(next);
+          DasaUI.toast('Kepadatan: ' + next);
+        });
+      }
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const root = document.documentElement;
+          const cur = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const next = cur === 'dark' ? 'light' : 'dark';
+          DasaUI.setTheme(next);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
